@@ -1,0 +1,54 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: partnerpulse
+      POSTGRES_PASSWORD: partnerpulse
+      POSTGRES_DB: partnerpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - partnerpulse_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U partnerpulse -d partnerpulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    command: ["npm", "run", "start"]
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://partnerpulse:partnerpulse@db:5432/partnerpulse?schema=public
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      RUN_MIGRATIONS: "true"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["npm", "run", "worker"]
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://partnerpulse:partnerpulse@db:5432/partnerpulse?schema=public
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      RUN_MIGRATIONS: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      web:
+        condition: service_started
+
+volumes:
+  partnerpulse_pgdata:

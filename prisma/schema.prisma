@@ -1,0 +1,588 @@
+// PartnerPulse — PostgreSQL schema
+// Run `npx prisma migrate dev` after changing this file.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  MEMBER
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum ProspectStatus {
+  NEW
+  RESEARCH_PENDING
+  RESEARCHED
+  NEEDS_REVIEW
+  READY
+  CONTACTED
+  REPLIED
+  UNSUBSCRIBED
+  BOUNCED
+  ARCHIVED
+}
+
+enum ResearchStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  NEEDS_REVIEW
+  FAILED
+}
+
+enum DraftStatus {
+  DRAFT
+  APPROVED
+  REJECTED
+}
+
+enum EmailStyle {
+  PROFESSIONAL_DIRECT
+  CONSULTATIVE
+  SHORT_CONVERSATIONAL
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  STOPPED
+}
+
+enum RecipientStatus {
+  PENDING
+  SENDING
+  SENT
+  DELIVERED
+  BOUNCED
+  FAILED
+  REPLIED
+  UNSUBSCRIBED
+  SKIPPED
+  CANCELLED
+}
+
+enum ReplySentiment {
+  UNKNOWN
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+enum EmailProvider {
+  GMAIL
+  RESEND
+}
+
+enum EmailAccountStatus {
+  CONNECTED
+  NEEDS_REATTENTION
+  DISCONNECTED
+}
+
+enum EmailEventType {
+  QUEUED
+  SENT
+  DELIVERED
+  BOUNCED
+  COMPLAINED
+  REPLIED
+  UNSUBSCRIBED
+  FAILED
+  OPENED
+  CLICKED
+}
+
+enum SuppressionReason {
+  UNSUBSCRIBED
+  HARD_BOUNCE
+  COMPLAINT
+  MANUAL
+  INVALID
+}
+
+enum ImportStatus {
+  COMPLETED
+  PARTIAL
+  FAILED
+}
+
+enum JobStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum JobType {
+  RESEARCH_PROSPECT
+  GENERATE_DRAFT
+}
+
+enum UnsubscribeSource {
+  LINK
+  ONE_CLICK
+  MANUAL
+  COMPLAINT
+}
+
+model Organization {
+  id                 String     @id @default(cuid())
+  name               String
+  slug               String     @unique
+  senderCompanyName  String     @default("BracketzLab")
+  complianceAddress  String     @default("BracketzLab — please configure your registered business address in Settings")
+  supportEmail       String     @default("hello@bracketzlab.com")
+  website            String?
+  defaultStyle       EmailStyle @default(PROFESSIONAL_DIRECT)
+  timezone           String     @default("Australia/Sydney")
+  aiModel            String?
+  calendarLink       String?
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  users              User[]
+  prospects          Prospect[]
+  research           ProspectResearch[]
+  drafts             EmailDraft[]
+  campaigns          Campaign[]
+  recipients         CampaignRecipient[]
+  emailAccounts      EmailAccount[]
+  emailEvents        EmailEvent[]
+  suppressions       SuppressionList[]
+  unsubscribes       UnsubscribeRecord[]
+  activityLogs       ActivityLog[]
+  importBatches      ImportBatch[]
+  jobs               BackgroundJob[]
+}
+
+model User {
+  id                  String     @id @default(cuid())
+  organizationId      String
+  email               String     @unique
+  passwordHash        String
+  name                String
+  title               String     @default("Founder & CEO")
+  role                UserRole   @default(MEMBER)
+  isActive            Boolean    @default(true)
+  lastLoginAt         DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  organization        Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sessions            Session[]
+  importBatches       ImportBatch[]
+  research            ProspectResearch[] @relation("ResearchAuthor")
+  draftsGenerated     EmailDraft[]       @relation("DraftGenerator")
+  draftsApproved      EmailDraft[]       @relation("DraftApprover")
+  campaigns           Campaign[]
+  emailAccounts       EmailAccount[]
+  activityLogs        ActivityLog[]
+  suppressions        SuppressionList[]
+  jobs                BackgroundJob[]
+
+  @@index([organizationId])
+}
+
+model Session {
+  id          String   @id @default(cuid())
+  userId      String
+  tokenHash   String   @unique
+  expiresAt   DateTime
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model ImportBatch {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  filename       String
+  fileType       String
+  totalRows      Int          @default(0)
+  importedRows   Int          @default(0)
+  duplicateRows  Int          @default(0)
+  invalidRows    Int          @default(0)
+  status         ImportStatus @default(COMPLETED)
+  mapping        Json         @default("{}")
+  createdAt      DateTime     @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  prospects      Prospect[]
+
+  @@index([organizationId, createdAt])
+}
+
+model Prospect {
+  id                String         @id @default(cuid())
+  organizationId    String
+  importBatchId     String?
+  companyName       String
+  contactName       String?
+  decisionMakerRole String?
+  email             String?
+  emailNormalized   String?
+  website           String?
+  linkedinUrl       String?
+  country           String?
+  industry          String?
+  companySize       String?
+  opportunity       String?        @db.Text
+  businessEvidence  String?        @db.Text
+  researchSource    String?
+  priority          Priority       @default(MEDIUM)
+  status            ProspectStatus @default(NEW)
+  notes             String?        @db.Text
+  customFields      Json           @default("{}")
+  lastResearchedAt  DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  organization      Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  importBatch       ImportBatch?   @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
+  research          ProspectResearch[]
+  drafts            EmailDraft[]
+  campaignRecipients CampaignRecipient[]
+  emailEvents       EmailEvent[]
+  activityLogs      ActivityLog[]
+  unsubscribeRecords UnsubscribeRecord[]
+
+  @@unique([organizationId, emailNormalized])
+  @@index([organizationId, status])
+  @@index([organizationId, industry])
+  @@index([organizationId, country])
+  @@index([organizationId, priority])
+  @@index([organizationId, createdAt])
+  @@index([organizationId, companyName])
+}
+
+model ProspectResearch {
+  id                         String         @id @default(cuid())
+  organizationId             String
+  prospectId                 String
+  status                     ResearchStatus @default(PENDING)
+  companySummary             String?        @db.Text
+  industry                   String?
+  businessModel              String?        @db.Text
+  offerings                  Json           @default("[]")
+  documentedActivities       Json           @default("[]")
+  decisionMakerContext       String?        @db.Text
+  operationalSignals         Json           @default("[]")
+  technologyOpportunities    Json           @default("[]")
+  bracketsLabFit             String?        @db.Text
+  evidence                   Json           @default("[]")
+  missingInformation         Json           @default("[]")
+  confidence                 Int            @default(0)
+  needsManualReview          Boolean        @default(false)
+  reasoning                  String?        @db.Text
+  sources                    Json           @default("[]")
+  model                      String?
+  provider                   String?
+  inputSignature             String?
+  error                      String?        @db.Text
+  researchedByUserId         String?
+  createdAt                  DateTime       @default(now())
+  updatedAt                  DateTime       @updatedAt
+  completedAt                DateTime?
+
+  organization               Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  prospect                   Prospect       @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  researchedBy               User?          @relation("ResearchAuthor", fields: [researchedByUserId], references: [id], onDelete: SetNull)
+  drafts                     EmailDraft[]
+
+  @@index([prospectId, createdAt])
+  @@index([organizationId, status])
+}
+
+model EmailDraft {
+  id                    String       @id @default(cuid())
+  organizationId        String
+  prospectId            String
+  researchId            String?
+  subject               String
+  body                  String       @db.Text
+  style                 EmailStyle   @default(PROFESSIONAL_DIRECT)
+  status                DraftStatus  @default(DRAFT)
+  confidenceScore       Int          @default(0)
+  reasoning             String?      @db.Text
+  evidenceUsed          Json         @default("[]")
+  missingInfoWarnings   Json         @default("[]")
+  model                 String?
+  provider              String?
+  version               Int          @default(1)
+  isCurrent             Boolean      @default(true)
+  generatedByUserId     String?
+  approvedByUserId      String?
+  approvedAt            DateTime?
+  rejectedAt            DateTime?
+  rejectionReason       String?      @db.Text
+  createdAt             DateTime     @default(now())
+  updatedAt             DateTime     @updatedAt
+
+  organization          Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  prospect              Prospect     @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  research              ProspectResearch? @relation(fields: [researchId], references: [id], onDelete: SetNull)
+  generatedBy           User?        @relation("DraftGenerator", fields: [generatedByUserId], references: [id], onDelete: SetNull)
+  approvedBy            User?        @relation("DraftApprover", fields: [approvedByUserId], references: [id], onDelete: SetNull)
+  campaignRecipients    CampaignRecipient[]
+
+  @@unique([prospectId, version])
+  @@index([organizationId, status])
+  @@index([prospectId, isCurrent])
+  @@index([organizationId, createdAt])
+}
+
+model EmailAccount {
+  id                    String             @id @default(cuid())
+  organizationId        String
+  provider              EmailProvider
+  email                 String
+  displayName           String
+  status                EmailAccountStatus @default(CONNECTED)
+  isDefault             Boolean            @default(false)
+  credentialsEncrypted  String             @db.Text
+  scopes                Json               @default("[]")
+  dailyLimit            Int                @default(80)
+  hourlyLimit           Int                @default(20)
+  minIntervalSeconds    Int                @default(45)
+  nextSendAt            DateTime?
+  lastSyncAt            DateTime?
+  lastError             String?            @db.Text
+  createdByUserId       String?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  organization          Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy             User?              @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  campaigns             Campaign[]
+  emailEvents           EmailEvent[]
+
+  @@unique([organizationId, provider, email])
+  @@index([organizationId])
+}
+
+model Campaign {
+  id                 String         @id @default(cuid())
+  organizationId     String
+  name               String
+  description        String?        @db.Text
+  status             CampaignStatus @default(DRAFT)
+  emailAccountId     String
+  createdByUserId    String?
+  startAt            DateTime?
+  nextSendAt         DateTime?
+  lastSentAt         DateTime?
+  pausedAt           DateTime?
+  stoppedAt          DateTime?
+  completedAt        DateTime?
+  dailyLimit         Int            @default(80)
+  hourlyLimit        Int            @default(20)
+  minIntervalSeconds Int            @default(45)
+  lastError          String?        @db.Text
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+
+  organization       Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  emailAccount       EmailAccount   @relation(fields: [emailAccountId], references: [id], onDelete: Restrict)
+  createdBy          User?          @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  recipients         CampaignRecipient[]
+  emailEvents        EmailEvent[]
+  activityLogs       ActivityLog[]
+
+  @@index([organizationId, status])
+  @@index([organizationId, createdAt])
+  @@index([status, nextSendAt])
+}
+
+model CampaignRecipient {
+  id                 String          @id @default(cuid())
+  organizationId     String
+  campaignId         String
+  prospectId         String
+  emailDraftId       String
+  email              String
+  subject            String          @db.Text
+  body               String          @db.Text
+  status             RecipientStatus @default(PENDING)
+  scheduledAt        DateTime        @default(now())
+  lastAttemptAt      DateTime?
+  sentAt             DateTime?
+  deliveredAt        DateTime?
+  bouncedAt          DateTime?
+  repliedAt          DateTime?
+  failureReason      String?         @db.Text
+  retryCount         Int             @default(0)
+  maxRetries         Int             @default(3)
+  idempotencyKey     String          @unique
+  providerMessageId  String?
+  providerThreadId   String?
+  replySentiment     ReplySentiment  @default(UNKNOWN)
+  replyExcerpt       String?         @db.Text
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  organization       Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  campaign           Campaign        @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  prospect           Prospect        @relation(fields: [prospectId], references: [id], onDelete: Restrict)
+  emailDraft         EmailDraft      @relation(fields: [emailDraftId], references: [id], onDelete: Restrict)
+  emailEvents        EmailEvent[]
+  unsubscribeRecords UnsubscribeRecord[]
+
+  @@unique([campaignId, prospectId])
+  @@index([campaignId, status, scheduledAt])
+  @@index([organizationId, sentAt])
+  @@index([providerMessageId])
+}
+
+model EmailEvent {
+  id                  String          @id @default(cuid())
+  organizationId      String
+  prospectId          String?
+  campaignId          String?
+  campaignRecipientId String?
+  emailAccountId      String?
+  type                EmailEventType
+  provider            EmailProvider
+  eventKey            String          @unique
+  providerEventId     String?
+  occurredAt          DateTime        @default(now())
+  metadata            Json            @default("{}")
+  createdAt           DateTime        @default(now())
+
+  organization        Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  prospect            Prospect?       @relation(fields: [prospectId], references: [id], onDelete: SetNull)
+  campaign            Campaign?       @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  campaignRecipient   CampaignRecipient? @relation(fields: [campaignRecipientId], references: [id], onDelete: SetNull)
+  emailAccount        EmailAccount?   @relation(fields: [emailAccountId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, occurredAt])
+  @@index([campaignId, type])
+  @@index([campaignRecipientId, type])
+  @@index([prospectId, occurredAt])
+}
+
+model SuppressionList {
+  id              String            @id @default(cuid())
+  organizationId  String
+  email           String
+  emailNormalized String
+  reason          SuppressionReason
+  notes           String?           @db.Text
+  createdByUserId String?
+  createdAt       DateTime          @default(now())
+
+  organization    Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy       User?             @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, emailNormalized])
+  @@index([organizationId, createdAt])
+}
+
+model UnsubscribeRecord {
+  id                  String            @id @default(cuid())
+  organizationId      String
+  prospectId          String?
+  campaignRecipientId String?
+  email               String
+  emailNormalized     String
+  source              UnsubscribeSource @default(LINK)
+  reason              String?           @db.Text
+  ipAddress           String?
+  userAgent           String?
+  unsubscribedAt      DateTime          @default(now())
+
+  organization        Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  prospect            Prospect?         @relation(fields: [prospectId], references: [id], onDelete: SetNull)
+  campaignRecipient   CampaignRecipient? @relation(fields: [campaignRecipientId], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, emailNormalized])
+  @@index([organizationId, unsubscribedAt])
+}
+
+model ActivityLog {
+  id             String    @id @default(cuid())
+  organizationId String
+  userId         String?
+  prospectId     String?
+  campaignId     String?
+  action         String
+  entityType     String?
+  entityId       String?
+  description    String    @db.Text
+  metadata       Json      @default("{}")
+  ipAddress      String?
+  createdAt      DateTime  @default(now())
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  user           User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  prospect       Prospect?    @relation(fields: [prospectId], references: [id], onDelete: SetNull)
+  campaign       Campaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, createdAt])
+  @@index([prospectId, createdAt])
+  @@index([campaignId, createdAt])
+}
+
+model BackgroundJob {
+  id             String    @id @default(cuid())
+  organizationId String
+  type           JobType
+  payload        Json      @default("{}")
+  status         JobStatus @default(PENDING)
+  attempts       Int       @default(0)
+  maxAttempts    Int       @default(3)
+  runAt          DateTime  @default(now())
+  lockedAt       DateTime?
+  lockedBy       String?
+  lastError      String?   @db.Text
+  result         Json?
+  completedAt    DateTime?
+  createdByUserId String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy      User?        @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+
+  @@index([status, runAt])
+  @@index([organizationId, createdAt])
+}
+
+model RateLimitCounter {
+  id          Int      @id @default(autoincrement())
+  key         String
+  windowStart DateTime
+  count       Int      @default(1)
+  expiresAt   DateTime
+
+  @@unique([key, windowStart])
+  @@index([expiresAt])
+}
+
+model WorkerLock {
+  key       String   @id
+  owner     String
+  expiresAt DateTime
+}
