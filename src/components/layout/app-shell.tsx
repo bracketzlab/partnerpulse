@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 import { cn, initials } from "@/lib/utils";
 import { postJson, errorMessage } from "@/lib/client-api";
+import { roleLabel, type AppRole } from "@/lib/roles";
 
 const NAV_SECTIONS = [
   {
@@ -82,7 +83,7 @@ export interface ShellUser {
   name: string;
   email: string;
   title: string;
-  role: "ADMIN" | "MEMBER";
+  role: AppRole;
   organizationName: string;
 }
 
@@ -161,7 +162,11 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
           <div className="min-w-0 flex-1">
             <p className="truncate text-[12.5px] font-semibold text-white">{user.organizationName}</p>
             <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.16em] text-navy-300/70">
-              {user.role === "ADMIN" ? "Admin workspace" : "Member workspace"}
+              {user.role === "SUPER_ADMIN"
+                ? "Super admin workspace"
+                : user.role === "ADMIN"
+                  ? "Admin workspace"
+                  : "Member workspace"}
             </p>
           </div>
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400 shadow-[0_0_0_3px_rgba(52,211,181,0.16)]" />
@@ -230,7 +235,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
             <div className="min-w-0 flex-1">
               <p className="truncate text-[12.5px] font-medium text-white">{user.name}</p>
               <p className="truncate text-[10.5px] text-navy-300/75">
-                {user.title || (user.role === "ADMIN" ? "Administrator" : "Member")}
+                {user.title || roleLabel(user.role)}
               </p>
             </div>
             <button

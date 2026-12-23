@@ -6,12 +6,13 @@ import { isProduction } from "@/lib/env";
 import { signOAuthState } from "@/lib/tokens";
 import { buildGmailAuthUrl } from "@/lib/email/gmail";
 import { badRequest } from "@/lib/errors";
+import { ADMIN_ROLES } from "@/lib/roles";
 
 export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
   try {
-    const session = await requireApiUser(req, { roles: ["ADMIN"] });
+    const session = await requireApiUser(req, { roles: ADMIN_ROLES });
     const nonce = randomToken(24);
     const state = signOAuthState({
       userId: session.user.id,

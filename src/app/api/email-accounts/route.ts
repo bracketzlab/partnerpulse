@@ -6,6 +6,7 @@ import { createResendAccount, ensureSmtpAccountForOrganization, toSafeAccount } 
 import { isGmailConfigured } from "@/lib/email/gmail";
 import { getAiProvider, isSmtpConfigured } from "@/lib/env";
 import { conflict } from "@/lib/errors";
+import { ADMIN_ROLES } from "@/lib/roles";
 
 export const runtime = "nodejs";
 
@@ -36,7 +37,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await requireApiUser(req, { roles: ["ADMIN"], mutating: true });
+    const session = await requireApiUser(req, { roles: ADMIN_ROLES, mutating: true });
     const body = resendAccountSchema.parse(await readJson(req));
     const existing = await prisma.emailAccount.findFirst({
       where: {

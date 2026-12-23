@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { randomToken, sha256Hex } from "@/lib/crypto";
 import { isProduction } from "@/lib/env";
+import { isAdminRole, type AppRole } from "@/lib/roles";
 
 export const SESSION_COOKIE = "pp_session";
 export const OAUTH_STATE_COOKIE = "pp_oauth_state";
@@ -16,7 +17,7 @@ export interface SessionUser {
   email: string;
   name: string;
   title: string;
-  role: "ADMIN" | "MEMBER";
+  role: AppRole;
   organization: {
     id: string;
     name: string;
@@ -132,7 +133,7 @@ export async function requireUser(): Promise<AuthSession> {
 
 export async function requireAdminPage(): Promise<AuthSession> {
   const session = await requireUser();
-  if (session.user.role !== "ADMIN") redirect("/dashboard");
+  if (!isAdminRole(session.user.role)) redirect("/dashboard");
   return session;
 }
 

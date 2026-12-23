@@ -7,6 +7,7 @@ import { logActivity } from "@/lib/audit";
 import { getAiProvider } from "@/lib/env";
 import { isGmailConfigured } from "@/lib/email/gmail";
 import { getJobQueueSnapshot } from "@/lib/queue/jobs";
+import { isAdminRole } from "@/lib/roles";
 
 export const runtime = "nodejs";
 
@@ -44,7 +45,7 @@ export async function PATCH(req: NextRequest) {
     const organizationId = session.user.organizationId;
     const body = settingsUpdateSchema.parse(await readJson(req));
 
-    if (body.organization && session.user.role !== "ADMIN") {
+    if (body.organization && !isAdminRole(session.user.role)) {
       throw forbidden("Only an administrator can change organization and compliance settings.");
     }
 

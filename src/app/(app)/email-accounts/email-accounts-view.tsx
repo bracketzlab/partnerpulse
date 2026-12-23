@@ -32,6 +32,7 @@ import { AccountStatusBadge, ProviderBadge } from "@/components/status-badges";
 import { ACCOUNT_LIMIT_GUARDRAILS } from "@/lib/constants";
 import { apiFetch, deleteJson, errorMessage, patchJson, postJson } from "@/lib/client-api";
 import { formatDateTime, formatRelative } from "@/lib/format";
+import { isAdminRole, type AppRole } from "@/lib/roles";
 
 interface SafeAccount {
   id: string;
@@ -82,10 +83,10 @@ export function EmailAccountsView({
   role,
   initialCapabilities,
 }: {
-  role: "ADMIN" | "MEMBER";
+  role: AppRole;
   initialCapabilities: Capabilities;
 }) {
-  const isAdmin = role === "ADMIN";
+  const isAdmin = isAdminRole(role);
   const [accounts, setAccounts] = useState<SafeAccount[]>([]);
   const [capabilities, setCapabilities] = useState<Capabilities>(initialCapabilities);
   const [loading, setLoading] = useState(true);

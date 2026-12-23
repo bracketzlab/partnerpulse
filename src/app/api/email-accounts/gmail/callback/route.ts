@@ -8,6 +8,7 @@ import { decryptAccountCredentials, encryptAccountCredentials, toSafeAccount } f
 import { logActivity } from "@/lib/audit";
 import { getAppUrl, isProduction } from "@/lib/env";
 import { logger, describeError } from "@/lib/logger";
+import { isAdminRole } from "@/lib/roles";
 
 export const runtime = "nodejs";
 
@@ -50,7 +51,7 @@ export async function GET(request: NextRequest) {
     if (!session || session.user.id !== payload.userId || session.user.organizationId !== payload.organizationId) {
       return redirectWith(request, "/login");
     }
-    if (session.user.role !== "ADMIN") {
+    if (!isAdminRole(session.user.role)) {
       return redirectWith(request, "/email-accounts?error=Only%20an%20administrator%20can%20connect%20sender%20accounts.");
     }
 

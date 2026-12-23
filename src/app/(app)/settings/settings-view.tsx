@@ -22,13 +22,14 @@ import { Badge } from "@/components/ui/badge";
 import { EMAIL_STYLES } from "@/lib/constants";
 import { apiFetch, errorMessage, patchJson } from "@/lib/client-api";
 import { formatDateTime } from "@/lib/format";
+import { isAdminRole, roleLabel, type AppRole } from "@/lib/roles";
 import { SuppressionsPanel } from "./suppressions-panel";
 
 interface Profile {
   name: string;
   title: string;
   email: string;
-  role: "ADMIN" | "MEMBER";
+  role: AppRole;
 }
 
 interface Organization {
@@ -106,8 +107,8 @@ function CapabilityRow({ label, ok, detail }: { label: string; ok: boolean; deta
   );
 }
 
-export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
-  const isAdmin = role === "ADMIN";
+export function SettingsView({ role }: { role: AppRole }) {
+  const isAdmin = isAdminRole(role);
   const [data, setData] = useState<SettingsPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -280,7 +281,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
                 <span>
                   Sign-in email: <strong className="text-navy-900">{profile.email}</strong>
                 </span>
-                <Badge variant={profile.role === "ADMIN" ? "info" : "outline"}>{profile.role === "ADMIN" ? "Administrator" : "Member"}</Badge>
+                <Badge variant={isAdminRole(profile.role) ? "info" : "outline"}>{roleLabel(profile.role)}</Badge>
               </div>
               <div className="flex justify-end">
                 <Button type="submit" size="sm" loading={savingProfile}>

@@ -13,7 +13,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind
 - [Features](#features)
 - [How the workflow works](#how-the-workflow-works)
 - [Quick start (local)](#quick-start-local)
-- [Demo accounts and seeded data](#demo-accounts-and-seeded-data)
+- [Seeded workspace](#seeded-workspace)
 - [Environment variables](#environment-variables)
 - [AI providers and grounding rules](#ai-providers-and-grounding-rules)
 - [Importing data](#importing-data)
@@ -44,7 +44,7 @@ Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind
 - **Sending safeguards** — human approval gate, suppression and unsubscribe enforcement, rolling 24h and 1h limits, minimum send interval, idempotency keys, transient-failure retries with backoff, automatic pause on account/auth problems, hard-bounce/complaint/unsubscribe handling, and compliance footers with `List-Unsubscribe` / RFC 8058 one-click headers.
 - **Analytics** — imported, researched, drafts generated/approved/rejected, sent, delivered, bounced, failed, replied, positive replies, unsubscribed, campaign performance and a 14-day sent/replied trend. Opens are explicitly **not tracked**.
 - **Settings & compliance** — profile, organization name, sender company name, registered postal address, support email, website, default tone, timezone, calendar link, and a searchable suppression + permanent unsubscribe register.
-- **Security** — DB-backed sessions in HttpOnly cookies, bcrypt password hashes, same-origin enforcement for mutating requests, role checks (ADMIN/MEMBER), Zod request validation, DB-backed login rate limiting, centralized error responses, and audit logging (`ActivityLog`).
+- **Security** — DB-backed sessions in HttpOnly cookies, bcrypt password hashes, same-origin enforcement for mutating requests, role checks (SUPER_ADMIN/ADMIN/MEMBER), Zod request validation, DB-backed login rate limiting, centralized error responses, and audit logging (`ActivityLog`).
 
 ---
 
@@ -109,7 +109,7 @@ DIRECT_URL="postgresql://postgres.<PROJECT_REF>:<DB_PASSWORD>@aws-0-<REGION>.poo
 ```bash
 npm run db:deploy      # prisma migrate deploy (production-safe, applies committed migrations)
 # or: npm run db:migrate  # prisma migrate dev during local schema work
-npm run db:seed        # demo workspace + accounts (see below)
+npm run db:seed        # clean database + seed admin/workspace (see below)
 ```
 
 ### 4. Run the app and worker
@@ -125,38 +125,28 @@ Or run a single worker tick manually: `npm run worker:once`.
 
 Open <http://localhost:3000> and sign in.
 
-### Local demo mode
+### Local mock provider
 
-The included `.env.example` ships with `AI_PROVIDER=mock` so the full flow can be exercised without an OpenAI key. The seed data includes mock-provider research and drafts, a review queue, approved prospects, a draft campaign, and a historical completed campaign. The demo Gmail account is deliberately **not connected** (see below).
+The included `.env.example` ships with `AI_PROVIDER=mock` so the full flow can be exercised without an OpenAI key. The seed only creates the workspace and one admin user; import or add prospects in the UI to start a workflow.
 
 ---
 
-## Demo accounts and seeded data
+## Seeded workspace
 
-`npm run db:seed` **deletes any existing organization with the same `SEED_ORG_SLUG`** and recreates the workspace. A fresh database is recommended for production (do not run the demo seed there, or change the seed env vars first and delete the seeded demo records).
+`npm run db:seed` **removes all existing application data** (prospects, campaigns, drafts, email accounts, suppressions, sessions, activity, jobs and workspaces) and recreates a single clean workspace with one super admin user. `_prisma_migrations` is left untouched.
 
-Default credentials (override via `SEED_ADMIN_*` / `SEED_MEMBER_*` environment variables):
+Default credentials (override via `SEED_ADMIN_*` / `SEED_ORG_*` environment variables):
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | `aman@bracketzlab.com` | `PartnerPulse123!` |
-| Member | `priya@bracketzlab.com` | `PartnerPulse123!` |
-
-> These are seed/demo credentials only. Change or remove them before using a seeded instance anywhere publicly reachable.
+| Admin | `aman.sultan@bracketzlab.com` | `Password123!` |
 
 What the seed creates:
 
-- **Organization**: BracketzLab, with a demo registered postal address, support email, timezone `Australia/Sydney`, default tone Professional & direct, and a calendar link.
-- **15 prospects** across logistics, trades, property, civil, dental and marine services, with statuses covering New, Researched, Needs review, Ready, Contacted, Replied, Unsubscribed, Bounced and Archived.
-- **Research** for 14 prospects (mock provider): mostly `COMPLETED` with a cited website source; one `NEEDS_REVIEW` with no verified evidence; one archived.
-- **Drafts**: approved current drafts (ready for campaigns), one draft waiting in review, and one rejected earlier JATT Logistics version superseded by v2. The draft with no contact name greets **“Hello Northern Beaches Plumbing Team,”**.
-- **Demo Gmail sender** (`aman@bracketzlab.com`) with status **`NEEDS_REATTENTION`** — its encrypted demo tokens are expired. It gives the historical completed campaign a sender; it cannot send. **No fake connected credentials are seeded.**
-- **Completed campaign** “Q4 Logistics & Trades Outbound” with 6 recipients: 2 replied (1 positive, 1 neutral), 2 delivered, 1 hard bounce, 1 unsubscribe, with matching `EmailEvent`s, suppression entries and an unsubscribe record.
-- **Draft campaign** “Facility & Civil Services Pilot” with 3 pending recipients (approved, ready to send once a sender is connected).
-- **Suppression list**: the unsubscribed address, the hard-bounced address, and one manual suppression; plus one permanent unsubscribe record.
-- **Activity log** and completed background job history.
+- **Organization**: `BracketzLab` (slug `bracketzlab`) with default settings.
+- **Super admin user**: `Aman Sultan Baig`, title `Founder & CEO`, role `SUPER_ADMIN` (has all administrator permissions).
 
-To send from a seeded workspace, connect a real Gmail mailbox (OAuth) or add a Resend sender in **Email Accounts**, then edit or create a campaign using that connected account.
+Nothing else is seeded — no demo prospects, research, drafts, campaigns, email accounts, suppressions, activity logs or member accounts. Add a real Gmail mailbox (OAuth), Resend sender or SMTP account in **Email Accounts** when you are ready to send.
 
 ---
 
@@ -438,7 +428,7 @@ The **Settings** page shows queue counts (pending, processing, failed, completed
 - Serve over HTTPS so session cookies are marked `Secure` and OAuth redirects use the HTTPS `APP_URL`.
 - Back up PostgreSQL and protect the encryption key separately from the database.
 - Never expose the worker tick without `CRON_SECRET` or admin auth.
-- Replace the seeded demo credentials and compliance address before real outreach.
+- Replace the seeded admin credentials and compliance address before real outreach.
 
 ---
 
@@ -557,9 +547,8 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 | `SMTP_FROM_NAME` | optional | Display name in the From header (default `BracketzLab`). |
 | `RESEND_WEBHOOK_SECRET` | for Resend webhooks | Svix signing secret for `/api/webhooks/resend`. Without it the endpoint returns 503. |
 | `DEMO_MODE` | optional | Informational flag for demo deployments. |
-| `SEED_ORG_NAME`, `SEED_ORG_SLUG` | seed only | Seeded workspace name/slug. Seed deletes an existing workspace with the same slug. |
+| `SEED_ORG_NAME`, `SEED_ORG_SLUG` | seed only | Seeded workspace name/slug. `npm run db:seed` wipes all application data before seeding. |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_ADMIN_NAME`, `SEED_ADMIN_TITLE` | seed only | Admin login/profile. |
-| `SEED_MEMBER_EMAIL`, `SEED_MEMBER_PASSWORD`, `SEED_MEMBER_NAME`, `SEED_MEMBER_TITLE` | seed only | Member login/profile. |
 | `COMPLIANCE_FALLBACK_ADDRESS` | optional | Fallback placeholder footer address. The app blocks campaign start until a real address is saved in Settings. |
 
 ---
@@ -575,7 +564,7 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 - **Nothing sends with a scheduled/active campaign** — ensure the worker/cron is running (`npm run worker` or tick endpoint with `CRON_SECRET`), the campaign time has arrived, recipients are `PENDING`, and limits have not been reached.
 - **Research always “Needs manual review”** — the website must be fetchable and public, or notes/web-search citations must provide verifiable evidence. Add a working website or documented evidence and rerun research; check `AI_PROVIDER`/`OPENAI_API_KEY` if using OpenAI.
 - **Draft generation blocked** — run research first; research must be latest and `COMPLETED`. Suppressed/unsubscribed/archived/bounced prospects are blocked.
-- **Seed fails with unique constraint** — rerun `npm run db:seed` (it replaces the workspace for the same slug) or point `SEED_ORG_SLUG` at a new workspace slug.
+- **Seed fails with unique constraint** — rerun `npm run db:seed` (it wipes all application data and recreates the workspace/admin) or point `SEED_ORG_SLUG` at a new workspace slug.
 
 ---
 
