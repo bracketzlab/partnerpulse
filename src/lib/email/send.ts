@@ -1,6 +1,6 @@
 import "server-only";
 import type { EmailAccount, Organization } from "@prisma/client";
-import { getAppUrl } from "@/lib/env";
+import { getEmailPublicAppUrl } from "@/lib/env";
 import { signUnsubscribeToken } from "@/lib/tokens";
 import { buildOutboundContent } from "@/lib/email/mime";
 import { decryptAccountCredentials, type GmailCredentials, type ResendCredentials } from "@/lib/email/accounts";
@@ -13,7 +13,7 @@ export function buildUnsubscribeUrl(recipientId: string): string {
   const token = signUnsubscribeToken(recipientId);
   // GET redirects to the confirmation page; POST from a mailbox provider performs
   // RFC 8058 one-click unsubscribe.
-  return `${getAppUrl()}/api/unsubscribe?token=${encodeURIComponent(token)}`;
+  return `${getEmailPublicAppUrl()}/api/unsubscribe?token=${encodeURIComponent(token)}`;
 }
 
 export function isComplianceAddressConfigured(organization: Pick<Organization, "complianceAddress">): boolean {

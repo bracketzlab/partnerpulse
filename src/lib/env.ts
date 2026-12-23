@@ -19,6 +19,21 @@ export function getAppUrl() {
   return url.replace(/\/+$/, "");
 }
 
+/**
+ * Public base URL used for links embedded in outbound email (unsubscribe).
+ * Keep APP_URL local for OAuth/dev while pointing this at a publicly reachable
+ * HTTPS deployment so recipients do not receive localhost links.
+ */
+export function getEmailPublicAppUrl() {
+  const url =
+    process.env.EMAIL_PUBLIC_APP_URL ||
+    process.env.PUBLIC_APP_URL ||
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000";
+  return url.replace(/\/+$/, "");
+}
+
 export function getAuthSecret() {
   const secret = process.env.AUTH_SECRET;
   if (secret && secret.length >= 32) return secret;

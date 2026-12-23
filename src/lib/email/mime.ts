@@ -105,7 +105,6 @@ export function buildGmailRawMessage(args: {
     "Content-Transfer-Encoding: base64",
     `List-Unsubscribe: <${sanitizeHeaderValue(args.unsubscribeUrl)}>`,
     "List-Unsubscribe-Post: List-Unsubscribe=One-Click",
-    "Auto-Submitted: auto-generated",
     "",
     bodyBase64,
   ];

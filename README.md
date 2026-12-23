@@ -168,7 +168,8 @@ Optional/integration-specific:
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `SMTP_FROM_NAME`
 - `RESEND_WEBHOOK_SECRET`
 - `CRON_SECRET`, `WORKER_POLL_INTERVAL_MS`, `WORKER_ID`
-- `APP_URL` (used in unsubscribe links, OAuth redirect defaults, and same-origin checks)
+- `APP_URL` (used for OAuth redirect defaults and same-origin checks)
+- `EMAIL_PUBLIC_APP_URL` (public HTTPS URL used in outbound email unsubscribe links; falls back to `APP_URL`)
 
 ---
 
@@ -520,7 +521,8 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NODE_ENV` | prod | `development` / `production`. Production requires real secrets and sets Secure cookies. |
-| `APP_URL` | prod | Public base URL, e.g. `https://partnerpulse.example.com`. Used in unsubscribe links and OAuth redirect defaults. |
+| `APP_URL` | prod | Base URL, e.g. `https://partnerpulse.example.com`. Used in OAuth redirect defaults and same-origin checks. |
+| `EMAIL_PUBLIC_APP_URL` | for outbound email | Public HTTPS base URL used in unsubscribe links / headers in sent email. Falls back to `APP_URL`. Set this before sending real campaigns when `APP_URL` is localhost. |
 | `DATABASE_URL` | yes | Runtime PostgreSQL connection string. On Supabase use the session pooler (port 5432) with `connection_limit=3&pool_timeout=30&connect_timeout=30` for a local/long-running server; on serverless platforms (Vercel/Lambda) use the transaction pooler (port 6543) with `pgbouncer=true&connection_limit=1&pool_timeout=30&connect_timeout=30`. |
 | `DIRECT_URL` | migrations | Direct/session-mode PostgreSQL connection string (port 5432) used by Prisma Migrate/Studio (`directUrl` in `prisma/schema.prisma`). On Supabase use the direct or session pooler string. |
 | `AUTH_SECRET` | yes (prod) | ≥32-char random string; signs OAuth state (and fallback unsubscribe secret). A dev fallback exists only outside production. |

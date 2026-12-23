@@ -115,7 +115,6 @@ export async function sendViaSmtp(args: {
       headers: {
         "List-Unsubscribe": `<${sanitizeHeaderValue(message.unsubscribeUrl)}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
-        "Auto-Submitted": "auto-generated",
       },
     });
     const messageId = typeof info.messageId === "string" && info.messageId ? info.messageId : `${message.idempotencyKey}@smtp`;

@@ -83,7 +83,6 @@ describe("email MIME helpers", () => {
     expect(decoded).toContain("To: <person@prospect.com>");
     expect(decoded).toContain("List-Unsubscribe: <https://app.example.com/unsubscribe?token=abc>");
     expect(decoded).toContain("List-Unsubscribe-Post: List-Unsubscribe=One-Click");
-    expect(decoded).toContain("Auto-Submitted: auto-generated");
     expect(decoded).toContain("Date: Fri, 02 Jan 2026 03:04:05 GMT");
     expect(decoded).toContain("Subject: Quick question about dispatch");
     const body = decoded.split("\r\n\r\n")[1].replace(/\r\n/g, "");
