@@ -173,7 +173,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
   );
 
   return (
-    <div className="flex min-h-screen bg-[#f6f8fb]">
+    <div className="flex min-h-screen bg-slate-50">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[248px] lg:block">{sidebar}</aside>
 
       {mobileOpen ? (
@@ -189,32 +189,27 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[248px]">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-slate-200/80 bg-white/85 px-4 backdrop-blur-md lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white px-6">
+          <div className="flex items-center gap-4">
             <button
               type="button"
-              className="rounded-lg p-2 text-navy-800 hover:bg-slate-100 lg:hidden"
+              className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-2 text-sm">
-              <Inbox className="hidden h-4 w-4 text-slate-400 sm:block" />
-              <span className="hidden text-slate-400 sm:inline">PartnerPulse</span>
-              <span className="hidden text-slate-300 sm:inline">/</span>
-              <span className="font-medium text-navy-900">{pageTitle(pathname)}</span>
-            </div>
+            <h1 className="text-xl font-bold text-slate-900">{pageTitle(pathname)}</h1>
           </div>
           <div className="flex items-center gap-3">
-            <span className="hidden max-w-[220px] truncate text-xs text-slate-500 md:block">{user.email}</span>
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-[11px] font-semibold text-white">
+            <span className="hidden text-sm text-slate-500 md:block">{user.organizationName}</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-500 text-xs font-semibold text-white">
               {initials(user.name)}
             </span>
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="flex-1 p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

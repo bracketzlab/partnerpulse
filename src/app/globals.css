@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    --background: 210 33% 98%;
-    --foreground: 213 51% 13%;
+    --background: 248 250 252;
+    --foreground: 15 23 42;
     --card: 0 0% 100%;
-    --card-foreground: 213 51% 13%;
+    --card-foreground: 15 23 42;
     --popover: 0 0% 100%;
-    --popover-foreground: 213 51% 13%;
-    --primary: 174 66% 29%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 214 32% 95%;
-    --secondary-foreground: 213 40% 20%;
-    --muted: 214 32% 95%;
-    --muted-foreground: 215 16% 45%;
-    --accent: 174 45% 94%;
-    --accent-foreground: 174 64% 22%;
+    --popover-foreground: 15 23 42;
+    --primary: 20 184 166;
+    --primary-foreground: 255 255 255;
+    --secondary: 241 245 249;
+    --secondary-foreground: 15 23 42;
+    --muted: 241 245 249;
+    --muted-foreground: 100 116 139;
+    --accent: 240 253 250;
+    --accent-foreground: 15 23 42;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 28% 90%;
-    --input: 214 24% 86%;
-    --ring: 174 66% 32%;
-    --radius: 0.75rem;
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 20 184 166;
+    --radius: 0.5rem;
   }
 
   * {
@@ -40,7 +40,7 @@
   }
 
   ::selection {
-    @apply bg-teal-200 text-navy-950;
+    @apply bg-teal-100 text-teal-900;
   }
 }
 
