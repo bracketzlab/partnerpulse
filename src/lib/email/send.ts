@@ -6,6 +6,7 @@ import { buildOutboundContent } from "@/lib/email/mime";
 import { decryptAccountCredentials, type GmailCredentials, type ResendCredentials } from "@/lib/email/accounts";
 import { sendViaGmail } from "@/lib/email/gmail";
 import { sendViaResend } from "@/lib/email/resend";
+import { sendViaSmtp } from "@/lib/email/smtp";
 import type { OutboundEmail, ProviderSendResult } from "@/lib/email/types";
 
 export function buildUnsubscribeUrl(recipientId: string): string {
@@ -54,6 +55,9 @@ export async function deliverViaProvider(args: {
   account: EmailAccount;
   message: OutboundEmail;
 }): Promise<ProviderSendResult> {
+  if (args.account.provider === "SMTP") {
+    return sendViaSmtp({ account: args.account, message: args.message });
+  }
   const credentials = decryptAccountCredentials(args.account);
   if (args.account.provider === "GMAIL") {
     return sendViaGmail({

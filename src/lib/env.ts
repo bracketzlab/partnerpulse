@@ -80,6 +80,33 @@ export function getResendWebhookSecret() {
   return process.env.RESEND_WEBHOOK_SECRET || "";
 }
 
+export function getSmtpConfig() {
+  const host = (process.env.SMTP_HOST || "").trim();
+  const portValue = Number((process.env.SMTP_PORT || "465").trim());
+  const port = Number.isFinite(portValue) && portValue > 0 ? portValue : 465;
+  const user = (process.env.SMTP_USER || "").trim();
+  const password = process.env.SMTP_PASSWORD || "";
+  const fromEmail = (process.env.SMTP_FROM_EMAIL || user).trim().toLowerCase();
+  const fromName = (process.env.SMTP_FROM_NAME || "BracketzLab").trim() || "BracketzLab";
+  const secureFlag = (process.env.SMTP_SECURE || "").trim().toLowerCase();
+  // Default to implicit TLS for port 465; set SMTP_SECURE=false to use STARTTLS (e.g. port 587).
+  const secure = secureFlag ? secureFlag === "true" || secureFlag === "1" || secureFlag === "ssl" : port === 465;
+  return {
+    host,
+    port,
+    secure,
+    user,
+    password,
+    fromEmail,
+    fromName,
+    configured: Boolean(host && user && password && fromEmail),
+  };
+}
+
+export function isSmtpConfigured() {
+  return getSmtpConfig().configured;
+}
+
 export function getComplianceFallbackAddress() {
   return (
     process.env.COMPLIANCE_FALLBACK_ADDRESS ||

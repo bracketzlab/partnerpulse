@@ -20,6 +20,7 @@ import { requireUser } from "@/lib/auth";
 import { getAnalytics } from "@/lib/analytics";
 import { listCampaigns } from "@/lib/campaigns/query";
 import { isComplianceAddressConfigured } from "@/lib/email/send";
+import { ensureSmtpAccountForOrganization } from "@/lib/email/accounts";
 import { isGmailConfigured } from "@/lib/email/gmail";
 import { formatDateTime, formatNumber, formatRelative } from "@/lib/format";
 import { PageHeader } from "@/components/layout/page-header";
@@ -64,6 +65,7 @@ function StatCard({
 export default async function DashboardPage() {
   const session = await requireUser();
   const organizationId = session.user.organizationId;
+  await ensureSmtpAccountForOrganization(organizationId);
 
   const [
     analytics,

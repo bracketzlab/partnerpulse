@@ -134,10 +134,11 @@ export const REPLY_SENTIMENT_LABELS: Record<ReplySentimentValue, string> = {
   NEGATIVE: "Negative",
 };
 
-export type ProviderValue = "GMAIL" | "RESEND";
+export type ProviderValue = "GMAIL" | "RESEND" | "SMTP";
 export const PROVIDER_LABELS: Record<ProviderValue, string> = {
   GMAIL: "Gmail",
   RESEND: "Resend",
+  SMTP: "SMTP",
 };
 
 export type AccountStatusValue = "CONNECTED" | "NEEDS_REATTENTION" | "DISCONNECTED";
@@ -315,6 +316,7 @@ export const ACCOUNT_LIMIT_GUARDRAILS: Record<
 > = {
   GMAIL: { maxDaily: 400, maxHourly: 80, minIntervalSeconds: 5, defaultDaily: 80, defaultHourly: 20, defaultIntervalSeconds: 45 },
   RESEND: { maxDaily: 500, maxHourly: 100, minIntervalSeconds: 2, defaultDaily: 200, defaultHourly: 50, defaultIntervalSeconds: 5 },
+  SMTP: { maxDaily: 500, maxHourly: 100, minIntervalSeconds: 5, defaultDaily: 200, defaultHourly: 50, defaultIntervalSeconds: 15 },
 };
 
 export const MAX_IMPORT_FILE_BYTES = 10 * 1024 * 1024;

@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { AccountStatusBadge, PriorityBadge, ProviderBadge, ProspectStatusBadge } from "@/components/status-badges";
-import { ACCOUNT_LIMIT_GUARDRAILS, emailStyleLabel } from "@/lib/constants";
+import { ACCOUNT_LIMIT_GUARDRAILS, emailStyleLabel, type ProviderValue } from "@/lib/constants";
 import { apiFetch, errorMessage, postJson } from "@/lib/client-api";
 
 export interface WizardAccount {
@@ -73,7 +73,7 @@ export function CampaignWizard({
 
   function applyAccountDefaults(account: WizardAccount | null) {
     if (!account) return;
-    const guardrail = ACCOUNT_LIMIT_GUARDRAILS[account.provider as "GMAIL" | "RESEND"] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL;
+    const guardrail = ACCOUNT_LIMIT_GUARDRAILS[account.provider as ProviderValue] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL;
     setDailyLimit(String(Math.min(account.dailyLimit, guardrail.maxDaily)));
     setHourlyLimit(String(Math.min(account.hourlyLimit, guardrail.maxHourly, account.dailyLimit)));
     setMinIntervalSeconds(String(Math.max(account.minIntervalSeconds, guardrail.minIntervalSeconds)));
@@ -132,7 +132,7 @@ export function CampaignWizard({
 
   const limitsHelp = useMemo(() => {
     if (!selectedAccount) return null;
-    const guardrail = ACCOUNT_LIMIT_GUARDRAILS[selectedAccount.provider as "GMAIL" | "RESEND"] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL;
+    const guardrail = ACCOUNT_LIMIT_GUARDRAILS[selectedAccount.provider as ProviderValue] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL;
     return {
       maxDaily: Math.min(selectedAccount.dailyLimit, guardrail.maxDaily),
       maxHourly: Math.min(selectedAccount.hourlyLimit, guardrail.maxHourly),
@@ -307,9 +307,9 @@ export function CampaignWizard({
                           disabled={disabled}
                           onChange={() => {
                             setAccountId(account.id);
-                            setDailyLimit(String(Math.min(account.dailyLimit, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as "GMAIL" | "RESEND"] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).maxDaily)));
-                            setHourlyLimit(String(Math.min(account.hourlyLimit, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as "GMAIL" | "RESEND"] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).maxHourly, account.dailyLimit)));
-                            setMinIntervalSeconds(String(Math.max(account.minIntervalSeconds, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as "GMAIL" | "RESEND"] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).minIntervalSeconds)));
+                            setDailyLimit(String(Math.min(account.dailyLimit, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as ProviderValue] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).maxDaily)));
+                            setHourlyLimit(String(Math.min(account.hourlyLimit, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as ProviderValue] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).maxHourly, account.dailyLimit)));
+                            setMinIntervalSeconds(String(Math.max(account.minIntervalSeconds, (ACCOUNT_LIMIT_GUARDRAILS[account.provider as ProviderValue] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL).minIntervalSeconds)));
                           }}
                         />
                         <span className="min-w-0 flex-1">

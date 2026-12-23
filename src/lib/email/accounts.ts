@@ -5,6 +5,7 @@ import { ACCOUNT_LIMIT_GUARDRAILS } from "@/lib/constants";
 import { AppError, conflict, notFound, unprocessable } from "@/lib/errors";
 import { decryptSecret, encryptSecret } from "@/lib/crypto";
 import { logActivity } from "@/lib/audit";
+import { getSmtpConfig } from "@/lib/env";
 
 export interface GmailCredentials {
   accessToken: string;
@@ -19,7 +20,22 @@ export interface ResendCredentials {
   apiKey: string;
 }
 
-export type StoredCredentials = GmailCredentials | ResendCredentials;
+export interface SmtpCredentials {
+  source: "env";
+}
+
+export type StoredCredentials = GmailCredentials | ResendCredentials | SmtpCredentials;
+
+function providerLabel(provider: EmailProvider) {
+  switch (provider) {
+    case "GMAIL":
+      return "Gmail";
+    case "RESEND":
+      return "Resend";
+    case "SMTP":
+      return "SMTP";
+  }
+}
 
 export type SafeEmailAccount = Omit<EmailAccount, "credentialsEncrypted">;
 
@@ -78,18 +94,16 @@ export function validateAccountLimits(
   if (!Number.isInteger(hourlyLimit) || hourlyLimit < 1) throw unprocessable("Hourly limit must be a whole number of at least 1.");
   if (!Number.isInteger(minIntervalSeconds) || minIntervalSeconds < guardrail.minIntervalSeconds) {
     throw unprocessable(
-      `Minimum interval for ${provider === "GMAIL" ? "Gmail" : "Resend"} must be at least ${guardrail.minIntervalSeconds} seconds to respect provider rate limits.`,
+      `Minimum interval for ${providerLabel(provider)} must be at least ${guardrail.minIntervalSeconds} seconds to respect provider rate limits.`,
     );
   }
   if (dailyLimit > guardrail.maxDaily) {
     throw unprocessable(
-      `Daily limit for ${provider === "GMAIL" ? "Gmail" : "Resend"} cannot exceed ${guardrail.maxDaily} emails — PartnerPulse keeps sending conservative to protect deliverability and stay within provider limits.`,
+      `Daily limit for ${providerLabel(provider)} cannot exceed ${guardrail.maxDaily} emails — PartnerPulse keeps sending conservative to protect deliverability and stay within provider limits.`,
     );
   }
   if (hourlyLimit > guardrail.maxHourly) {
-    throw unprocessable(
-      `Hourly limit for ${provider === "GMAIL" ? "Gmail" : "Resend"} cannot exceed ${guardrail.maxHourly} emails.`,
-    );
+    throw unprocessable(`Hourly limit for ${providerLabel(provider)} cannot exceed ${guardrail.maxHourly} emails.`);
   }
   if (hourlyLimit > dailyLimit) {
     throw unprocessable("Hourly limit cannot be higher than the daily limit.");
@@ -123,6 +137,61 @@ export function validateCampaignLimits(
     throw unprocessable("Campaign limits exceed PartnerPulse's provider-compliant ceilings.");
   }
   return limits;
+}
+
+/**
+ * Ensures the environment-configured SMTP mailbox exists as a connected sender
+ * account for this organization. Managed entirely via SMTP_* env variables.
+ */
+export async function ensureSmtpAccountForOrganization(organizationId: string) {
+  const config = getSmtpConfig();
+  if (!config.configured) return null;
+  const email = config.fromEmail.toLowerCase();
+  const displayName = config.fromName;
+
+  const existing = await prisma.emailAccount.findFirst({
+    where: { organizationId, provider: "SMTP" },
+  });
+
+  if (existing) {
+    if (
+      existing.email !== email ||
+      existing.displayName !== displayName ||
+      existing.status !== "CONNECTED" ||
+      existing.lastError
+    ) {
+      return prisma.emailAccount.update({
+        where: { id: existing.id },
+        data: { email, displayName, status: "CONNECTED", lastError: null },
+      });
+    }
+    return existing;
+  }
+
+  const existingDefault = await prisma.emailAccount.findFirst({
+    where: { organizationId, isDefault: true },
+    select: { id: true },
+  });
+  const limits = defaultAccountLimits("SMTP");
+  const makeDefault = !existingDefault;
+
+  return prisma.$transaction(async (tx) => {
+    if (makeDefault) {
+      await tx.emailAccount.updateMany({ where: { organizationId }, data: { isDefault: false } });
+    }
+    return tx.emailAccount.create({
+      data: {
+        organizationId,
+        provider: "SMTP",
+        email,
+        displayName,
+        status: "CONNECTED",
+        isDefault: makeDefault,
+        credentialsEncrypted: encryptAccountCredentials({ source: "env" }),
+        ...limits,
+      },
+    });
+  });
 }
 
 export async function createResendAccount(input: {
@@ -209,6 +278,9 @@ export async function updateEmailAccount(input: {
   if (input.data.apiKey && account.provider !== "RESEND") {
     throw unprocessable("API keys can only be updated for Resend accounts. Reconnect Gmail through OAuth instead.");
   }
+  if (account.provider === "SMTP" && input.data.displayName !== undefined) {
+    throw unprocessable("The SMTP sender identity is managed by the server SMTP_* environment variables.");
+  }
 
   const limits = validateAccountLimits(
     account.provider,
@@ -280,6 +352,9 @@ export async function deleteEmailAccount(input: {
     include: { _count: { select: { campaigns: true } } },
   });
   if (!account) throw notFound("Email account not found.");
+  if (account.provider === "SMTP") {
+    throw conflict("This sender is managed by the server SMTP_* environment variables and cannot be removed here.");
+  }
   if (account._count.campaigns > 0) {
     throw conflict("This sender account is referenced by one or more campaigns and cannot be deleted. Disconnect it after those campaigns are complete.");
   }

@@ -2,9 +2,9 @@ import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { apiError, getClientIp, jsonOk, readJson, requireApiUser } from "@/lib/api";
 import { resendAccountSchema } from "@/lib/validations";
-import { createResendAccount, toSafeAccount } from "@/lib/email/accounts";
+import { createResendAccount, ensureSmtpAccountForOrganization, toSafeAccount } from "@/lib/email/accounts";
 import { isGmailConfigured } from "@/lib/email/gmail";
-import { getAiProvider } from "@/lib/env";
+import { getAiProvider, isSmtpConfigured } from "@/lib/env";
 import { conflict } from "@/lib/errors";
 
 export const runtime = "nodejs";
@@ -12,6 +12,7 @@ export const runtime = "nodejs";
 export async function GET(req: NextRequest) {
   try {
     const session = await requireApiUser(req);
+    await ensureSmtpAccountForOrganization(session.user.organizationId);
     const accounts = await prisma.emailAccount.findMany({
       where: { organizationId: session.user.organizationId },
       orderBy: [{ isDefault: "desc" }, { createdAt: "asc" }],
@@ -24,6 +25,7 @@ export async function GET(req: NextRequest) {
       capabilities: {
         gmailOAuth: isGmailConfigured(),
         resend: true,
+        smtp: isSmtpConfigured(),
         aiProvider: getAiProvider(),
       },
     });

@@ -21,7 +21,7 @@ export async function POST(req: NextRequest, context: RouteContext) {
     });
     if (!account) throw notFound("Email account not found.");
     if (account.provider !== "GMAIL") {
-      throw conflict("Reply sync is automatic for Resend through webhooks. Manual sync is only available for Gmail.");
+      throw conflict("Reply sync is automatic for Resend through webhooks. Manual sync is only available for Gmail; SMTP mailboxes are not synced.");
     }
     if (account.status !== "CONNECTED") {
       throw conflict("Reconnect this Gmail account before syncing replies.");

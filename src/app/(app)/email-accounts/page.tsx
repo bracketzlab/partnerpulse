@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireUser } from "@/lib/auth";
-import { getAiProvider } from "@/lib/env";
+import { getAiProvider, isSmtpConfigured } from "@/lib/env";
 import { isGmailConfigured } from "@/lib/email/gmail";
 import { PageHeader } from "@/components/layout/page-header";
 import { EmailAccountsView } from "./email-accounts-view";
@@ -23,6 +23,7 @@ export default async function EmailAccountsPage() {
         initialCapabilities={{
           gmailOAuth: isGmailConfigured(),
           resend: true,
+          smtp: isSmtpConfigured(),
           aiProvider: getAiProvider(),
         }}
       />

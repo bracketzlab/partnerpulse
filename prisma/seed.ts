@@ -15,7 +15,14 @@ import { PrismaClient, type Prisma } from "@prisma/client";
 import { encryptSecret } from "../src/lib/crypto";
 import { hashPassword } from "../src/lib/password";
 
-const prisma = new PrismaClient();
+// Seeding runs one large interactive transaction. On Supabase, use the
+// session-mode/direct connection (DIRECT_URL) when available — it works on
+// IPv4 without transaction-pooler limits — and allow enough time for the
+// high-latency round trips to a remote database.
+const seedDatabaseUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
+const prisma = new PrismaClient(
+  seedDatabaseUrl ? { datasources: { db: { url: seedDatabaseUrl } } } : undefined,
+);
 
 const orgName = process.env.SEED_ORG_NAME || "BracketzLab";
 const orgSlug = process.env.SEED_ORG_SLUG || "bracketzlab";
@@ -1993,7 +2000,7 @@ async function main() {
         member: memberEmail,
       };
     },
-    { timeout: 30_000, maxWait: 10_000 },
+    { timeout: 300_000, maxWait: 30_000 },
   );
 
   console.log("PartnerPulse seed complete.");

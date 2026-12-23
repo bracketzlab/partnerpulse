@@ -11,7 +11,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  serverExternalPackages: ["xlsx"],
+  serverExternalPackages: ["xlsx", "nodemailer"],
   async headers() {
     return [
       {

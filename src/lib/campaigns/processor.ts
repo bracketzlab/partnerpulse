@@ -532,7 +532,7 @@ async function processCampaign(
             action: "email.sent",
             entityType: "CampaignRecipient",
             entityId: candidate.id,
-            description: `Sent “${draftRecord.subject.slice(0, 120)}” to ${candidate.email} via ${provider === "GMAIL" ? "Gmail" : "Resend"}.`,
+            description: `Sent “${draftRecord.subject.slice(0, 120)}” to ${candidate.email} via ${provider === "GMAIL" ? "Gmail" : provider === "RESEND" ? "Resend" : "SMTP"}.`,
             metadata: { recipientId: candidate.id, provider, providerMessageId: result.providerMessageId },
           },
           tx,

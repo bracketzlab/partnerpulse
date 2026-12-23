@@ -68,7 +68,7 @@ Key invariant: **nothing is auto-sent, and no email is generated without researc
 ### Prerequisites
 
 - Node.js **20.19+** (22 recommended)
-- PostgreSQL 14+ (or the local Prisma Postgres dev server shown below)
+- A Supabase project (or any PostgreSQL 14+ database)
 - Optional: an OpenAI API key for real AI research/writing (`AI_PROVIDER=openai`)
 - Optional: Google Cloud OAuth credentials for Gmail sending, or a Resend account with a verified sending domain
 
@@ -89,26 +89,20 @@ openssl rand -hex 24      # CRON_SECRET (optional but recommended)
 
 `CREDENTIALS_ENCRYPTION_KEY` must decode to exactly 32 bytes (base64 or 64-char hex). Changing it makes existing stored provider credentials unreadable — accounts must be reconnected.
 
-### 2. Start PostgreSQL
+### 2. Connect Supabase Postgres
 
-**Option A — local Postgres** (adjust the URL to your instance):
+Open your Supabase project → **Connect** → **ORM/Prisma** and copy the two connection strings into `.env` (URL-encode special characters in the database password):
 
-```bash
-docker run --name partnerpulse-db -e POSTGRES_USER=partnerpulse -e POSTGRES_PASSWORD=partnerpulse \
-  -e POSTGRES_DB=partnerpulse -p 5432:5432 -d postgres:16-alpine
-# .env:
-# DATABASE_URL=postgresql://partnerpulse:partnerpulse@localhost:5432/partnerpulse?schema=public
+```env
+# Runtime queries — session pooler, port 5432 (stable for a local/long-running server)
+DATABASE_URL="postgresql://postgres.<PROJECT_REF>:<DB_PASSWORD>@aws-0-<REGION>.pooler.supabase.com:5432/postgres?schema=public&connection_limit=3&pool_timeout=30&connect_timeout=30"
+# Migrations/seed — session-mode pooler, port 5432 (IPv4)
+DIRECT_URL="postgresql://postgres.<PROJECT_REF>:<DB_PASSWORD>@aws-0-<REGION>.pooler.supabase.com:5432/postgres?schema=public"
 ```
 
-**Option B — Prisma local dev Postgres** (no Docker needed):
+`DATABASE_URL` is used by the app/worker at runtime; `DIRECT_URL` is used by `prisma migrate` and `prisma studio` (configured via `directUrl` in `prisma/schema.prisma`). For serverless deployments (Vercel/Lambda) use the **transaction pooler** for `DATABASE_URL` instead: port `6543` with `?pgbouncer=true&connection_limit=1&pool_timeout=30`. The app uses Prisma over the Postgres protocol, so `SUPABASE_URL`/`SUPABASE_PUBLISHABLE_KEY`/`SUPABASE_SECRET_KEY`/`SUPABASE_JWKS_URL` are not required for database access.
 
-```bash
-npx prisma dev --detach --name partnerpulse
-# Copy the printed connection URL into DATABASE_URL and append &pgbouncer=true&connection_limit=2
-# e.g. postgresql://postgres:postgres@localhost:51214/partnerpulse?schema=public&pgbouncer=true&connection_limit=2
-```
-
-> With `prisma dev`'s local proxy, keep `pgbouncer=true` and a small `connection_limit=2` in the URL. Without `pgbouncer=true`, a second process using the same proxy can hit `prepared statement "s0" already exists`; without a low connection limit, the local dev database can drop under concurrent requests. For pooled production databases (PgBouncer), add `pgbouncer=true` as well (use your provider's recommended connection limit).
+> Use the **Session pooler** host (port `5432`) for `DIRECT_URL` rather than the direct `db.<PROJECT_REF>.supabase.co` host: the direct endpoint is IPv6-only and fails with `P1001` on IPv4-only networks (many ISPs/containers). Copy the exact pooler host from Supabase Dashboard → Connect → ORM/Prisma (e.g. `aws-0-<region>` or `aws-1-<region>`). For other providers (Neon, Railway, RDS, local Postgres), set both `DATABASE_URL` and `DIRECT_URL` to their connection strings.
 
 ### 3. Apply migrations and seed
 
@@ -172,7 +166,7 @@ Copy `.env.example` to `.env` and fill in values. See the [full reference](#envi
 
 Minimum required for development:
 
-- `DATABASE_URL`
+- `DATABASE_URL` (runtime queries) and `DIRECT_URL` (migrations/seed)
 - `AUTH_SECRET` (32+ characters)
 - `CREDENTIALS_ENCRYPTION_KEY` (base64 or hex, decoding to 32 bytes)
 
@@ -181,6 +175,7 @@ Optional/integration-specific:
 - `UNSUBSCRIBE_SECRET` (falls back to `AUTH_SECRET`)
 - `AI_PROVIDER`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_REASONING_EFFORT`, `OPENAI_ENABLE_WEB_SEARCH`, `OPENAI_WEB_SEARCH_TOOL`
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_OAUTH_REDIRECT_URI`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM_EMAIL`, `SMTP_FROM_NAME`
 - `RESEND_WEBHOOK_SECRET`
 - `CRON_SECRET`, `WORKER_POLL_INTERVAL_MS`, `WORKER_ID`
 - `APP_URL` (used in unsubscribe links, OAuth redirect defaults, and same-origin checks)
@@ -471,16 +466,16 @@ The app also builds with `AI_PROVIDER=mock` and no external credentials. Pages a
 
 `Dockerfile` builds a production image with the Next.js standalone-less server (`npm run start`) and includes the Prisma CLI and worker script. `docker-entrypoint.sh` runs `prisma migrate deploy` before starting the web service.
 
-### Docker Compose (app + worker + Postgres)
+### Docker Compose (app + worker)
 
-1. Copy `.env.example` to `.env` and fill in secrets. Keep `APP_URL=http://localhost:3000` for local compose or your public URL. You can leave `DATABASE_URL` in `.env` for local non-Docker commands; Compose overrides it for containers to point at the `db` service.
+1. Copy `.env.example` to `.env` and fill in secrets plus Supabase `DATABASE_URL` / `DIRECT_URL`. Keep `APP_URL=http://localhost:3000` for local compose or your public URL.
 2. Start the stack:
 
 ```bash
 docker compose up -d --build
 ```
 
-3. Apply migrations happen automatically on the web container start. Seed demo data (optional):
+3. Migrations run automatically on the web container start. Seed demo data (optional):
 
 ```bash
 docker compose exec web npm run db:seed
@@ -490,8 +485,7 @@ docker compose exec web npm run db:seed
 
 Services:
 
-- `db`: PostgreSQL 16 with a named volume `partnerpulse_pgdata`.
-- `web`: app on port 3000, runs migrations on startup.
+- `web`: app on port 3000, runs migrations on startup against `DIRECT_URL`.
 - `worker`: same image, runs the background worker; `RUN_MIGRATIONS=false` so it doesn't race migrations.
 
 > Containers read `.env` via `env_file`, and `.env` is excluded from the image build context by `.dockerignore`. Do not bake secrets into the image.
@@ -508,13 +502,13 @@ The image healthcheck hits `GET /api/auth/logout` (unauthenticated health probe 
 
 ### External managed Postgres
 
-Works with any PostgreSQL provider (Neon, Supabase, Railway, RDS, etc.). Set `DATABASE_URL` (add `?sslmode=require` / `pgbouncer=true` as appropriate). Run `npx prisma migrate deploy` once per release before starting the new web/worker version (or keep `RUN_MIGRATIONS=true` on a single web task). Deploy the worker as a separate long-running service or schedule the HTTP cron tick.
+Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set `DATABASE_URL` for runtime queries and `DIRECT_URL` for migrations. On Supabase, use the transaction pooler (port `6543`) with `?pgbouncer=true&connection_limit=1` for `DATABASE_URL`, and the direct/session-mode connection (port `5432`) for `DIRECT_URL`. Run `npx prisma migrate deploy` once per release before starting the new web/worker version (or keep `RUN_MIGRATIONS=true` on a single web task). Deploy the worker as a separate long-running service or schedule the HTTP cron tick.
 
 ---
 
 ## Production deployment checklist
 
-- [ ] Provision PostgreSQL and set `DATABASE_URL`; take regular backups.
+- [ ] Provision Supabase (or other PostgreSQL) and set `DATABASE_URL` + `DIRECT_URL`; take regular backups.
 - [ ] Set `NODE_ENV=production` and `APP_URL=https://your-domain`.
 - [ ] Generate and store `AUTH_SECRET`, `CREDENTIALS_ENCRYPTION_KEY` (base64/hex 32 bytes), `UNSUBSCRIBE_SECRET`, `CRON_SECRET`.
 - [ ] Run `npm run db:deploy` (`prisma migrate deploy`).
@@ -537,7 +531,8 @@ Works with any PostgreSQL provider (Neon, Supabase, Railway, RDS, etc.). Set `DA
 | --- | --- | --- |
 | `NODE_ENV` | prod | `development` / `production`. Production requires real secrets and sets Secure cookies. |
 | `APP_URL` | prod | Public base URL, e.g. `https://partnerpulse.example.com`. Used in unsubscribe links and OAuth redirect defaults. |
-| `DATABASE_URL` | yes | PostgreSQL connection string. Add `pgbouncer=true` when using a transaction pooler. For local `prisma dev` use `pgbouncer=true&connection_limit=2`. |
+| `DATABASE_URL` | yes | Runtime PostgreSQL connection string. On Supabase use the session pooler (port 5432) with `connection_limit=3&pool_timeout=30&connect_timeout=30` for a local/long-running server; on serverless platforms (Vercel/Lambda) use the transaction pooler (port 6543) with `pgbouncer=true&connection_limit=1&pool_timeout=30&connect_timeout=30`. |
+| `DIRECT_URL` | migrations | Direct/session-mode PostgreSQL connection string (port 5432) used by Prisma Migrate/Studio (`directUrl` in `prisma/schema.prisma`). On Supabase use the direct or session pooler string. |
 | `AUTH_SECRET` | yes (prod) | ≥32-char random string; signs OAuth state (and fallback unsubscribe secret). A dev fallback exists only outside production. |
 | `CREDENTIALS_ENCRYPTION_KEY` | yes | Base64 or 64-char hex decoding to exactly 32 bytes; AES-256-GCM key for provider credentials. |
 | `UNSUBSCRIBE_SECRET` | optional | Separate ≥24-char HMAC secret for unsubscribe tokens; falls back to `AUTH_SECRET`. |
@@ -553,6 +548,13 @@ Works with any PostgreSQL provider (Neon, Supabase, Railway, RDS, etc.). Set `DA
 | `GOOGLE_CLIENT_ID` | for Gmail | Google OAuth client ID. |
 | `GOOGLE_CLIENT_SECRET` | for Gmail | Google OAuth client secret. |
 | `GOOGLE_OAUTH_REDIRECT_URI` | optional | Defaults to `{APP_URL}/api/email-accounts/gmail/callback`. |
+| `SMTP_HOST` | for SMTP | SMTP server host, e.g. `smtp.hostinger.com`. |
+| `SMTP_PORT` | for SMTP | `465` (SSL, default) or `587` (STARTTLS). |
+| `SMTP_SECURE` | for SMTP | `true` for implicit SSL (465), `false` for STARTTLS (587). Defaults to `true` when port is 465. |
+| `SMTP_USER` | for SMTP | Full mailbox address used for SMTP authentication, e.g. `info@bracketzlab.com`. |
+| `SMTP_PASSWORD` | for SMTP | Password for that mailbox. |
+| `SMTP_FROM_EMAIL` | for SMTP | From address for all SMTP mail, e.g. `info@bracketzlab.com` (defaults to `SMTP_USER`). |
+| `SMTP_FROM_NAME` | optional | Display name in the From header (default `BracketzLab`). |
 | `RESEND_WEBHOOK_SECRET` | for Resend webhooks | Svix signing secret for `/api/webhooks/resend`. Without it the endpoint returns 503. |
 | `DEMO_MODE` | optional | Informational flag for demo deployments. |
 | `SEED_ORG_NAME`, `SEED_ORG_SLUG` | seed only | Seeded workspace name/slug. Seed deletes an existing workspace with the same slug. |

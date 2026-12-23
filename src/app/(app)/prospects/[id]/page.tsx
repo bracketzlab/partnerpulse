@@ -563,7 +563,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                     <li key={event.id} className="flex items-start justify-between gap-3 py-2">
                       <div>
                         <p className="font-medium text-navy-900">{event.type.toLowerCase().replace(/_/g, " ")}</p>
-                        <p className="text-xs text-slate-500">{event.provider === "GMAIL" ? "Gmail" : "Resend"} · {formatDateTime(event.occurredAt)}</p>
+                        <p className="text-xs text-slate-500">{event.provider === "GMAIL" ? "Gmail" : event.provider === "RESEND" ? "Resend" : "SMTP"} · {formatDateTime(event.occurredAt)}</p>
                       </div>
                       <Badge variant="outline">{event.type}</Badge>
                     </li>

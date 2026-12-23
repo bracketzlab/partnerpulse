@@ -6,8 +6,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  // Direct/session connection used by Prisma Migrate and db push.
+  // On Supabase, DATABASE_URL points at the transaction pooler (port 6543)
+  // and DIRECT_URL points at the direct or session-mode connection (port 5432).
+  directUrl = env("DIRECT_URL")
 }
 
 enum UserRole {
@@ -86,6 +90,7 @@ enum ReplySentiment {
 enum EmailProvider {
   GMAIL
   RESEND
+  SMTP
 }
 
 enum EmailAccountStatus {

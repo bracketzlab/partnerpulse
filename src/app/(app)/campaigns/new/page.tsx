@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
 import { isComplianceAddressConfigured } from "@/lib/email/send";
+import { ensureSmtpAccountForOrganization } from "@/lib/email/accounts";
 import { PageHeader } from "@/components/layout/page-header";
 import { CampaignWizard, type WizardAccount } from "./campaign-wizard";
 
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function NewCampaignPage() {
   const session = await requireUser();
   const organizationId = session.user.organizationId;
+  await ensureSmtpAccountForOrganization(organizationId);
   const [accounts, organization] = await Promise.all([
     prisma.emailAccount.findMany({
       where: { organizationId },

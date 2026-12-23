@@ -35,7 +35,7 @@ import { formatDateTime, formatRelative } from "@/lib/format";
 
 interface SafeAccount {
   id: string;
-  provider: "GMAIL" | "RESEND";
+  provider: "GMAIL" | "RESEND" | "SMTP";
   email: string;
   displayName: string;
   status: string;
@@ -54,6 +54,7 @@ interface SafeAccount {
 interface Capabilities {
   gmailOAuth: boolean;
   resend: boolean;
+  smtp: boolean;
   aiProvider: string;
 }
 
@@ -314,6 +315,13 @@ export function EmailAccountsView({
           <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 font-medium text-teal-800 ring-1 ring-teal-200">
             <AtSign className="h-3 w-3" /> Resend API key
           </span>
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium ring-1 ${
+              capabilities.smtp ? "bg-teal-50 text-teal-800 ring-teal-200" : "bg-slate-50 text-slate-500 ring-slate-200"
+            }`}
+          >
+            <AtSign className="h-3 w-3" /> SMTP {capabilities.smtp ? "ready" : "not configured"}
+          </span>
         </div>
         {isAdmin ? (
           <div className="flex flex-wrap items-center gap-2">
@@ -442,6 +450,8 @@ export function EmailAccountsView({
                       <p>Replies are matched by mailbox sync; opens are not tracked.</p>
                     ) : account.provider === "RESEND" ? (
                       <p>Delivery, bounce and complaint events arrive through the signed Resend webhook.</p>
+                    ) : account.provider === "SMTP" ? (
+                      <p>Managed by the server SMTP_* environment variables. Sends from the configured mailbox.</p>
                     ) : null}
                   </div>
 
@@ -479,15 +489,19 @@ export function EmailAccountsView({
                           <Pencil className="mr-1.5 h-3.5 w-3.5" /> Edit
                         </Button>
                       ) : null}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="ml-auto text-rose-700 hover:bg-rose-50 hover:text-rose-800"
-                        onClick={() => setDeleteTarget(account)}
-                        disabled={working !== null}
-                      >
-                        <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Remove
-                      </Button>
+                      {account.provider !== "SMTP" ? (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="ml-auto text-rose-700 hover:bg-rose-50 hover:text-rose-800"
+                          onClick={() => setDeleteTarget(account)}
+                          disabled={working !== null}
+                        >
+                          <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Remove
+                        </Button>
+                      ) : (
+                        <span className="ml-auto self-center text-[11px] text-slate-400">Managed via SMTP_* env</span>
+                      )}
                     </div>
                   ) : null}
                 </CardContent>
@@ -507,7 +521,7 @@ export function EmailAccountsView({
           </CardHeader>
           <CardContent>
             <div className="grid gap-3 sm:grid-cols-2">
-              {(["GMAIL", "RESEND"] as const).map((provider) => {
+              {(["GMAIL", "RESEND", "SMTP"] as const).map((provider) => {
                 const guardrail = ACCOUNT_LIMIT_GUARDRAILS[provider];
                 return (
                   <div key={provider} className="rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs">
@@ -548,6 +562,10 @@ export function EmailAccountsView({
             <p>
               <strong className="text-navy-900">Resend (API key):</strong> add a sender whose domain is verified in Resend. Delivery,
               bounce and complaint events are recorded from signed webhooks at <code className="rounded bg-slate-100 px-1">/api/webhooks/resend</code>.
+            </p>
+            <p>
+              <strong className="text-navy-900">SMTP (env):</strong> configured with <code className="rounded bg-slate-100 px-1">SMTP_*</code>{" "}
+              environment variables. The From address always uses <code className="rounded bg-slate-100 px-1">SMTP_FROM_EMAIL</code>.
             </p>
             <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
               Accounts can show <strong>Needs reconnection</strong> when a token expires, is revoked, or credentials cannot be refreshed.
