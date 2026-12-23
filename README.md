@@ -143,7 +143,7 @@ Default credentials (override via `SEED_ADMIN_*` / `SEED_ORG_*` environment vari
 
 What the seed creates:
 
-- **Organization**: `BracketzLab` (slug `bracketzlab`) with default settings.
+- **Organization**: `BracketzLab` (slug `bracketzlab`) with default settings and the registered postal address from `SEED_ORG_COMPLIANCE_ADDRESS` configured for compliance.
 - **Super admin user**: `Aman Sultan Baig`, title `Founder & CEO`, role `SUPER_ADMIN` (has all administrator permissions).
 
 Nothing else is seeded — no demo prospects, research, drafts, campaigns, email accounts, suppressions, activity logs or member accounts. Add a real Gmail mailbox (OAuth), Resend sender or SMTP account in **Email Accounts** when you are ready to send.
@@ -548,6 +548,7 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 | `RESEND_WEBHOOK_SECRET` | for Resend webhooks | Svix signing secret for `/api/webhooks/resend`. Without it the endpoint returns 503. |
 | `DEMO_MODE` | optional | Informational flag for demo deployments. |
 | `SEED_ORG_NAME`, `SEED_ORG_SLUG` | seed only | Seeded workspace name/slug. `npm run db:seed` wipes all application data before seeding. |
+| `SEED_ORG_COMPLIANCE_ADDRESS` | seed only | Registered postal address saved on the seeded workspace (required before campaigns can start). |
 | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, `SEED_ADMIN_NAME`, `SEED_ADMIN_TITLE` | seed only | Admin login/profile. |
 | `COMPLIANCE_FALLBACK_ADDRESS` | optional | Fallback placeholder footer address. The app blocks campaign start until a real address is saved in Settings. |
 

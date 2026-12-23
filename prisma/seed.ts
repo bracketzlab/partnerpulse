@@ -20,6 +20,7 @@ const prisma = new PrismaClient(
 
 const orgName = (process.env.SEED_ORG_NAME || "BracketzLab").trim();
 const orgSlug = (process.env.SEED_ORG_SLUG || "bracketzlab").trim().toLowerCase();
+const orgComplianceAddress = (process.env.SEED_ORG_COMPLIANCE_ADDRESS || "").trim();
 const adminEmail = (process.env.SEED_ADMIN_EMAIL || "aman.sultan@bracketzlab.com").trim().toLowerCase();
 const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Password123!";
 const adminName = (process.env.SEED_ADMIN_NAME || "Aman Sultan Baig").trim();
@@ -59,6 +60,7 @@ async function main() {
       data: {
         name: orgName,
         slug: orgSlug,
+        ...(orgComplianceAddress ? { complianceAddress: orgComplianceAddress } : {}),
       },
     });
 
