@@ -197,6 +197,7 @@ model User {
   draftsGenerated     EmailDraft[]       @relation("DraftGenerator")
   draftsApproved      EmailDraft[]       @relation("DraftApprover")
   campaigns           Campaign[]
+  createdProspects    Prospect[]     @relation("ProspectCreator")
   emailAccounts       EmailAccount[]
   activityLogs        ActivityLog[]
   suppressions        SuppressionList[]
@@ -245,6 +246,7 @@ model Prospect {
   id                String         @id @default(cuid())
   organizationId    String
   importBatchId     String?
+  createdByUserId   String?
   companyName       String
   contactName       String?
   decisionMakerRole String?
@@ -268,6 +270,7 @@ model Prospect {
 
   organization      Organization   @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   importBatch       ImportBatch?   @relation(fields: [importBatchId], references: [id], onDelete: SetNull)
+  createdBy         User?          @relation("ProspectCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
   research          ProspectResearch[]
   drafts            EmailDraft[]
   campaignRecipients CampaignRecipient[]
@@ -282,6 +285,7 @@ model Prospect {
   @@index([organizationId, priority])
   @@index([organizationId, createdAt])
   @@index([organizationId, companyName])
+  @@index([createdByUserId])
 }
 
 model ProspectResearch {

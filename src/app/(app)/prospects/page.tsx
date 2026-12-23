@@ -32,11 +32,19 @@ export default async function ProspectsPage({
     id: prospect.id,
     companyName: prospect.companyName,
     contactName: prospect.contactName,
+    decisionMakerRole: prospect.decisionMakerRole,
     email: prospect.email,
     website: prospect.website,
+    linkedinUrl: prospect.linkedinUrl,
     country: prospect.country,
     industry: prospect.industry,
+    companySize: prospect.companySize,
+    opportunity: prospect.opportunity,
+    businessEvidence: prospect.businessEvidence,
+    researchSource: prospect.researchSource,
     priority: prospect.priority,
+    notes: prospect.notes,
+    createdByUserId: prospect.createdByUserId,
     status: prospect.status,
     createdAt: prospect.createdAt.toISOString(),
     lastResearchedAt: prospect.lastResearchedAt?.toISOString() ?? null,
@@ -214,7 +222,7 @@ export default async function ProspectsPage({
           </div>
         </div>
       ) : (
-        <ProspectsTable rows={rows} total={result.total} />
+        <ProspectsTable rows={rows} total={result.total} currentUserId={session.user.id} />
       )}
 
       {result.totalPages > 1 ? (

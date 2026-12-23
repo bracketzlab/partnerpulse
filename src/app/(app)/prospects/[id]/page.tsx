@@ -60,6 +60,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
     where: { id, organizationId },
     include: {
       importBatch: { select: { filename: true, createdAt: true } },
+      createdBy: { select: { name: true } },
       research: { orderBy: { createdAt: "desc" }, take: 5 },
       drafts: {
         orderBy: [{ version: "desc" }],
@@ -77,6 +78,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
     },
   });
   if (!prospect) notFound();
+  const canEdit = prospect.createdByUserId === session.user.id;
 
   const latestResearch = prospect.research[0] ?? null;
   const evidence = latestResearch ? parseArray<{ claim: string; sourceUrl?: string | null; sourceTitle?: string | null }>(latestResearch.evidence) : [];
@@ -137,19 +139,22 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
           </p>
           <p className="mt-1 text-xs text-slate-400">
             Added {formatDate(prospect.createdAt)}
+            {prospect.createdBy ? ` by ${prospect.createdBy.name}` : ""}
             {prospect.importBatch ? ` via ${prospect.importBatch.filename}` : " manually"}
             {prospect.lastResearchedAt ? ` · Researched ${formatRelative(prospect.lastResearchedAt)}` : ""}
           </p>
         </div>
         <div className="relative flex flex-wrap items-center gap-2">
-          <ProspectFormDialog
-            prospect={editable}
-            trigger={
-              <Button variant="outline" size="sm">
-                Edit details
-              </Button>
-            }
-          />
+          {canEdit ? (
+            <ProspectFormDialog
+              prospect={editable}
+              trigger={
+                <Button variant="outline" size="sm">
+                  Edit details
+                </Button>
+              }
+            />
+          ) : null}
           <ProspectDetailActions prospectId={prospect.id} status={prospect.status} email={prospect.email} />
         </div>
       </div>

@@ -10,17 +10,27 @@ import { PriorityBadge, ProspectStatusBadge, ResearchStatusBadge, DraftStatusBad
 import { postJson, errorMessage } from "@/lib/client-api";
 import { MAX_BULK_RESEARCH } from "@/lib/constants";
 import { formatDate, formatRelative } from "@/lib/format";
+import { Pencil } from "lucide-react";
 import Link from "next/link";
+import { ProspectFormDialog } from "./prospect-form-dialog";
 
 export interface ProspectRow {
   id: string;
   companyName: string;
   contactName: string | null;
+  decisionMakerRole: string | null;
   email: string | null;
   website: string | null;
+  linkedinUrl: string | null;
   country: string | null;
   industry: string | null;
+  companySize: string | null;
+  opportunity: string | null;
+  businessEvidence: string | null;
+  researchSource: string | null;
   priority: string;
+  notes: string | null;
+  createdByUserId: string | null;
   status: string;
   createdAt: string;
   lastResearchedAt: string | null;
@@ -30,7 +40,15 @@ export interface ProspectRow {
 
 const RESEARCH_BLOCKED = new Set(["UNSUBSCRIBED", "BOUNCED", "ARCHIVED"]);
 
-export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: number }) {
+export function ProspectsTable({
+  rows,
+  total,
+  currentUserId,
+}: {
+  rows: ProspectRow[];
+  total: number;
+  currentUserId: string;
+}) {
   const router = useRouter();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [working, setWorking] = useState(false);
@@ -138,12 +156,14 @@ export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: nu
               <TableHead>Email</TableHead>
               <TableHead>Priority</TableHead>
               <TableHead className="text-right">Added</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((row) => {
               const blocked = RESEARCH_BLOCKED.has(row.status);
               const isSelected = selected.has(row.id);
+              const canEdit = row.createdByUserId === currentUserId;
               return (
                 <TableRow key={row.id} className={isSelected ? "bg-teal-50/40" : undefined}>
                   <TableCell className="pr-0">
@@ -204,6 +224,34 @@ export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: nu
                     <PriorityBadge priority={row.priority} />
                   </TableCell>
                   <TableCell className="text-right text-xs text-slate-500">{formatDate(row.createdAt)}</TableCell>
+                  <TableCell className="text-right">
+                    {canEdit ? (
+                      <ProspectFormDialog
+                        prospect={{
+                          id: row.id,
+                          companyName: row.companyName,
+                          contactName: row.contactName,
+                          decisionMakerRole: row.decisionMakerRole,
+                          email: row.email,
+                          website: row.website,
+                          linkedinUrl: row.linkedinUrl,
+                          country: row.country,
+                          industry: row.industry,
+                          companySize: row.companySize,
+                          opportunity: row.opportunity,
+                          businessEvidence: row.businessEvidence,
+                          researchSource: row.researchSource,
+                          priority: row.priority,
+                          notes: row.notes,
+                        }}
+                        trigger={
+                          <Button variant="ghost" size="sm" className="h-8 px-2 text-xs">
+                            <Pencil className="mr-1 h-3.5 w-3.5" /> Edit
+                          </Button>
+                        }
+                      />
+                    ) : null}
+                  </TableCell>
                 </TableRow>
               );
             })}

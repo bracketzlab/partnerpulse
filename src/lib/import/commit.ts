@@ -80,6 +80,7 @@ export async function commitImport(input: CommitImportInput): Promise<CommitImpo
         const people: Array<Record<string, unknown>> = toCreate.map((row) => ({
           organizationId: input.organizationId,
           importBatchId: batch.id,
+          createdByUserId: input.userId,
           companyName: row.prospect.companyName,
           contactName: row.prospect.contactName,
           decisionMakerRole: row.prospect.decisionMakerRole,

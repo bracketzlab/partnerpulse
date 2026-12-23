@@ -62,6 +62,7 @@ export async function POST(req: NextRequest) {
     const prospect = await prisma.prospect.create({
       data: {
         organizationId,
+        createdByUserId: session.user.id,
         companyName: body.companyName,
         contactName: body.contactName,
         decisionMakerRole: body.decisionMakerRole,

@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { apiError, getClientIp, jsonOk, readJson, requireApiUser } from "@/lib/api";
 import { prospectUpdateSchema } from "@/lib/validations";
 import { normalizeWebsite, normalizeEmail, extractRawEmail } from "@/lib/import/process";
-import { conflict, notFound } from "@/lib/errors";
+import { conflict, forbidden, notFound } from "@/lib/errors";
 import { logActivity } from "@/lib/audit";
 
 export const runtime = "nodejs";
@@ -35,6 +35,9 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const existing = await prisma.prospect.findFirst({ where: { id, organizationId } });
     if (!existing) throw notFound("Prospect not found.");
+    if (existing.createdByUserId !== session.user.id) {
+      throw forbidden("Only the user who created this prospect can edit it.");
+    }
 
     const body = prospectUpdateSchema.parse(await readJson(req));
     const data: Record<string, unknown> = {};
