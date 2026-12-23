@@ -103,7 +103,7 @@ export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: nu
   return (
     <div>
       {selectedEligible.length > 0 ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 shadow-sm">
           <p className="text-sm text-teal-900">
             <span className="font-semibold">{selectedEligible.length}</span> selected for research
             {overLimit ? ` (limit ${MAX_BULK_RESEARCH} per batch)` : ""}
@@ -119,7 +119,7 @@ export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: nu
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -209,7 +209,7 @@ export function ProspectsTable({ rows, total }: { rows: ProspectRow[]; total: nu
             })}
           </TableBody>
         </Table>
-        <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/60 px-3 py-2 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-slate-100 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 px-3.5 py-2.5 text-[11px] text-slate-500">
           <span>Showing {rows.length} of {total} prospects</span>
           <span>Select up to {MAX_BULK_RESEARCH} for a research batch</span>
         </div>

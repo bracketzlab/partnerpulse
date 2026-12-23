@@ -149,12 +149,12 @@ export function CampaignControls({ campaign }: { campaign: CampaignControlProps 
             </DialogDescription>
           </DialogHeader>
           {!accountReady ? (
-            <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+            <p className="rounded-xl border border-rose-200/80 bg-rose-50/80 px-3 py-2 text-xs text-rose-800">
               {campaign.accountEmail} is not connected. Reconnect it in Email Accounts before starting.
             </p>
           ) : null}
           <div className="space-y-3">
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/80 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
               <input
                 type="radio"
                 name="campaign-start-mode"
@@ -169,7 +169,7 @@ export function CampaignControls({ campaign }: { campaign: CampaignControlProps 
                 </span>
               </span>
             </label>
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-slate-200 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/80 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
               <input
                 type="radio"
                 name="campaign-start-mode"

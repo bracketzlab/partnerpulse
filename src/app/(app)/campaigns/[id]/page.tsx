@@ -135,7 +135,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
       />
 
       {campaign.lastError && campaign.status !== "PAUSED" ? (
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/80 px-4 py-3 text-[13px] leading-relaxed text-amber-900">
+        <div className="mb-5 flex items-start gap-2.5 rounded-2xl border border-amber-200/80 bg-amber-50/80 px-4 py-3 text-[13px] leading-relaxed text-amber-900">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             <strong>Last campaign notice:</strong> {campaign.lastError}
@@ -143,7 +143,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
         </div>
       ) : null}
       {campaign.emailAccount.status !== "CONNECTED" && ["DRAFT", "ACTIVE", "PAUSED", "SCHEDULED"].includes(campaign.status) ? (
-        <div className="mb-5 flex flex-col gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-4 py-3 text-[13px] text-rose-800 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-rose-200/80 bg-gradient-to-r from-rose-50/90 via-rose-50/60 to-white px-4 py-3 text-[13px] text-rose-800 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <span className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             Sender account {campaign.emailAccount.email} is not connected right now. Reconnect it before starting or resuming.
@@ -156,17 +156,20 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         {statCards.map((item) => (
-          <div key={item.label} className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
-            <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              {item.icon} {item.label}
+          <div key={item.label} className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/50 p-4 shadow-card">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                {item.icon}
+              </span>
+              {item.label}
             </p>
-            <p className={`mt-1 text-2xl font-semibold tabular-nums ${item.tone}`}>{formatNumber(item.value)}</p>
-            <p className="mt-0.5 truncate text-[11px] text-slate-400">{item.hint}</p>
+            <p className={`mt-2.5 text-[26px] font-semibold leading-none tabular-nums tracking-[-0.03em] ${item.tone}`}>{formatNumber(item.value)}</p>
+            <p className="mt-2 truncate text-[11px] text-slate-400">{item.hint}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+      <div className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
           <span>
             <strong className="text-navy-900">{formatNumber(stats.sent)}</strong> of {formatNumber(stats.total)} recipients sent ·{" "}
@@ -175,7 +178,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
           <span>{sentPct}% sent</span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-          <div className="h-full rounded-full bg-teal-500 transition-all" style={{ width: `${Math.min(100, sentPct)}%` }} />
+          <div className="h-full rounded-full bg-gradient-to-r from-teal-600 via-teal-500 to-teal-400 transition-all duration-500" style={{ width: `${Math.min(100, sentPct)}%` }} />
         </div>
         {stats.total > 0 ? (
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
@@ -197,13 +200,14 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
         />
 
         <div className="space-y-6">
-          <Card>
+          <Card className="overflow-hidden">
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent" />
             <CardHeader>
               <CardTitle>Campaign setup</CardTitle>
               <CardDescription>Snapshot of the sender, schedule and limits.</CardDescription>
             </CardHeader>
             <CardContent>
-              <dl className="divide-y divide-slate-100 text-sm">
+              <dl className="divide-y divide-slate-100/80 text-sm">
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
                   <dt className="text-slate-500">Sender</dt>
                   <dd className="min-w-0">
@@ -291,7 +295,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
                 <ol className="relative space-y-4 border-l border-slate-200 pl-4">
                   {activity.map((item) => (
                     <li key={item.id} className="relative">
-                      <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full border-2 border-white bg-teal-500" />
+                      <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full border-2 border-white bg-teal-500 shadow-[0_0_0_3px_rgba(17,184,156,0.15)]" />
                       <p className="text-[13px] leading-snug text-navy-900">{item.description}</p>
                       <p className="mt-0.5 text-[11px] text-slate-400">
                         {item.user?.name ? `${item.user.name} · ` : ""}
@@ -304,7 +308,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
             </CardContent>
           </Card>
 
-          <div className="flex items-start gap-2 rounded-xl border border-slate-200/80 bg-white/70 px-4 py-3 text-[12px] leading-relaxed text-slate-500">
+          <div className="flex items-start gap-2 rounded-2xl border border-slate-300/80 bg-white/70 px-4 py-3 text-[12px] leading-relaxed text-slate-500">
             <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
             Recipient subjects and bodies are snapshotted when the campaign is created. If you edit or regenerate the source email
             later, queued recipients are cancelled and stay cancelled here for your records.

@@ -415,12 +415,12 @@ export function EmailGeneratorWorkspace({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-card">
+        <div className="inline-flex rounded-2xl border border-slate-200/80 bg-white/90 p-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => setTab("review")}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
-              tab === "review" ? "bg-navy-950 text-white shadow-sm" : "text-slate-600 hover:bg-slate-50"
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
+              tab === "review" ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-slate-600 hover:bg-slate-50"
             }`}
           >
             <FileText className="h-4 w-4" /> Review & approve
@@ -433,8 +433,8 @@ export function EmailGeneratorWorkspace({
           <button
             type="button"
             onClick={() => setTab("generate")}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition ${
-              tab === "generate" ? "bg-navy-950 text-white shadow-sm" : "text-slate-600 hover:bg-slate-50"
+            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
+              tab === "generate" ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-slate-600 hover:bg-slate-50"
             }`}
           >
             <Wand2 className="h-4 w-4" /> Generate new emails
@@ -450,7 +450,7 @@ export function EmailGeneratorWorkspace({
       </div>
 
       {pollUntil ? (
-        <div className="flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5 text-xs text-teal-900">
+        <div className="flex items-center gap-2 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 text-xs text-teal-900 shadow-sm">
           <Clock className="h-3.5 w-3.5" /> Background generation is running — this page refreshes automatically as drafts arrive.
         </div>
       ) : null}
@@ -466,7 +466,7 @@ export function EmailGeneratorWorkspace({
                   onClick={() => applyStatusFilter(item.key)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     statusFilter === item.key
-                      ? "bg-navy-950 text-white shadow-sm"
+                      ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
                       : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
                   }`}
                 >
@@ -479,8 +479,8 @@ export function EmailGeneratorWorkspace({
             </div>
 
             {selectedIds.size > 0 ? (
-              <div className="rounded-xl border border-teal-200 bg-teal-50/70 p-3">
-                <p className="text-xs font-medium text-teal-900">{selectedIds.size} selected</p>
+              <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-50/90 via-teal-50/50 to-white p-3.5 shadow-sm">
+                <p className="text-xs font-semibold text-teal-900">{selectedIds.size} selected</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" className="h-8" onClick={approveBulk} loading={working === "bulk"} disabled={busy}>
                     <ThumbsUp className="mr-1.5 h-3.5 w-3.5" /> Approve selected
@@ -507,10 +507,10 @@ export function EmailGeneratorWorkspace({
               </div>
             ) : null}
 
-            <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
               {filteredDrafts.length === 0 ? (
                 <div className="px-5 py-10 text-center">
-                  <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+                  <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
                     <Sparkles className="h-4 w-4" />
                   </span>
                   <p className="text-sm font-semibold text-navy-950">
@@ -533,7 +533,7 @@ export function EmailGeneratorWorkspace({
                     const active = draft.id === selectedId;
                     const checked = selectedIds.has(draft.id);
                     return (
-                      <li key={draft.id} className={`flex items-start gap-2.5 px-3 py-3 transition ${active ? "bg-teal-50/60" : "hover:bg-slate-50/70"}`}>
+                      <li key={draft.id} className={`flex items-start gap-2.5 px-3 py-3 transition ${active ? "bg-gradient-to-r from-teal-50/80 via-teal-50/40 to-white shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
                         <Checkbox
                           checked={checked}
                           onChange={() => toggleBulk(draft.id)}
@@ -571,8 +571,8 @@ export function EmailGeneratorWorkspace({
 
           <div className="min-w-0">
             {!selected ? (
-              <div className="rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-16 text-center">
-                <FileText className="mx-auto mb-3 h-6 w-6 text-slate-400" />
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 ring-1 ring-slate-200/70"><FileText className="h-5 w-5" /></span>
                 <p className="text-sm font-semibold text-navy-950">
                   {selectedId && drafts.some((draft) => draft.id === selectedId) === false ? "Loading the new draft…" : "Select a draft to review"}
                 </p>
@@ -582,8 +582,9 @@ export function EmailGeneratorWorkspace({
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-teal-50/35 p-5 shadow-card">
+                  <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent" />
+                  <div className="relative flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
@@ -618,7 +619,7 @@ export function EmailGeneratorWorkspace({
                   </div>
 
                   {selected.status === "APPROVED" ? (
-                    <div className="mt-4 flex items-start gap-2 rounded-lg border border-teal-200 bg-teal-50/70 px-3.5 py-2.5 text-[13px] text-teal-900">
+                    <div className="relative mt-4 flex items-start gap-2 rounded-xl border border-teal-200/80 bg-teal-50/70 px-3.5 py-2.5 text-[13px] text-teal-900">
                       <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
                       <span>
                         Approved{selected.approvedAt ? ` ${formatDateTime(selected.approvedAt)}` : ""} and available for campaigns.
@@ -627,19 +628,19 @@ export function EmailGeneratorWorkspace({
                     </div>
                   ) : null}
                   {selected.status === "REJECTED" ? (
-                    <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50/70 px-3.5 py-2.5 text-[13px] text-rose-800">
+                    <div className="mt-4 rounded-xl border border-rose-200/80 bg-rose-50/70 px-3.5 py-2.5 text-[13px] text-rose-800">
                       Rejected{selected.rejectedAt ? ` ${formatDateTime(selected.rejectedAt)}` : ""}.
                       {selected.rejectionReason ? ` Reason: ${selected.rejectionReason}` : ""} Edit it to revise, or regenerate a fresh draft.
                     </div>
                   ) : null}
                   {!selected.email ? (
-                    <div className="mt-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[13px] text-amber-900">
+                    <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2.5 text-[13px] text-amber-900">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                       Add a valid recipient email on the prospect before approving this email.
                     </div>
                   ) : null}
                   {selected.confidenceScore < 60 ? (
-                    <div className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[13px] text-amber-900">
+                    <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2.5 text-[13px] text-amber-900">
                       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                       Low confidence score — review the evidence and wording carefully before approving.
                     </div>
@@ -647,7 +648,7 @@ export function EmailGeneratorWorkspace({
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)]">
-                  <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-card">
+                  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
                         <PenLine className="h-4 w-4 text-teal-700" /> Email content
@@ -685,7 +686,7 @@ export function EmailGeneratorWorkspace({
                           className="min-h-[360px] font-sans text-[13.5px] leading-relaxed"
                         />
                       </div>
-                      <p className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+                      <p className="rounded-xl border border-slate-200/60 bg-gradient-to-r from-slate-50/90 via-white to-slate-50/60 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-500">
                         Do not add unsubscribe text or an address here — PartnerPulse appends the compliance footer (sender
                         company, registered postal address, support email and one-click unsubscribe link) automatically when the
                         email is sent.
@@ -744,7 +745,7 @@ export function EmailGeneratorWorkspace({
                   </div>
 
                   <div className="space-y-4">
-                    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
                       <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
                         <Sparkles className="h-4 w-4 text-teal-700" /> Why this draft
                       </h3>
@@ -753,7 +754,7 @@ export function EmailGeneratorWorkspace({
                       </p>
                     </div>
 
-                    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
                       <div className="flex items-center justify-between">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
                           <ShieldCheck className="h-4 w-4 text-teal-700" /> Evidence used
@@ -765,7 +766,7 @@ export function EmailGeneratorWorkspace({
                       ) : (
                         <ul className="mt-2 space-y-2">
                           {selected.evidenceUsed.map((item, index) => (
-                            <li key={index} className="rounded-lg border border-slate-100 bg-slate-50/60 p-2.5 text-[12.5px] leading-relaxed text-navy-900">
+                            <li key={index} className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-2.5 text-[12.5px] leading-relaxed text-navy-900">
                               {item.claim}
                               {item.sourceUrl ? (
                                 <a
@@ -790,7 +791,7 @@ export function EmailGeneratorWorkspace({
                     </div>
 
                     {(selected.warnings.length > 0 || (selected.research?.missingInformation.length ?? 0) > 0) ? (
-                      <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4">
+                      <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-4">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-amber-900">
                           <AlertTriangle className="h-4 w-4 text-amber-600" /> Warnings &amp; gaps
                         </h3>
@@ -813,7 +814,7 @@ export function EmailGeneratorWorkspace({
                         ) : null}
                       </div>
                     ) : (
-                      <div className="rounded-xl border border-teal-100 bg-teal-50/50 p-4 text-[12.5px] leading-relaxed text-teal-900">
+                      <div className="rounded-xl border border-teal-200/60 bg-gradient-to-br from-teal-50/80 to-white p-4 text-[12.5px] leading-relaxed text-teal-900">
                         <CheckCircle2 className="mb-1 h-4 w-4 text-teal-700" />
                         No missing-information warnings were raised for this draft. Still confirm the tone and facts read correctly.
                       </div>
@@ -829,9 +830,9 @@ export function EmailGeneratorWorkspace({
       {tab === "generate" ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
           <div className="space-y-4">
-            <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
-                <PenLine className="h-4 w-4 text-teal-700" /> 1. Choose a tone
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><PenLine className="h-3.5 w-3.5" /></span> 1. Choose a tone
               </h3>
               <div className="mt-3 space-y-2">
                 {EMAIL_STYLES.map((style) => {
@@ -841,8 +842,10 @@ export function EmailGeneratorWorkspace({
                       key={style.value}
                       type="button"
                       onClick={() => setGenStyle(style.value)}
-                      className={`w-full rounded-lg border p-3 text-left transition ${
-                        active ? "border-teal-500 bg-teal-50/70 ring-1 ring-teal-500/30" : "border-slate-200 hover:border-teal-200 hover:bg-slate-50/60"
+                      className={`w-full rounded-xl border p-3.5 text-left transition ${
+                        active
+                          ? "border-teal-400 bg-gradient-to-br from-teal-50/90 to-white shadow-sm ring-2 ring-teal-500/15"
+                          : "border-slate-200/80 bg-white hover:border-teal-200 hover:bg-slate-50/60"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -855,7 +858,7 @@ export function EmailGeneratorWorkspace({
                   );
                 })}
               </div>
-              <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-3 rounded-xl border border-slate-200/60 bg-slate-50/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-500">
                 AI provider: <strong>{aiProvider === "mock" ? "Mock demo extractor (AI_PROVIDER=mock)" : "OpenAI"}</strong>. Drafts are
                 built only from completed research with evidence; if research needs review, generation is blocked.
               </p>
@@ -876,8 +879,8 @@ export function EmailGeneratorWorkspace({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200/80 bg-white shadow-card">
-            <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-2xl border border-slate-200/80 bg-white shadow-card">
+            <div className="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-white via-white to-teal-50/25 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-navy-950">2. Select researched prospects</h3>
                 <p className="text-xs text-slate-500">
@@ -885,7 +888,7 @@ export function EmailGeneratorWorkspace({
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <label className="flex items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-600">
+                <label className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-1.5 text-xs text-slate-600 shadow-sm">
                   <Checkbox
                     checked={genAllSelected}
                     onChange={toggleGenAll}
@@ -933,7 +936,7 @@ export function EmailGeneratorWorkspace({
                       const checked = genSelected.has(prospect.id);
                       const hasApproved = prospect.latestDraft?.status === "APPROVED" && prospect.latestDraft.isCurrent;
                       return (
-                        <li key={prospect.id} className={`flex items-start gap-3 px-4 py-3 transition ${checked ? "bg-teal-50/50" : "hover:bg-slate-50/60"}`}>
+                        <li key={prospect.id} className={`flex items-start gap-3 px-4 py-3 transition ${checked ? "bg-teal-50/60 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
                           <Checkbox
                             checked={checked}
                             onChange={() => toggleGenSelected(prospect.id)}
@@ -1057,7 +1060,7 @@ export function EmailGeneratorWorkspace({
               id="regen-style"
               value={regenerateStyle}
               onChange={(event) => setRegenerateStyle(event.target.value)}
-              className="h-9 w-full rounded-lg border border-input bg-white px-3 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
             >
               {EMAIL_STYLES.map((style) => (
                 <option key={style.value} value={style.value}>
@@ -1067,7 +1070,7 @@ export function EmailGeneratorWorkspace({
             </select>
           </div>
           {selected?.status === "APPROVED" ? (
-            <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-amber-900">
+            <p className="flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3 py-2.5 text-[12.5px] leading-relaxed text-amber-900">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               Because this draft is approved, regenerating will cancel any queued campaign emails waiting on it. The new version must
               be reviewed and approved before it can be sent.

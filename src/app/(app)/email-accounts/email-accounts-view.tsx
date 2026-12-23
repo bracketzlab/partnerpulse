@@ -282,7 +282,7 @@ export function EmailAccountsView({
       {notice ? (
         <div
           role="status"
-          className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+          className={`flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-sm ${
             notice.tone === "success"
               ? "border-teal-200 bg-teal-50 text-teal-900"
               : "border-rose-200 bg-rose-50 text-rose-800"
@@ -302,7 +302,7 @@ export function EmailAccountsView({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-gradient-to-r from-white via-white to-teal-50/30 p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-medium text-slate-600">Available providers:</span>
           <span
@@ -343,14 +343,14 @@ export function EmailAccountsView({
       </div>
 
       {!capabilities.gmailOAuth ? (
-        <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+        <p className="rounded-2xl border border-slate-200/70 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/50 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
           <strong>Gmail OAuth is not configured on this server.</strong> Add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and
           GOOGLE_OAUTH_REDIRECT_URI to enable &ldquo;Connect Gmail&rdquo;. Resend senders can be added with an API key at any time.
         </p>
       ) : null}
 
       {!isAdmin ? (
-        <p className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+        <p className="rounded-2xl border border-slate-200/70 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/50 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
           You can view sender accounts and their status. Only an administrator can connect, edit or remove sending accounts.
         </p>
       ) : null}
@@ -367,15 +367,15 @@ export function EmailAccountsView({
       {loading ? (
         <div className="grid gap-4 lg:grid-cols-2">
           {[0, 1].map((item) => (
-            <div key={item} className="h-56 animate-pulse rounded-xl border border-slate-200 bg-white" />
+            <div key={item} className="h-60 animate-pulse rounded-2xl border border-slate-200/80 bg-white shadow-card" />
           ))}
         </div>
       ) : accounts.length === 0 && !loadError ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-16 text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
-            <AtSign className="h-5 w-5" />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+            <AtSign className="h-6 w-6" />
           </span>
-          <h2 className="text-base font-semibold text-navy-950">No sender accounts connected</h2>
+          <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-navy-950">No sender accounts connected</h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
             Connect a Gmail mailbox with OAuth or add a verified Resend sender. Campaigns cannot start until a connected account is
             selected, and credentials are encrypted before they touch the database.
@@ -399,7 +399,13 @@ export function EmailAccountsView({
             const guardrail = ACCOUNT_LIMIT_GUARDRAILS[account.provider] ?? ACCOUNT_LIMIT_GUARDRAILS.GMAIL;
             const needsAttention = account.status !== "CONNECTED";
             return (
-              <Card key={account.id} className={needsAttention ? "border-amber-200" : undefined}>
+              <Card key={account.id} className={`overflow-hidden ${needsAttention ? "border-amber-200/80" : "border-slate-200/80"}`}>
+                <div
+                  aria-hidden
+                  className={`absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r ${
+                    needsAttention ? "from-amber-400 via-amber-300 to-transparent" : "from-teal-500 via-teal-400 to-transparent"
+                  }`}
+                />
                 <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -417,24 +423,24 @@ export function EmailAccountsView({
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {account.lastError ? (
-                    <p className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-900">
+                    <p className="flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-900">
                       <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" /> {account.lastError}
                     </p>
                   ) : null}
 
-                  <dl className="grid grid-cols-3 gap-2 rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-center">
+                  <dl className="grid grid-cols-3 gap-2 rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3.5 text-center">
                     <div>
-                      <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Daily cap</dt>
+                      <dt className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Daily cap</dt>
                       <dd className="mt-0.5 text-sm font-semibold text-navy-950">{account.dailyLimit}/day</dd>
                       <dd className="text-[10px] text-slate-400">max {guardrail.maxDaily}</dd>
                     </div>
                     <div>
-                      <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Hourly cap</dt>
+                      <dt className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Hourly cap</dt>
                       <dd className="mt-0.5 text-sm font-semibold text-navy-950">{account.hourlyLimit}/hr</dd>
                       <dd className="text-[10px] text-slate-400">max {guardrail.maxHourly}</dd>
                     </div>
                     <div>
-                      <dt className="text-[10px] font-medium uppercase tracking-wide text-slate-500">Min interval</dt>
+                      <dt className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-slate-400">Min interval</dt>
                       <dd className="mt-0.5 text-sm font-semibold text-navy-950">{account.minIntervalSeconds}s</dd>
                       <dd className="text-[10px] text-slate-400">min {guardrail.minIntervalSeconds}s</dd>
                     </div>
@@ -456,7 +462,7 @@ export function EmailAccountsView({
                   </div>
 
                   {isAdmin ? (
-                    <div className="flex flex-wrap gap-2 border-t border-slate-100 pt-3">
+                    <div className="flex flex-wrap gap-2 border-t border-slate-100/80 pt-3.5">
                       {!account.isDefault ? (
                         <Button
                           variant="outline"
@@ -524,7 +530,7 @@ export function EmailAccountsView({
               {(["GMAIL", "RESEND", "SMTP"] as const).map((provider) => {
                 const guardrail = ACCOUNT_LIMIT_GUARDRAILS[provider];
                 return (
-                  <div key={provider} className="rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs">
+                  <div key={provider} className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/80 to-white p-3.5 text-xs">
                     <p className="flex items-center gap-1.5 font-semibold text-navy-950">
                       <ProviderBadge provider={provider} />
                     </p>
@@ -561,13 +567,13 @@ export function EmailAccountsView({
             </p>
             <p>
               <strong className="text-navy-900">Resend (API key):</strong> add a sender whose domain is verified in Resend. Delivery,
-              bounce and complaint events are recorded from signed webhooks at <code className="rounded bg-slate-100 px-1">/api/webhooks/resend</code>.
+              bounce and complaint events are recorded from signed webhooks at <code className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-navy-800">/api/webhooks/resend</code>.
             </p>
             <p>
-              <strong className="text-navy-900">SMTP (env):</strong> configured with <code className="rounded bg-slate-100 px-1">SMTP_*</code>{" "}
-              environment variables. The From address always uses <code className="rounded bg-slate-100 px-1">SMTP_FROM_EMAIL</code>.
+              <strong className="text-navy-900">SMTP (env):</strong> configured with <code className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-navy-800">SMTP_*</code>{" "}
+              environment variables. The From address always uses <code className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] text-navy-800">SMTP_FROM_EMAIL</code>.
             </p>
-            <p className="rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-500">
+            <p className="rounded-xl border border-slate-200/60 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-500">
               Accounts can show <strong>Needs reconnection</strong> when a token expires, is revoked, or credentials cannot be refreshed.
               Campaigns using those accounts will not send until reconnected.
             </p>
@@ -587,7 +593,7 @@ export function EmailAccountsView({
           </DialogHeader>
           <form onSubmit={submitForm} className="space-y-4">
             {formError ? (
-              <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+              <p role="alert" className="rounded-xl border border-rose-200/80 bg-rose-50/80 px-3 py-2 text-xs text-rose-800">
                 {formError}
               </p>
             ) : null}

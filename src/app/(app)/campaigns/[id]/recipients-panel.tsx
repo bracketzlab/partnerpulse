@@ -182,7 +182,7 @@ export function RecipientsPanel({
     !UNCERTAIN_FAILURE.test(row.failureReason || "");
 
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white shadow-card">
+    <div className="rounded-2xl border border-slate-200/80 bg-white shadow-card">
       <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-navy-950">Recipients</h2>
@@ -195,7 +195,7 @@ export function RecipientsPanel({
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-100 px-4 py-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-slate-100 bg-slate-50/40 px-4 py-3">
         {FILTERS.map((item) => (
           <button
             key={item.key}
@@ -203,7 +203,7 @@ export function RecipientsPanel({
             onClick={() => setFilter(item.key)}
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
               filter === item.key
-                ? "bg-navy-950 text-white shadow-sm"
+                ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
                 : "bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"
             }`}
           >
@@ -274,7 +274,7 @@ export function RecipientsPanel({
                 id="reply-sentiment"
                 value={sentiment}
                 onChange={(event) => setSentiment(event.target.value)}
-                className="h-9 w-full rounded-lg border border-input bg-white px-3 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
               >
                 {(["POSITIVE", "NEUTRAL", "NEGATIVE", "UNKNOWN"] as const).map((value) => (
                   <option key={value} value={value}>
@@ -316,7 +316,7 @@ export function RecipientsPanel({
             </DialogDescription>
           </DialogHeader>
           {retryTarget ? (
-            <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-3 text-xs leading-relaxed text-slate-600">
+            <div className="rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50/90 to-white p-3.5 text-xs leading-relaxed text-slate-600">
               <p className="font-semibold text-navy-900">{retryTarget.prospect.companyName}</p>
               <p className="mt-0.5">
                 {retryTarget.email} · {retryTarget.subject}
@@ -361,7 +361,7 @@ function RecipientRows({
 }) {
   return (
     <>
-      <TableRow className={isOpen ? "bg-slate-50/60" : undefined}>
+      <TableRow className={isOpen ? "bg-teal-50/30" : undefined}>
         <TableCell className="align-top">
           <button
             type="button"
@@ -450,7 +450,7 @@ function RecipientRows({
         </TableCell>
       </TableRow>
       {isOpen ? (
-        <TableRow className="bg-slate-50/60 hover:bg-slate-50/60">
+        <TableRow className="bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 hover:bg-slate-50/60">
           <TableCell colSpan={5} className="p-0">
             <div className="space-y-3 border-t border-slate-100 px-5 py-4">
               <div>
@@ -459,7 +459,7 @@ function RecipientRows({
               </div>
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Body snapshot</p>
-                <pre className="mt-1 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
+                <pre className="mt-1 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/80 bg-white p-3 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
                   {row.body}
                 </pre>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">

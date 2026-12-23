@@ -109,7 +109,7 @@ export default async function ProspectsPage({
         }
       />
 
-      <form method="get" className="mb-5 rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
+      <form method="get" className="mb-5 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/40 p-4 shadow-card">
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto]">
           <label className="relative block">
             <span className="sr-only">Search prospects</span>
@@ -118,14 +118,14 @@ export default async function ProspectsPage({
               name="q"
               defaultValue={filters.q}
               placeholder="Search company, contact, email, industry…"
-              className="h-9 w-full rounded-lg border border-input bg-white px-3 text-sm shadow-sm placeholder:text-slate-400 focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 placeholder:text-slate-400 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
             />
           </label>
           <select
             name="status"
             defaultValue={filters.status}
             aria-label="Filter by status"
-            className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
           >
             <option value="">All statuses</option>
             {Object.entries(PROSPECT_STATUS_LABELS).map(([value, label]) => (
@@ -138,7 +138,7 @@ export default async function ProspectsPage({
             name="priority"
             defaultValue={filters.priority}
             aria-label="Filter by priority"
-            className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
           >
             <option value="">All priorities</option>
             {Object.entries(PRIORITY_LABELS).map(([value, label]) => (
@@ -151,7 +151,7 @@ export default async function ProspectsPage({
             name="industry"
             defaultValue={filters.industry}
             aria-label="Filter by industry"
-            className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
           >
             <option value="">All industries</option>
             {result.industries.map((industry) => (
@@ -164,7 +164,7 @@ export default async function ProspectsPage({
             name="sort"
             defaultValue={filters.sort}
             aria-label="Sort prospects"
-            className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            className="h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
@@ -186,19 +186,20 @@ export default async function ProspectsPage({
       </form>
 
       {rows.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-16 text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
-            <Users className="h-5 w-5" />
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <div aria-hidden className="pointer-events-none absolute -top-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-teal-400/10 blur-3xl" />
+          <span className="relative mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+            <Users className="h-6 w-6" />
           </span>
-          <h2 className="text-base font-semibold text-navy-950">
+          <h2 className="relative text-[17px] font-semibold tracking-[-0.015em] text-navy-950">
             {result.total === 0 ? "No prospects yet" : "No prospects match these filters"}
           </h2>
-          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
+          <p className="relative mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
             {result.total === 0
               ? "Import an Excel or CSV file, or add a prospect manually to get started. Incomplete rows are kept so you can enrich them later."
               : "Try clearing filters or searching for a different company, industry or contact."}
           </p>
-          <div className="mt-4 flex gap-2">
+          <div className="relative mt-5 flex gap-2">
             {result.total === 0 ? (
               <>
                 <Button asChild size="sm">
@@ -217,7 +218,7 @@ export default async function ProspectsPage({
       )}
 
       {result.totalPages > 1 ? (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/70 bg-white/80 px-4 py-3 text-sm text-slate-600 shadow-card backdrop-blur">
           <p>
             Showing {(result.page - 1) * result.pageSize + 1}–{Math.min(result.page * result.pageSize, result.total)} of{" "}
             {result.total}

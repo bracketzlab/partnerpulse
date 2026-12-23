@@ -222,38 +222,40 @@ export function ImportWizard() {
 
   return (
     <div className="space-y-5">
-      <ol className="flex flex-wrap items-center gap-2 text-xs font-medium">
+      <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-xs shadow-card">
         {[
-          { key: "upload", label: "1. Upload file" },
-          { key: "map", label: "2. Map columns" },
-          { key: "preview", label: "3. Review & import" },
-          { key: "done", label: "4. Done" },
+          { key: "upload", label: "Upload file" },
+          { key: "map", label: "Map columns" },
+          { key: "preview", label: "Review & import" },
+          { key: "done", label: "Done" },
         ].map((item, index, list) => {
           const order = ["upload", "map", "preview", "done"];
           const activeIndex = order.indexOf(step);
-          const itemIndex = index;
-          const state = itemIndex === activeIndex ? "current" : itemIndex < activeIndex ? "complete" : "upcoming";
+          const state = index === activeIndex ? "current" : index < activeIndex ? "complete" : "upcoming";
           return (
             <li key={item.key} className="flex items-center gap-2">
               <span
-                className={`rounded-full px-3 py-1 ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold transition ${
                   state === "current"
-                    ? "bg-teal-700 text-white"
+                    ? "bg-gradient-to-br from-teal-500 to-teal-600 text-white shadow-[0_6px_14px_-6px_rgba(17,184,156,0.9)] ring-1 ring-white/20"
                     : state === "complete"
                       ? "bg-teal-50 text-teal-700 ring-1 ring-teal-200"
-                      : "bg-slate-100 text-slate-500"
+                      : "bg-slate-100 text-slate-400 ring-1 ring-slate-200/70"
                 }`}
               >
+                {index + 1}
+              </span>
+              <span className={state === "current" ? "font-semibold text-navy-950" : state === "complete" ? "font-medium text-teal-800" : "text-slate-400"}>
                 {item.label}
               </span>
-              {index < list.length - 1 ? <span className="h-px w-4 bg-slate-200" /> : null}
+              {index < list.length - 1 ? <span className={`h-px w-6 sm:w-10 ${index < activeIndex ? "bg-teal-300" : "bg-slate-200"}`} /> : null}
             </li>
           );
         })}
       </ol>
 
       {error ? (
-        <div role="alert" className="flex items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="flex items-start justify-between gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/80 px-4 py-3 text-sm text-rose-800">
           <span className="flex items-start gap-2">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> {error}
           </span>
@@ -268,7 +270,7 @@ export function ImportWizard() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FileSpreadsheet className="h-4 w-4 text-teal-700" /> Upload your prospect file
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><FileSpreadsheet className="h-3.5 w-3.5" /></span> Upload your prospect file
               </CardTitle>
               <CardDescription>
                 Excel (.xlsx, .xls) or CSV up to 10 MB and {MAX_IMPORT_ROWS.toLocaleString()} rows. The first row should contain column headers.
@@ -277,11 +279,11 @@ export function ImportWizard() {
             <CardContent>
               <label
                 htmlFor="import-file"
-                className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed px-6 py-12 text-center transition ${
-                  uploading ? "border-teal-300 bg-teal-50/40" : "border-slate-200 bg-slate-50/50 hover:border-teal-300 hover:bg-teal-50/30"
+                className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-12 text-center transition duration-200 ${
+                  uploading ? "border-teal-300 bg-teal-50/50" : "border-slate-200 bg-gradient-to-b from-slate-50/80 to-white hover:border-teal-300 hover:bg-teal-50/40"
                 }`}
               >
-                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-teal-700 shadow-sm ring-1 ring-slate-200">
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white shadow-[0_12px_26px_-12px_rgba(17,184,156,0.9)] ring-1 ring-white/25">
                   <Upload className="h-5 w-5" />
                 </span>
                 <span className="text-sm font-semibold text-navy-950">
@@ -368,7 +370,7 @@ export function ImportWizard() {
                 {IMPORT_FIELDS.map((field) => {
                   const current = mapping[field.key];
                   return (
-                    <div key={field.key} className="grid gap-2 rounded-lg border border-slate-100 p-3 sm:grid-cols-[220px_1fr] sm:items-center">
+                    <div key={field.key} className="grid gap-2 rounded-xl border border-slate-200/70 bg-white p-3 transition hover:border-teal-200 sm:grid-cols-[220px_1fr] sm:items-center">
                       <div>
                         <Label htmlFor={`map-${field.key}`} className="flex items-center gap-1.5">
                           {field.label}
@@ -382,7 +384,7 @@ export function ImportWizard() {
                         onChange={(event) =>
                           setMapping((previous) => ({ ...previous, [field.key]: event.target.value || null }))
                         }
-                        className="h-9 w-full rounded-lg border border-input bg-white px-2.5 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                        className="h-9 w-full rounded-xl border border-slate-200 bg-white px-2.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
                       >
                         <option value="">— Not mapped —</option>
                         {parsed.headers.map((header) => (
@@ -397,12 +399,12 @@ export function ImportWizard() {
               </div>
 
               {!mapping.companyName ? (
-                <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                <p className="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3 py-2 text-xs text-amber-800">
                   <strong>Company Name is required.</strong> Map a column containing the company name to continue.
                 </p>
               ) : null}
               {duplicateMappedColumns.length > 0 ? (
-                <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-800">
+                <div className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3 py-2 text-xs leading-relaxed text-amber-800">
                   {duplicateMappedColumns.map(([column, fields]) => (
                     <p key={column}>
                       Column “{column}” is mapped to multiple fields: {fields.join(", ")}. That is allowed, but double-check it is intended.
@@ -459,7 +461,7 @@ export function ImportWizard() {
                 <CardDescription>First 5 rows from your file</CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="overflow-x-auto rounded-lg border border-slate-100">
+                <div className="overflow-x-auto rounded-xl border border-slate-200/60">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
                       <tr>
@@ -500,7 +502,7 @@ export function ImportWizard() {
               { label: "Warnings", value: evaluation.warningCount, tone: "text-amber-700", hint: "Missing optional fields" },
               { label: "Custom columns", value: evaluation.customColumns.length, tone: "text-navy-950", hint: "Preserved on every row" },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-slate-200/80 bg-white p-3.5 shadow-card">
+              <div key={item.label} className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/50 p-3.5 shadow-card">
                 <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{item.label}</p>
                 <p className={`mt-1 text-2xl font-semibold tabular-nums ${item.tone}`}>{item.value}</p>
                 {item.hint ? <p className="mt-0.5 text-[11px] text-slate-400">{item.hint}</p> : null}
@@ -528,11 +530,11 @@ export function ImportWizard() {
             </CardHeader>
             <CardContent>
               {evaluation.validRows === 0 ? (
-                <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900">
+                <div className="mb-4 rounded-xl border border-amber-200/80 bg-amber-50/80 px-3.5 py-2.5 text-sm text-amber-900">
                   No rows are ready to import. Check the issues below — you may need to edit rows, remap columns, or review the file.
                 </div>
               ) : null}
-              <div className="overflow-hidden rounded-lg border border-slate-200">
+              <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-card">
                 <Table>
                   <TableHeader>
                     <TableRow className="hover:bg-transparent">
@@ -633,7 +635,7 @@ export function ImportWizard() {
       {step === "done" && commitResult ? (
         <Card className="mx-auto max-w-2xl">
           <CardHeader className="items-center text-center">
-            <span className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+            <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white shadow-[0_14px_30px_-14px_rgba(17,184,156,0.95)] ring-1 ring-white/25">
               <CheckCircle2 className="h-6 w-6" />
             </span>
             <CardTitle className="text-xl">
@@ -653,13 +655,13 @@ export function ImportWizard() {
                 { label: "Invalid skipped", value: commitResult.invalidRows, tone: "text-rose-700" },
                 { label: "Total rows", value: commitResult.totalRows, tone: "text-navy-950" },
               ].map((item) => (
-                <div key={item.label} className="rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-center">
+                <div key={item.label} className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3.5 text-center">
                   <dt className="text-[11px] font-medium uppercase tracking-wide text-slate-500">{item.label}</dt>
                   <dd className={`mt-1 text-xl font-semibold tabular-nums ${item.tone}`}>{item.value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-4 rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-600">
+            <p className="mt-4 rounded-xl border border-slate-200/60 bg-slate-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
               Prospects start with status <strong>New</strong> and no emails are sent automatically. Next, run AI research on them,
               then generate emails for review and approval.
             </p>
@@ -679,8 +681,8 @@ export function ImportWizard() {
       ) : null}
 
       {editingRow && editingIndex !== null && parsed ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/45 p-4 backdrop-blur-[2px]">
-          <div className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-xl border bg-white p-5 shadow-elevated scrollbar-thin">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/55 p-4 backdrop-blur-sm animate-in fade-in-0">
+          <div className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-slate-200/80 bg-white p-6 shadow-elevated scrollbar-thin">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-lg font-semibold text-navy-950">Edit row {editingIndex + 1}</h3>

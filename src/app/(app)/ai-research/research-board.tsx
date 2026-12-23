@@ -213,10 +213,11 @@ export function ResearchBoard({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-teal-50/40 p-4 shadow-card">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="relative flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-white shadow-[0_8px_18px_-8px_rgba(17,184,156,0.9)] ring-1 ring-inset ring-white/20">
               <Sparkles className="h-4 w-4" />
             </span>
             <div>
@@ -255,7 +256,7 @@ export function ResearchBoard({
               onClick={() => setFilter(item.key)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 filter === item.key
-                  ? "bg-navy-950 text-white shadow-sm"
+                  ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
                   : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
               }`}
             >
@@ -279,7 +280,7 @@ export function ResearchBoard({
       </div>
 
       {selectedEligible.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 shadow-sm">
           <p className="text-sm text-teal-900">
             <span className="font-semibold">{selectedEligible.length}</span> selected
             {overLimit ? ` — limit is ${MAX_BULK_RESEARCH} per batch` : ""}
@@ -297,8 +298,11 @@ export function ResearchBoard({
       ) : null}
 
       {visible.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-14 text-center">
-          <p className="text-sm font-semibold text-navy-950">No prospects in this view</p>
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-14 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+            <Sparkles className="h-5 w-5" />
+          </span>
+          <p className="text-[15px] font-semibold tracking-[-0.015em] text-navy-950">No prospects in this view</p>
           <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-500">
             {prospects.length === 0
               ? "Import prospects or add them manually first, then run research here."
@@ -311,8 +315,8 @@ export function ResearchBoard({
           ) : null}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-          <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-4 py-2">
+        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+          <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 px-4 py-2.5">
             <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
               <Checkbox
                 checked={allSelected}
@@ -330,7 +334,7 @@ export function ResearchBoard({
               const blocked = BLOCKED.has(row.status);
               const isSelected = selected.has(row.id);
               return (
-                <li key={row.id} className={`flex flex-col gap-3 px-4 py-3.5 transition sm:flex-row sm:items-start ${isSelected ? "bg-teal-50/40" : "hover:bg-slate-50/50"}`}>
+                <li key={row.id} className={`flex flex-col gap-3 px-4 py-3.5 transition sm:flex-row sm:items-start ${isSelected ? "bg-teal-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
                   <div className="flex items-start gap-3 sm:w-64 sm:shrink-0">
                     <Checkbox
                       checked={isSelected}

@@ -25,32 +25,38 @@ export default async function CampaignsPage() {
         actions={
           <Button asChild size="sm">
             <Link href="/campaigns/new">
-              <Plus className="mr-1.5 h-4 w-4" /> New campaign
+              <Plus className="mr-1 h-3.5 w-3.5" /> New campaign
             </Link>
           </Button>
         }
       />
 
-      <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-[13px] leading-relaxed text-slate-600 shadow-card">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
-        <p>
-          Campaigns only accept prospects with a current, <strong>approved</strong> email. Suppressed and unsubscribed addresses are
-          always excluded, rolling daily and hourly limits are enforced, and every email includes an unsubscribe link and your
-          registered postal address.
+      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-teal-200/60 bg-gradient-to-r from-teal-50/90 via-white to-white px-4 py-3.5 text-[13px] leading-relaxed text-slate-600 shadow-card">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-100/80 text-teal-700 ring-1 ring-teal-200/70">
+          <ShieldCheck className="h-4 w-4" />
+        </span>
+        <p className="pt-1">
+          Campaigns only accept prospects with a current, <strong className="font-semibold text-navy-900">approved</strong> email.
+          Suppressed and unsubscribed addresses are always excluded, rolling daily and hourly limits are enforced, and every email
+          includes an unsubscribe link and your registered postal address.
         </p>
       </div>
 
       {campaigns.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-16 text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
-            <Send className="h-5 w-5" />
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-20 left-1/2 h-52 w-52 -translate-x-1/2 rounded-full bg-teal-400/10 blur-3xl"
+          />
+          <span className="relative mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+            <Send className="h-6 w-6" />
           </span>
-          <h2 className="text-base font-semibold text-navy-950">No campaigns yet</h2>
-          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
+          <h2 className="relative text-[17px] font-semibold tracking-[-0.015em] text-navy-950">No campaigns yet</h2>
+          <p className="relative mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
             Approve at least one email in the Email Generator, connect a sender account, then create a campaign to schedule and pace
             your outreach.
           </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
+          <div className="relative mt-5 flex flex-wrap justify-center gap-2">
             <Button asChild size="sm">
               <Link href="/campaigns/new">Create a campaign</Link>
             </Button>
@@ -60,19 +66,26 @@ export default async function CampaignsPage() {
           </div>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {campaigns.map((campaign) => {
             const total = campaign.stats.total || 0;
             const sentPct = total ? Math.round((campaign.stats.sent / total) * 100) : 0;
             return (
-              <Card key={campaign.id} className="transition hover:border-teal-200 hover:shadow-elevated">
-                <CardContent className="p-5">
-                  <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+              <Card
+                key={campaign.id}
+                className="group overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-300/70 hover:shadow-elevated"
+              >
+                <div
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+                <CardContent className="p-5 sm:p-6">
+                  <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/campaigns/${campaign.id}`}
-                          className="text-base font-semibold tracking-tight text-navy-950 hover:text-teal-700 hover:underline"
+                          className="text-[16px] font-semibold tracking-[-0.015em] text-navy-950 transition-colors hover:text-teal-700"
                         >
                           {campaign.name}
                         </Link>
@@ -82,49 +95,77 @@ export default async function CampaignsPage() {
                       {campaign.description ? (
                         <p className="mt-1 line-clamp-1 text-sm text-slate-600">{campaign.description}</p>
                       ) : null}
-                      <p className="mt-1 text-xs text-slate-500">
-                        From <span className="font-medium text-navy-800">{campaign.emailAccount.displayName}</span> ({campaign.emailAccount.email}) · created{" "}
-                        {formatRelative(campaign.createdAt)} by {campaign.createdBy?.name || "—"}
+                      <p className="mt-1.5 text-xs text-slate-500">
+                        From <span className="font-medium text-navy-800">{campaign.emailAccount.displayName}</span> (
+                        {campaign.emailAccount.email}) · created {formatRelative(campaign.createdAt)} by{" "}
+                        {campaign.createdBy?.name || "—"}
                       </p>
 
-                      <div className="mt-3 max-w-xl">
-                        <div className="flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="mt-4 max-w-xl">
+                        <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
                           <span>
                             {formatNumber(campaign.stats.sent)} of {formatNumber(total)} sent
-                            {campaign.stats.pending > 0 ? ` · ${formatNumber(campaign.stats.pending)} queued` : ""}
+                            {campaign.stats.pending > 0
+                              ? ` · ${formatNumber(campaign.stats.pending)} queued`
+                              : ""}
                           </span>
-                          <span>{sentPct}%</span>
+                          <span className="tabular-nums text-navy-900">{sentPct}%</span>
                         </div>
-                        <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                          <div className="h-full rounded-full bg-teal-500 transition-all" style={{ width: `${Math.min(100, sentPct)}%` }} />
+                        <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-teal-600 to-teal-400 transition-all duration-500"
+                            style={{ width: `${Math.min(100, sentPct)}%` }}
+                          />
                         </div>
                       </div>
 
-                      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
-                        <span><strong className="text-navy-900">{formatNumber(campaign.stats.delivered)}</strong> delivered</span>
-                        <span><strong className="text-teal-700">{formatNumber(campaign.stats.replied)}</strong> replied ({formatNumber(campaign.stats.positiveReplies)} positive)</span>
-                        <span><strong className="text-navy-900">{formatNumber(campaign.stats.bounced)}</strong> bounced</span>
-                        <span><strong className={campaign.stats.failed > 0 ? "text-rose-700" : "text-navy-900"}>{formatNumber(campaign.stats.failed)}</strong> failed</span>
-                        <span><strong className="text-navy-900">{formatNumber(campaign.stats.unsubscribed)}</strong> unsubscribed</span>
+                      <div className="mt-4 flex flex-wrap gap-1.5 text-[11px]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-slate-600 ring-1 ring-slate-200/70">
+                          <strong className="font-semibold text-navy-900">{formatNumber(campaign.stats.delivered)}</strong> delivered
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-teal-800 ring-1 ring-teal-200/60">
+                          <strong className="font-semibold">{formatNumber(campaign.stats.replied)}</strong> replied (
+                          {formatNumber(campaign.stats.positiveReplies)} positive)
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-amber-800 ring-1 ring-amber-200/60">
+                          <strong className="font-semibold">{formatNumber(campaign.stats.bounced)}</strong> bounced
+                        </span>
+                        <span
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 ring-1 ${
+                            campaign.stats.failed > 0
+                              ? "bg-rose-50 text-rose-700 ring-rose-200/60"
+                              : "bg-slate-50 text-slate-600 ring-slate-200/70"
+                          }`}
+                        >
+                          <strong className="font-semibold">{formatNumber(campaign.stats.failed)}</strong> failed
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-slate-600 ring-1 ring-slate-200/70">
+                          <strong className="font-semibold text-navy-900">{formatNumber(campaign.stats.unsubscribed)}</strong>{" "}
+                          unsubscribed
+                        </span>
                       </div>
                     </div>
 
-                    <div className="flex shrink-0 flex-col items-start gap-2 text-xs text-slate-500 lg:items-end">
-                      <div className="text-left lg:text-right">
+                    <div className="flex shrink-0 flex-col items-start gap-3 text-xs text-slate-500 lg:items-end">
+                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 text-left lg:text-right">
                         <p>
-                          Limits: <strong className="text-navy-900">{campaign.dailyLimit}/day</strong> · {campaign.hourlyLimit}/hour ·{" "}
-                          {campaign.minIntervalSeconds}s interval
+                          Limits: <strong className="font-semibold text-navy-900">{campaign.dailyLimit}/day</strong> ·{" "}
+                          {campaign.hourlyLimit}/hour · {campaign.minIntervalSeconds}s interval
                         </p>
                         {campaign.nextSendAt && ["ACTIVE", "SCHEDULED", "PAUSED"].includes(campaign.status) ? (
                           <p className="mt-0.5">
-                            {campaign.status === "SCHEDULED" ? "Starts" : "Next send"} {formatDateTime(campaign.nextSendAt)}
+                            {campaign.status === "SCHEDULED" ? "Starts" : "Next send"}{" "}
+                            <span className="font-medium text-navy-800">{formatDateTime(campaign.nextSendAt)}</span>
                           </p>
                         ) : null}
-                        {campaign.lastSentAt ? <p className="mt-0.5">Last send {formatRelative(campaign.lastSentAt)}</p> : null}
+                        {campaign.lastSentAt ? (
+                          <p className="mt-0.5">Last send {formatRelative(campaign.lastSentAt)}</p>
+                        ) : null}
                       </div>
-                      <Button asChild variant="outline" size="sm">
+                      <Button asChild variant="outline" size="sm" className="group/btn">
                         <Link href={`/campaigns/${campaign.id}`}>
-                          Open campaign <ArrowRight className="ml-1 h-3.5 w-3.5" />
+                          Open campaign{" "}
+                          <ArrowRight className="ml-1 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
                         </Link>
                       </Button>
                     </div>

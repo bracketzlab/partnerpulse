@@ -88,7 +88,7 @@ const TIMEZONES = [
 
 function CapabilityRow({ label, ok, detail }: { label: string; ok: boolean; detail: string }) {
   return (
-    <li className="flex items-start justify-between gap-3 py-2.5">
+    <li className="flex items-start justify-between gap-3 py-3">
       <div className="min-w-0">
         <p className="text-[13px] font-medium text-navy-900">{label}</p>
         <p className="mt-0.5 break-words text-xs leading-relaxed text-slate-500">{detail}</p>
@@ -233,7 +233,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
     return (
       <div className="space-y-5">
         {[0, 1, 2].map((item) => (
-          <div key={item} className="h-44 animate-pulse rounded-xl border border-slate-200 bg-white" />
+          <div key={item} className="h-48 animate-pulse rounded-2xl border border-slate-200/80 bg-white shadow-card" />
         ))}
       </div>
     );
@@ -241,7 +241,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
 
   if (loadError || !data) {
     return (
-      <div role="alert" className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800 sm:flex-row sm:items-center sm:justify-between">
+      <div role="alert" className="flex flex-col gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/80 p-4 text-sm text-rose-800 sm:flex-row sm:items-center sm:justify-between">
         <span>{loadError || "Could not load settings."}</span>
         <Button variant="outline" size="sm" onClick={() => void load()}>
           Try again
@@ -260,7 +260,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <UserRound className="h-4 w-4 text-teal-700" /> Your profile
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><UserRound className="h-3.5 w-3.5" /></span> Your profile
             </CardTitle>
             <CardDescription>Shown beside your review decisions, campaigns and activity in the audit trail.</CardDescription>
           </CardHeader>
@@ -276,7 +276,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
                   <Input id="profile-title" value={profileTitle} onChange={(event) => setProfileTitle(event.target.value)} maxLength={120} required />
                 </div>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50/70 px-3 py-2.5 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/60 bg-slate-50/70 px-3 py-2.5 text-xs text-slate-600">
                 <span>
                   Sign-in email: <strong className="text-navy-900">{profile.email}</strong>
                 </span>
@@ -294,12 +294,12 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-teal-700" /> Integrations &amp; background jobs
+              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><Sparkles className="h-3.5 w-3.5" /></span> Integrations &amp; background jobs
             </CardTitle>
             <CardDescription>Read-only status of server configuration. Change values in environment variables and redeploy.</CardDescription>
           </CardHeader>
           <CardContent>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-slate-100/80">
               <CapabilityRow
                 label="AI research & draft generation"
                 ok={capabilities.aiProvider === "mock" || capabilities.openAiConfigured}
@@ -328,17 +328,24 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
               />
             </ul>
             <Separator className="my-3" />
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-3.5 w-3.5 text-slate-400" /> Queue:
-              </span>
-              <span>Pending <strong className="tabular-nums text-navy-900">{metrics.queue.pending}</strong></span>
-              <span>Processing <strong className="tabular-nums text-navy-900">{metrics.queue.processing}</strong></span>
-              <span>Failed <strong className={`tabular-nums ${metrics.queue.failed > 0 ? "text-rose-700" : "text-navy-900"}`}>{metrics.queue.failed}</strong></span>
-              <span>Completed <strong className="tabular-nums text-navy-900">{metrics.queue.completed}</strong></span>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { label: "Pending", value: metrics.queue.pending, tone: "text-navy-950" },
+                { label: "Processing", value: metrics.queue.processing, tone: "text-sky-700" },
+                { label: "Failed", value: metrics.queue.failed, tone: metrics.queue.failed > 0 ? "text-rose-700" : "text-navy-950" },
+                { label: "Completed", value: metrics.queue.completed, tone: "text-teal-700" },
+              ].map((item) => (
+                <div key={item.label} className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white px-3 py-2.5">
+                  <p className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                    {item.label === "Pending" ? <Clock className="h-3 w-3" /> : null}
+                    {item.label}
+                  </p>
+                  <p className={`mt-0.5 text-lg font-semibold tabular-nums tracking-tight ${item.tone}`}>{item.value}</p>
+                </div>
+              ))}
             </div>
             {metrics.queue.failed > 0 ? (
-              <p className="mt-2 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-900">
+              <p className="mt-3 flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-amber-900">
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
                 Some background jobs failed. Open the related prospect or draft to retry research or generation, and check server logs / worker
                 output for details.
@@ -351,7 +358,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <ShieldCheck className="h-4 w-4 text-teal-700" /> Sender identity, compliance &amp; defaults
+            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><ShieldCheck className="h-3.5 w-3.5" /></span> Sender identity, compliance &amp; defaults
           </CardTitle>
           <CardDescription>
             {isAdmin
@@ -361,7 +368,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
         </CardHeader>
         <CardContent>
           {!complianceOk ? (
-            <div className="mb-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50/80 px-3.5 py-2.5 text-[13px] leading-relaxed text-amber-900">
+            <div className="mb-4 flex items-start gap-2 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-amber-50/60 to-white px-4 py-3 text-[13px] leading-relaxed text-amber-900">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <span>
                 A registered postal address has not been configured. Campaigns cannot be started or resumed until one is saved here —
@@ -435,7 +442,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
                     id="org-style"
                     value={defaultStyle}
                     onChange={(event) => setDefaultStyle(event.target.value)}
-                    className="h-9 w-full rounded-lg border border-input bg-white px-3 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                    className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
                   >
                     {EMAIL_STYLES.map((style) => (
                       <option key={style.value} value={style.value}>
@@ -450,7 +457,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
                     id="org-timezone"
                     value={timezone}
                     onChange={(event) => setTimezone(event.target.value)}
-                    className="h-9 w-full rounded-lg border border-input bg-white px-3 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                    className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
                   >
                     {zoneOptions.map((zone) => (
                       <option key={zone} value={zone}>
@@ -478,7 +485,7 @@ export function SettingsView({ role }: { role: "ADMIN" | "MEMBER" }) {
               </p>
             ) : null}
             {orgError ? (
-              <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+              <p role="alert" className="rounded-xl border border-rose-200/80 bg-rose-50/80 px-3 py-2 text-xs text-rose-800">
                 {orgError}
               </p>
             ) : null}

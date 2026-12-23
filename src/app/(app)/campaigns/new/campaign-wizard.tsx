@@ -200,7 +200,7 @@ export function CampaignWizard({
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {!complianceConfigured ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-amber-200/80 bg-amber-50/80 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
             <div>
@@ -218,13 +218,13 @@ export function CampaignWizard({
       ) : null}
 
       {formError ? (
-        <div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+        <div role="alert" className="rounded-2xl border border-rose-200/80 bg-rose-50/80 px-4 py-3 text-sm text-rose-800">
           {formError}
         </div>
       ) : null}
 
       {connectedAccounts.length === 0 ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/70 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
             <div>
@@ -280,7 +280,7 @@ export function CampaignWizard({
             </CardHeader>
             <CardContent className="space-y-4">
               {accounts.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 p-4 text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-4 text-sm text-slate-500">
                   No sender accounts yet.{" "}
                   <Link href="/email-accounts" className="font-medium text-teal-700 hover:underline">
                     Add one in Email Accounts
@@ -295,8 +295,10 @@ export function CampaignWizard({
                     return (
                       <label
                         key={account.id}
-                        className={`flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition ${
-                          active ? "border-teal-500 bg-teal-50/60 ring-1 ring-teal-500/25" : "border-slate-200 hover:border-teal-200"
+                        className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
+                          active
+                            ? "border-teal-400 bg-teal-50/60 shadow-sm ring-2 ring-teal-500/15"
+                            : "border-slate-200/80 bg-white hover:border-teal-300 hover:bg-teal-50/30"
                         } ${disabled ? "cursor-not-allowed opacity-65" : ""}`}
                       >
                         <input
@@ -392,7 +394,7 @@ export function CampaignWizard({
                   {limitsHelp ? <p className="text-[11px] text-slate-400">At least {limitsHelp.minInterval}s</p> : null}
                 </div>
               </div>
-              <p className="rounded-lg bg-slate-50 px-3 py-2 text-[12px] leading-relaxed text-slate-500">
+              <p className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white px-3.5 py-2.5 text-[12px] leading-relaxed text-slate-500">
                 Limits are rolling: PartnerPulse counts sends in the last hour and last 24 hours before every send, and spaces
                 individual emails by at least the interval you set. Sending pauses automatically if the provider reports repeated
                 authentication or temporary failures.
@@ -423,7 +425,7 @@ export function CampaignWizard({
                   aria-label="Search eligible prospects"
                 />
               </div>
-              <label className="flex shrink-0 items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600">
+              <label className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm">
                 <Checkbox
                   checked={allVisibleSelected}
                   onChange={toggleAll}
@@ -435,7 +437,7 @@ export function CampaignWizard({
             </div>
 
             {selected.size > 0 ? (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-2 text-xs text-teal-900">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-3.5 py-2.5 text-xs text-teal-900 shadow-sm">
                 <span>
                   <strong>{selected.size}</strong> prospect{selected.size === 1 ? "" : "s"} selected for this campaign
                 </span>
@@ -446,13 +448,13 @@ export function CampaignWizard({
             ) : null}
 
             {prospectError ? (
-              <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">{prospectError}</div>
+              <div className="rounded-xl border border-rose-200/80 bg-rose-50/80 p-4 text-sm text-rose-800">{prospectError}</div>
             ) : loadingProspects ? (
-              <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-slate-200 p-10 text-sm text-slate-500">
+              <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-slate-50/40 p-10 text-sm text-slate-500">
                 Loading eligible prospects…
               </div>
             ) : prospects.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 p-10 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-slate-50/40 p-10 text-center">
                 <CheckCircle2 className="mb-2 h-5 w-5 text-slate-400" />
                 <p className="text-sm font-semibold text-navy-950">
                   {search.trim() ? "No eligible prospects match your search" : "No eligible prospects yet"}
@@ -477,8 +479,10 @@ export function CampaignWizard({
                   return (
                     <li
                       key={prospect.id}
-                      className={`rounded-lg border p-3 transition ${
-                        checked ? "border-teal-300 bg-teal-50/50" : "border-slate-200 hover:border-teal-200 hover:bg-slate-50/50"
+                      className={`rounded-xl border p-3.5 transition ${
+                        checked
+                          ? "border-teal-300 bg-teal-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]"
+                          : "border-slate-200/80 bg-white hover:border-teal-200 hover:bg-slate-50/50"
                       }`}
                     >
                       <label className="flex cursor-pointer items-start gap-3">
@@ -518,7 +522,7 @@ export function CampaignWizard({
         </Card>
       </div>
 
-      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/95 px-4 py-3 shadow-elevated backdrop-blur">
+      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3.5 shadow-elevated backdrop-blur-xl">
         <div className="text-xs text-slate-500">
           {selectedAccount ? (
             <>

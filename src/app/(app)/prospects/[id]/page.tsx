@@ -35,7 +35,7 @@ function parseArray<T>(value: unknown): T[] {
 
 function DetailRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[120px_1fr] gap-3 py-2 text-sm">
+    <div className="grid grid-cols-[120px_1fr] items-baseline gap-3 py-2.5 text-sm">
       <dt className="text-slate-500">{label}</dt>
       <dd className="min-w-0 break-words text-navy-900">{children}</dd>
     </div>
@@ -114,14 +114,15 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
         </Link>
       </div>
 
-      <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
+      <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-teal-50/40 p-5 shadow-card lg:flex-row lg:items-start lg:justify-between">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-teal-400/10 blur-3xl" />
+        <div className="relative min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight text-navy-950 sm:text-[28px]">{prospect.companyName}</h1>
+            <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.025em] text-navy-950 sm:text-[30px]">{prospect.companyName}</h1>
             <ProspectStatusBadge status={prospect.status} />
             <PriorityBadge priority={prospect.priority} />
           </div>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">
               <User className="h-3.5 w-3.5" /> {prospect.contactName || "No verified contact name"}
             </span>
@@ -140,7 +141,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
             {prospect.lastResearchedAt ? ` · Researched ${formatRelative(prospect.lastResearchedAt)}` : ""}
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="relative flex flex-wrap items-center gap-2">
           <ProspectFormDialog
             prospect={editable}
             trigger={
@@ -158,7 +159,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-teal-700" /> Company & contact
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><Building2 className="h-3.5 w-3.5" /></span> Company & contact
               </CardTitle>
               <CardDescription>Imported and manually supplied fields. Imported hints are treated as unverified until research confirms them.</CardDescription>
             </CardHeader>
@@ -233,7 +234,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
             <CardHeader className="flex flex-row items-start justify-between space-y-0">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-teal-700" /> AI research
+                  <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><Sparkles className="h-3.5 w-3.5" /></span> AI research
                 </CardTitle>
                 <CardDescription>
                   {latestResearch
@@ -245,7 +246,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
             </CardHeader>
             <CardContent>
               {!latestResearch ? (
-                <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/50 p-5 text-center">
+                <div className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/50 p-5 text-center">
                   <p className="text-sm font-medium text-navy-900">Research grounds every email</p>
                   <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-slate-500">
                     Add a website or research notes, then run research. Without independently verifiable evidence, the record is
@@ -257,7 +258,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                   {latestResearch.status === "COMPLETED" || latestResearch.status === "NEEDS_REVIEW" ? (
                     <>
                       {latestResearch.status === "NEEDS_REVIEW" || latestResearch.needsManualReview ? (
-                        <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3 text-[13px] leading-relaxed text-amber-900">
+                        <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-[13px] leading-relaxed text-amber-900">
                           <strong>Manual review needed.</strong>{" "}
                           {latestResearch.needsManualReview
                             ? "This research lacks enough verifiable evidence for automatic email personalisation. Strengthen the website or notes and rerun research."
@@ -266,16 +267,16 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                       ) : null}
 
                       <div className="grid gap-3 sm:grid-cols-3">
-                        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Confidence</p>
+                        <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Confidence</p>
                           <p className="mt-1 text-xl font-semibold text-navy-950">{latestResearch.confidence}%</p>
                         </div>
-                        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Evidence items</p>
+                        <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Evidence items</p>
                           <p className="mt-1 text-xl font-semibold text-navy-950">{evidence.length}</p>
                         </div>
-                        <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
-                          <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Provider / model</p>
+                        <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Provider / model</p>
                           <p className="mt-1 truncate text-xs font-medium text-navy-900" title={`${latestResearch.provider || "—"} / ${latestResearch.model || "—"}`}>
                             {latestResearch.provider === "mock" ? "Mock demo provider" : latestResearch.provider || "—"}
                             <span className="block truncate text-[11px] font-normal text-slate-500">{latestResearch.model || ""}</span>
@@ -285,19 +286,19 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
 
                       {latestResearch.companySummary ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Company summary</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Company summary</h4>
                           <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-navy-900">{latestResearch.companySummary}</p>
                         </div>
                       ) : null}
                       {latestResearch.businessModel ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Business model</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Business model</h4>
                           <p className="mt-1 text-sm leading-relaxed text-navy-900">{latestResearch.businessModel}</p>
                         </div>
                       ) : null}
                       {latestResearch.operationalSignals && parseArray<string>(latestResearch.operationalSignals).length > 0 ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Operational signals</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Operational signals</h4>
                           <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed text-navy-900">
                             {parseArray<string>(latestResearch.operationalSignals).map((signal, index) => (
                               <li key={index}>{signal}</li>
@@ -307,10 +308,10 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                       ) : null}
                       {opportunities.length > 0 ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Technology opportunities to explore</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Technology opportunities to explore</h4>
                           <div className="mt-2 space-y-2">
                             {opportunities.map((opportunity, index) => (
-                              <div key={index} className="rounded-lg border border-slate-100 bg-white p-3">
+                              <div key={index} className="rounded-xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50/40 p-3">
                                 <p className="text-sm font-medium text-navy-950">{opportunity.area}</p>
                                 <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{opportunity.rationale}</p>
                                 <p className="mt-1.5 border-t border-slate-100 pt-1.5 text-xs leading-relaxed text-slate-500">
@@ -323,10 +324,10 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                       ) : null}
                       {evidence.length > 0 ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Evidence used by research</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">Evidence used by research</h4>
                           <ul className="mt-2 space-y-2">
                             {evidence.map((item, index) => (
-                              <li key={index} className="rounded-lg border border-slate-100 bg-slate-50/50 p-3 text-[13px] leading-relaxed text-navy-900">
+                              <li key={index} className="rounded-xl border border-slate-200/60 bg-slate-50/50 p-3 text-[13px] leading-relaxed text-navy-900">
                                 {item.claim}
                                 {item.sourceUrl ? (
                                   <a
@@ -343,16 +344,16 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                           </ul>
                         </div>
                       ) : (
-                        <p className="rounded-lg bg-slate-50 p-3 text-xs text-slate-500">No verifiable evidence recorded in this research.</p>
+                        <p className="rounded-xl border border-slate-200/60 bg-slate-50/70 p-3 text-xs text-slate-500">No verifiable evidence recorded in this research.</p>
                       )}
                       {latestResearch.bracketsLabFit ? (
                         <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">BracketzLab fit</h4>
+                          <h4 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">BracketzLab fit</h4>
                           <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed text-navy-900">{latestResearch.bracketsLabFit}</p>
                         </div>
                       ) : null}
                       {missingInfo.length > 0 ? (
-                        <div className="rounded-lg border border-amber-100 bg-amber-50/40 p-3">
+                        <div className="rounded-xl border border-amber-200/70 bg-amber-50/60 p-3">
                           <h4 className="text-xs font-semibold uppercase tracking-wide text-amber-800">Missing information / warnings</h4>
                           <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13px] leading-relaxed text-amber-900">
                             {missingInfo.map((item, index) => (
@@ -362,7 +363,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                         </div>
                       ) : null}
                       {latestResearch.reasoning ? (
-                        <details className="rounded-lg border border-slate-100 bg-white p-3">
+                        <details className="rounded-xl border border-slate-200/70 bg-gradient-to-b from-white to-slate-50/40 p-3">
                           <summary className="cursor-pointer text-xs font-semibold uppercase tracking-wide text-slate-500">Research reasoning</summary>
                           <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-slate-600">{latestResearch.reasoning}</p>
                         </details>
@@ -386,11 +387,11 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                       ) : null}
                     </>
                   ) : latestResearch.status === "FAILED" ? (
-                    <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-3 text-[13px] leading-relaxed text-rose-800">
+                    <div className="rounded-xl border border-rose-200/80 bg-rose-50/70 p-3 text-[13px] leading-relaxed text-rose-800">
                       <strong>Research failed.</strong> {latestResearch.error || "An unexpected error occurred. Try running research again."}
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-sky-100 bg-sky-50/60 p-3 text-[13px] text-sky-800">
+                    <div className="rounded-xl border border-sky-200/70 bg-sky-50/60 p-3 text-[13px] text-sky-800">
                       Research is {latestResearch.status.toLowerCase().replace(/_/g, " ")}. Refresh in a moment or ask the worker to process the queue.
                     </div>
                   )}
@@ -402,7 +403,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                       </summary>
                       <ul className="mt-2 space-y-1.5">
                         {prospect.research.slice(1).map((item) => (
-                          <li key={item.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 px-3 py-2 text-xs text-slate-600">
+                          <li key={item.id} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/60 px-3 py-2 text-xs text-slate-600">
                             <span>{formatDateTime(item.createdAt)} · {item.provider || "—"}</span>
                             <span className="flex items-center gap-2">
                               <span>{item.confidence}%</span>
@@ -421,7 +422,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-teal-700" /> Email drafts
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><FileText className="h-3.5 w-3.5" /></span> Email drafts
               </CardTitle>
               <CardDescription>
                 Drafts are only generated from completed research. Approved drafts stay in this list until regenerated or rejected.
@@ -429,7 +430,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
             </CardHeader>
             <CardContent>
               {prospect.drafts.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-slate-200 p-5 text-center text-sm text-slate-500">
+                <div className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-5 text-center text-sm text-slate-500">
                   No email drafts yet.
                   <div className="mt-2">
                     <Button asChild size="sm" variant="outline">
@@ -458,7 +459,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                             <DraftStatusBadge status={draft.status} />
                           </div>
                         </div>
-                        <pre className="mt-3 max-h-44 overflow-y-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-3 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
+                        <pre className="mt-3 max-h-44 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/60 bg-slate-50/70 p-3.5 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
                           {draft.body}
                         </pre>
                         <div className="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-2">
@@ -483,7 +484,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                           </div>
                         </div>
                         {draft.rejectionReason ? (
-                          <p className="mt-2 rounded-lg bg-rose-50 px-3 py-2 text-xs text-rose-700">Rejected: {draft.rejectionReason}</p>
+                          <p className="mt-2 rounded-xl border border-rose-200/70 bg-rose-50/80 px-3 py-2 text-xs text-rose-700">Rejected: {draft.rejectionReason}</p>
                         ) : null}
                         {draft.isCurrent ? (
                           <div className="mt-3 flex flex-wrap gap-2">
@@ -505,19 +506,19 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <MessageSquareReply className="h-4 w-4 text-teal-700" /> Outreach history
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><MessageSquareReply className="h-3.5 w-3.5" /></span> Outreach history
               </CardTitle>
               <CardDescription>Campaign emails sent to this prospect and their latest delivery state.</CardDescription>
             </CardHeader>
             <CardContent>
               {prospect.campaignRecipients.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 p-4 text-center text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-4 text-center text-sm text-slate-500">
                   This prospect has not been added to a campaign yet.
                 </p>
               ) : (
                 <ul className="space-y-3">
                   {prospect.campaignRecipients.map((recipient) => (
-                    <li key={recipient.id} className="rounded-lg border border-slate-100 p-3">
+                    <li key={recipient.id} className="rounded-xl border border-slate-200/70 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <Link href={`/campaigns/${recipient.campaign.id}`} className="text-sm font-medium text-navy-950 hover:text-teal-700 hover:underline">
                           {recipient.campaign.name}

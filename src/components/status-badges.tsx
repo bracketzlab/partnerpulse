@@ -1,4 +1,5 @@
 import { Badge, type BadgeProps } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 import {
   ACCOUNT_STATUS_LABELS,
   CAMPAIGN_STATUS_LABELS,
@@ -70,73 +71,93 @@ function statusVariant(value: string): Variant {
   }
 }
 
-export function ProspectStatusBadge({ status }: { status: ProspectStatusValue | string }) {
+function dotTone(variant: Variant): string {
+  switch (variant) {
+    case "success":
+      return "bg-emerald-500";
+    case "warning":
+      return "bg-amber-500";
+    case "danger":
+      return "bg-rose-500";
+    case "info":
+      return "bg-sky-500";
+    case "neutral":
+      return "bg-slate-400";
+    case "default":
+      return "bg-teal-500";
+    default:
+      return "bg-slate-400";
+  }
+}
+
+function StatusBadge({ status, label }: { status: string; label: string }) {
+  const variant = statusVariant(status);
   return (
-    <Badge variant={statusVariant(status)}>
-      {PROSPECT_STATUS_LABELS[status as ProspectStatusValue] ?? status}
+    <Badge variant={variant}>
+      <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dotTone(variant))} aria-hidden />
+      {label}
     </Badge>
   );
+}
+
+export function ProspectStatusBadge({ status }: { status: ProspectStatusValue | string }) {
+  return <StatusBadge status={status} label={PROSPECT_STATUS_LABELS[status as ProspectStatusValue] ?? status} />;
 }
 
 export function ResearchStatusBadge({ status }: { status: ResearchStatusValue | string | null | undefined }) {
   if (!status) return <Badge variant="neutral">Not researched</Badge>;
-  return (
-    <Badge variant={statusVariant(status)}>
-      {RESEARCH_STATUS_LABELS[status as ResearchStatusValue] ?? status}
-    </Badge>
-  );
+  return <StatusBadge status={status} label={RESEARCH_STATUS_LABELS[status as ResearchStatusValue] ?? status} />;
 }
 
 export function DraftStatusBadge({ status }: { status: DraftStatusValue | string }) {
-  return (
-    <Badge variant={statusVariant(status)}>{DRAFT_STATUS_LABELS[status as DraftStatusValue] ?? status}</Badge>
-  );
+  return <StatusBadge status={status} label={DRAFT_STATUS_LABELS[status as DraftStatusValue] ?? status} />;
 }
 
 export function CampaignStatusBadge({ status }: { status: CampaignStatusValue | string }) {
-  return (
-    <Badge variant={statusVariant(status)}>
-      {CAMPAIGN_STATUS_LABELS[status as CampaignStatusValue] ?? status}
-    </Badge>
-  );
+  return <StatusBadge status={status} label={CAMPAIGN_STATUS_LABELS[status as CampaignStatusValue] ?? status} />;
 }
 
 export function RecipientStatusBadge({ status }: { status: RecipientStatusValue | string }) {
-  return (
-    <Badge variant={statusVariant(status)}>
-      {RECIPIENT_STATUS_LABELS[status as RecipientStatusValue] ?? status}
-    </Badge>
-  );
+  return <StatusBadge status={status} label={RECIPIENT_STATUS_LABELS[status as RecipientStatusValue] ?? status} />;
 }
 
 export function ReplySentimentBadge({ sentiment }: { sentiment: ReplySentimentValue | string }) {
   return (
-    <Badge variant={statusVariant(sentiment)}>
-      {REPLY_SENTIMENT_LABELS[sentiment as ReplySentimentValue] ?? sentiment}
-    </Badge>
+    <StatusBadge status={sentiment} label={REPLY_SENTIMENT_LABELS[sentiment as ReplySentimentValue] ?? sentiment} />
   );
 }
 
 export function PriorityBadge({ priority }: { priority: PriorityValue | string }) {
-  return <Badge variant={statusVariant(priority)}>{PRIORITY_LABELS[priority as PriorityValue] ?? priority}</Badge>;
+  return <StatusBadge status={priority} label={PRIORITY_LABELS[priority as PriorityValue] ?? priority} />;
 }
 
 export function AccountStatusBadge({ status }: { status: AccountStatusValue | string }) {
+  return <StatusBadge status={status} label={ACCOUNT_STATUS_LABELS[status as AccountStatusValue] ?? status} />;
+}
+
+const PROVIDER_DOT: Record<string, string> = {
+  GMAIL: "bg-rose-400",
+  RESEND: "bg-teal-500",
+  SMTP: "bg-sky-500",
+};
+
+export function ProviderBadge({ provider }: { provider: ProviderValue | string }) {
   return (
-    <Badge variant={statusVariant(status)}>
-      {ACCOUNT_STATUS_LABELS[status as AccountStatusValue] ?? status}
+    <Badge variant="outline">
+      <span
+        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", PROVIDER_DOT[provider] ?? "bg-slate-400")}
+        aria-hidden
+      />
+      {PROVIDER_LABELS[provider as ProviderValue] ?? provider}
     </Badge>
   );
 }
 
-export function ProviderBadge({ provider }: { provider: ProviderValue | string }) {
-  return <Badge variant="outline">{PROVIDER_LABELS[provider as ProviderValue] ?? provider}</Badge>;
-}
-
 export function SuppressionReasonBadge({ reason }: { reason: SuppressionReasonValue | string }) {
   return (
-    <Badge variant={statusVariant(reason)}>
-      {SUPPRESSION_REASON_LABELS[reason as SuppressionReasonValue] ?? reason}
-    </Badge>
+    <StatusBadge
+      status={reason}
+      label={SUPPRESSION_REASON_LABELS[reason as SuppressionReasonValue] ?? reason}
+    />
   );
 }

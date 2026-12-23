@@ -39,40 +39,41 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
 
   if (!hasToken) {
     return (
-      <Card className="w-full max-w-md shadow-elevated">
-        <CardHeader className="items-center text-center">
-          <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-600">
+      <Card className="w-full rounded-[22px] border-0 shadow-none">
+        <CardHeader className="items-center px-7 pb-2 pt-8 text-center">
+          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600 ring-1 ring-amber-200/70">
             <AlertTriangle className="h-6 w-6" />
           </span>
-          <CardTitle className="text-xl">Invalid unsubscribe link</CardTitle>
-          <CardDescription className="leading-relaxed">
+          <CardTitle className="text-[22px] tracking-[-0.02em]">Invalid unsubscribe link</CardTitle>
+          <CardDescription className="max-w-sm leading-relaxed">
             This link is missing its unsubscribe token. Please use the link from the most recent email you received, or reply to that
             email and ask to be removed.
           </CardDescription>
         </CardHeader>
+        <CardContent className="px-7 pb-8" />
       </Card>
     );
   }
 
   if (state === "done" && result) {
     return (
-      <Card className="w-full max-w-md shadow-elevated">
-        <CardHeader className="items-center text-center">
-          <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+      <Card className="w-full rounded-[22px] border-0 shadow-none">
+        <CardHeader className="items-center px-7 pb-2 pt-8 text-center">
+          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200/70">
             <CheckCircle2 className="h-6 w-6" />
           </span>
-          <CardTitle className="text-xl">
+          <CardTitle className="text-[22px] tracking-[-0.02em]">
             {result.alreadyUnsubscribed ? "You are already unsubscribed" : "You have been unsubscribed"}
           </CardTitle>
-          <CardDescription className="leading-relaxed">
+          <CardDescription className="max-w-sm leading-relaxed">
             {result.alreadyUnsubscribed
               ? "This address was already opted out. No further outreach emails will be sent to it."
               : `No further outreach emails will be sent to${result.email ? ` ${result.email}` : " your address"}.`}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3 text-center">
+        <CardContent className="space-y-3 px-7 pb-8 text-center">
           {result.organizationName ? (
-            <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-500">
+            <p className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
               This request was recorded for {result.organizationName}. You may still receive transactional or directly requested
               correspondence, but no further marketing or outreach emails.
             </p>
@@ -86,19 +87,19 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
   }
 
   return (
-    <Card className="w-full max-w-md shadow-elevated">
-      <CardHeader className="items-center text-center">
-        <span className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+    <Card className="w-full rounded-[22px] border-0 shadow-none">
+      <CardHeader className="items-center px-7 pb-2 pt-8 text-center">
+        <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200/70">
           <MailX className="h-6 w-6" />
         </span>
-        <CardTitle className="text-xl">Unsubscribe from outreach emails</CardTitle>
-        <CardDescription className="leading-relaxed">
+        <CardTitle className="text-[22px] tracking-[-0.02em]">Unsubscribe from outreach emails</CardTitle>
+        <CardDescription className="max-w-sm leading-relaxed">
           Confirm below and we will record your request so no further outreach emails are sent to this address from this sender.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 px-7 pb-8">
         {state === "error" ? (
-          <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm leading-relaxed text-rose-800">
+          <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[13px] leading-relaxed text-rose-800">
             {error || "Something went wrong. Please try again."}
           </p>
         ) : null}

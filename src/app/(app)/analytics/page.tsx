@@ -83,12 +83,12 @@ function TrendChart({ data }: { data: Array<{ date: string; sent: number; replie
           return (
             <g key={point.date}>
               {point.sent > 0 ? (
-                <rect x={center - barWidth - 1.5} y={yFor(point.sent)} width={barWidth} height={sentHeight} rx={2.5} fill="#0f766e">
+                <rect x={center - barWidth - 1.5} y={yFor(point.sent)} width={barWidth} height={sentHeight} rx={2.5} fill="#11b89c">
                   <title>{`${shortDay(point.date)}: ${point.sent} sent`}</title>
                 </rect>
               ) : null}
               {point.replied > 0 ? (
-                <rect x={center + 1.5} y={yFor(point.replied)} width={barWidth} height={repliedHeight} rx={2.5} fill="#0369a1">
+                <rect x={center + 1.5} y={yFor(point.replied)} width={barWidth} height={repliedHeight} rx={2.5} fill="#0ea5e9">
                   <title>{`${shortDay(point.date)}: ${point.replied} replied`}</title>
                 </rect>
               ) : null}
@@ -119,13 +119,13 @@ function MetricCard({
   tone?: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-card">
-      <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-slate-500">
+    <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/50 p-4 shadow-card">
+      <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
         {icon}
         {label}
       </p>
-      <p className={`mt-1.5 text-2xl font-semibold tabular-nums tracking-tight ${tone}`}>{value}</p>
-      {hint ? <p className="mt-0.5 text-[11px] leading-snug text-slate-400">{hint}</p> : null}
+      <p className={`mt-2 text-[26px] font-semibold leading-none tabular-nums tracking-[-0.03em] ${tone}`}>{value}</p>
+      {hint ? <p className="mt-2 text-[11px] leading-snug text-slate-400">{hint}</p> : null}
     </div>
   );
 }
@@ -169,17 +169,17 @@ export default async function AnalyticsPage({
         description="Imported, researched, generated, approved, sent, delivered, bounced and replied — measured from stored records, never estimated. Opens are not tracked."
       />
 
-      <form method="get" className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-white p-4 shadow-card sm:flex-row sm:items-end sm:justify-between">
+      <form method="get" className="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card sm:flex-row sm:items-end sm:justify-between">
         <div className="flex flex-wrap items-end gap-3">
-          <div className="space-y-1">
-            <label htmlFor="analytics-days" className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          <div className="space-y-1.5">
+            <label htmlFor="analytics-days" className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               Date range
             </label>
             <select
               id="analytics-days"
               name="days"
               defaultValue={RANGE_OPTIONS.some((option) => option.value === daysParam) ? daysParam : "30"}
-              className="h-9 min-w-[160px] rounded-lg border border-input bg-white px-3 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="h-10 min-w-[160px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
             >
               {RANGE_OPTIONS.map((option) => (
                 <option key={option.label} value={option.value}>
@@ -188,15 +188,15 @@ export default async function AnalyticsPage({
               ))}
             </select>
           </div>
-          <div className="space-y-1">
-            <label htmlFor="analytics-campaign" className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+          <div className="space-y-1.5">
+            <label htmlFor="analytics-campaign" className="block text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
               Campaign
             </label>
             <select
               id="analytics-campaign"
               name="campaignId"
               defaultValue={campaignOptions.some((campaign) => campaign.id === campaignId) ? (campaignId ?? "") : ""}
-              className="h-9 min-w-[220px] rounded-lg border border-input bg-white px-3 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+              className="h-10 min-w-[220px] rounded-xl border border-slate-200 bg-white px-3 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
             >
               <option value="">All campaigns</option>
               {campaignOptions.map((campaign) => (
@@ -206,7 +206,7 @@ export default async function AnalyticsPage({
               ))}
             </select>
           </div>
-          <Button type="submit" size="sm" className="h-9">
+          <Button type="submit" size="sm" className="h-10">
             Apply filters
           </Button>
           {campaignId ? (
@@ -221,11 +221,11 @@ export default async function AnalyticsPage({
       </form>
 
       {!hasData ? (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-slate-200 bg-white/70 px-6 py-16 text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-teal-50 text-teal-700">
-            <BarChart3 className="h-5 w-5" />
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+            <BarChart3 className="h-6 w-6" />
           </span>
-          <h2 className="text-base font-semibold text-navy-950">No analytics yet</h2>
+          <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-navy-950">No analytics yet</h2>
           <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-500">
             Analytics populate as you import prospects, run research, approve emails and send campaigns. Every figure is calculated from
             stored records.
@@ -274,7 +274,11 @@ export default async function AnalyticsPage({
           </section>
 
           <div className="grid gap-5 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
-            <Card>
+            <Card className="overflow-hidden">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-teal-400/[0.07] blur-2xl"
+              />
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
                   <TrendingUp className="h-4 w-4 text-teal-700" /> Pipeline funnel
@@ -309,18 +313,18 @@ export default async function AnalyticsPage({
                     );
                   })}
                 </ol>
-                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3 text-[11px] text-slate-500 sm:grid-cols-4">
-                  <p>
-                    <strong className="block text-sm text-navy-950">{formatNumber(funnel.positiveReplies)}</strong> positive replies
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-100 pt-3.5 text-[11px] text-slate-500 sm:grid-cols-4">
+                  <p className="rounded-xl bg-slate-50/70 p-2.5">
+                    <strong className="block text-base font-semibold tracking-tight text-navy-950">{formatNumber(funnel.positiveReplies)}</strong> positive replies
                   </p>
-                  <p>
-                    <strong className="block text-sm text-navy-950">{formatNumber(funnel.bounced)}</strong> bounced
+                  <p className="rounded-xl bg-slate-50/70 p-2.5">
+                    <strong className="block text-base font-semibold tracking-tight text-navy-950">{formatNumber(funnel.bounced)}</strong> bounced
                   </p>
-                  <p>
-                    <strong className="block text-sm text-navy-950">{formatNumber(funnel.unsubscribed)}</strong> unsubscribed
+                  <p className="rounded-xl bg-slate-50/70 p-2.5">
+                    <strong className="block text-base font-semibold tracking-tight text-navy-950">{formatNumber(funnel.unsubscribed)}</strong> unsubscribed
                   </p>
-                  <p>
-                    <strong className="block text-sm text-navy-950">{formatNumber(engagement.suppressed)}</strong> suppressed addresses
+                  <p className="rounded-xl bg-slate-50/70 p-2.5">
+                    <strong className="block text-base font-semibold tracking-tight text-navy-950">{formatNumber(engagement.suppressed)}</strong> suppressed addresses
                   </p>
                 </div>
               </CardContent>
@@ -336,32 +340,32 @@ export default async function AnalyticsPage({
                 </CardHeader>
                 <CardContent>
                   <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Researched</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-navy-950">{formatNumber(research.researchedProspects)}</dd>
                       <dd className="text-[11px] text-slate-400">{formatNumber(research.runs)} runs</dd>
                     </div>
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Drafted</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-navy-950">{formatNumber(drafts.generatedProspects)}</dd>
                       <dd className="text-[11px] text-slate-400">{formatNumber(drafts.totalGenerated)} draft versions</dd>
                     </div>
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Approved</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-teal-700">{formatNumber(drafts.approvedCurrent)}</dd>
                       <dd className="text-[11px] text-slate-400">current, pending send</dd>
                     </div>
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Approved ever</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-navy-950">{formatNumber(drafts.approvedEver)}</dd>
                       <dd className="text-[11px] text-slate-400">{formatPercent(drafts.approvalRate)} of drafts</dd>
                     </div>
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Rejected</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-navy-950">{formatNumber(drafts.rejectedCurrent)}</dd>
                       <dd className="text-[11px] text-slate-400">current drafts</dd>
                     </div>
-                    <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3">
+                    <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Unsubscribed</dt>
                       <dd className="mt-1 text-xl font-semibold tabular-nums text-navy-950">{formatNumber(engagement.unsubscribed)}</dd>
                       <dd className="text-[11px] text-slate-400">{formatPercent(engagement.unsubscribeRate)} of sent</dd>
@@ -410,11 +414,11 @@ export default async function AnalyticsPage({
             </CardHeader>
             <CardContent>
               <div className="mb-2 flex items-center gap-4 text-[11px] text-slate-500">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-teal-700" /> Sent
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-teal-500" /> Sent
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-sky-700" /> Replies
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-sky-500" /> Replies
                 </span>
               </div>
               <TrendChart data={trend} />
@@ -433,13 +437,13 @@ export default async function AnalyticsPage({
             </CardHeader>
             <CardContent>
               {campaigns.performance.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/40 p-6 text-center text-sm text-slate-500">
                   No campaigns to show. Create a campaign from approved emails to start measuring performance.
                 </p>
               ) : (
-                <div className="overflow-x-auto rounded-lg border border-slate-200">
+                <div className="overflow-x-auto rounded-xl border border-slate-200/80">
                   <table className="w-full min-w-[920px] text-left text-sm">
-                    <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
+                    <thead className="bg-slate-50/80 text-[10px] uppercase tracking-[0.12em] text-slate-500">
                       <tr>
                         <th className="px-3 py-2.5 font-semibold">Campaign</th>
                         <th className="px-3 py-2.5 font-semibold">Sender</th>
@@ -492,7 +496,7 @@ export default async function AnalyticsPage({
                   </table>
                 </div>
               )}
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500">
+              <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-slate-500">
                 <span>Active campaigns: <strong className="text-navy-900">{campaigns.active}</strong> of {campaigns.total}</span>
                 <span>Queued emails: <strong className="text-navy-900">{engagement.queued}</strong></span>
                 <span>Opens: <strong className="text-navy-900">not tracked</strong></span>

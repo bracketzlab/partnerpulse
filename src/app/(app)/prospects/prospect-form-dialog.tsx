@@ -147,7 +147,7 @@ export function ProspectFormDialog({
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-4">
           {error ? (
-            <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+            <div role="alert" className="rounded-xl border border-rose-200/80 bg-rose-50/80 px-3 py-2 text-sm text-rose-700">
               {error}
             </div>
           ) : null}
@@ -200,7 +200,7 @@ export function ProspectFormDialog({
                 id="pf-priority"
                 value={values.priority}
                 onChange={(event) => set("priority", event.target.value)}
-                className="flex h-9 w-full rounded-lg border border-input bg-white px-3 text-sm text-navy-950 shadow-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                className="flex h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
               >
                 <option value="HIGH">High</option>
                 <option value="MEDIUM">Medium</option>

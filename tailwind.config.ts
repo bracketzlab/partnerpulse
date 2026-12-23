@@ -44,55 +44,77 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /**
+         * "Ink" — deep blue-black neutrals used for the sidebar, headings and
+         * high-contrast surfaces. Softer and slightly more saturated than the
+         * previous navy scale so it pairs cleanly with the aurora teal.
+         */
         navy: {
           50: "#f3f6fb",
-          100: "#e6edf7",
-          200: "#c8d7eb",
-          300: "#9bb7d8",
-          400: "#6690c0",
-          500: "#4370a6",
-          600: "#30588b",
-          700: "#284770",
-          800: "#243c5e",
-          900: "#1a2c46",
-          950: "#0c1a2e",
+          100: "#e7eef7",
+          200: "#c8d9ec",
+          300: "#9db9d9",
+          400: "#6b90bc",
+          500: "#486f9e",
+          600: "#355883",
+          700: "#2a466a",
+          800: "#203755",
+          900: "#16283f",
+          950: "#0a1626",
         },
+        /**
+         * "Aurora" — the signature brand accent. Fresh, luminous teal used for
+         * primary actions, active nav glows and positive states.
+         */
         teal: {
-          50: "#effcf9",
-          100: "#d7f7ef",
-          200: "#b2eee2",
-          300: "#7fdfcf",
-          400: "#4ac7b6",
-          500: "#25ab9c",
-          600: "#1b8a80",
-          700: "#186e68",
-          800: "#175854",
-          900: "#164a47",
+          50: "#eefdf8",
+          100: "#d3faf0",
+          200: "#a8f3e2",
+          300: "#6ee7cf",
+          400: "#34d3b5",
+          500: "#11b89c",
+          600: "#099582",
+          700: "#0b786b",
+          800: "#0e5f56",
+          900: "#104f48",
+          950: "#062f2c",
         },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "4xl": "2rem",
       },
       boxShadow: {
-        card: "0 1px 2px 0 rgb(12 26 46 / 0.04), 0 1px 3px 0 rgb(12 26 46 / 0.03)",
-        elevated: "0 10px 30px -12px rgb(12 26 46 / 0.18), 0 4px 10px -6px rgb(12 26 46 / 0.08)",
-        soft: "0 1px 0 0 rgb(12 26 46 / 0.03)",
+        card: "0 1px 2px rgb(10 22 38 / 0.04), 0 10px 28px -20px rgb(10 22 38 / 0.28)",
+        elevated:
+          "0 26px 64px -28px rgb(10 22 38 / 0.32), 0 10px 24px -16px rgb(10 22 38 / 0.16)",
+        soft: "0 1px 0 0 rgb(10 22 38 / 0.03)",
+        glow: "0 0 0 1px rgb(17 184 156 / 0.16), 0 14px 34px -14px rgb(17 184 156 / 0.4)",
+        sidebar: "0 28px 70px -30px rgb(10 22 38 / 0.55)",
+        inset: "inset 0 1px 0 rgb(255 255 255 / 0.7)",
       },
       fontFamily: {
         sans: [
+          "Inter",
           "ui-sans-serif",
           "-apple-system",
           "BlinkMacSystemFont",
           '"Segoe UI"',
-          "Inter",
           "Roboto",
           '"Helvetica Neue"',
           "Arial",
           "sans-serif",
         ],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "monospace"],
+        mono: [
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Monaco",
+          "Consolas",
+          "monospace",
+        ],
       },
       keyframes: {
         "accordion-down": {
@@ -106,10 +128,25 @@ const config: Config = {
         shimmer: {
           "100%": { transform: "translateX(100%)" },
         },
+        "fade-up": {
+          from: { opacity: "0", transform: "translateY(8px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "float-slow": {
+          "0%, 100%": { transform: "translate3d(0, 0, 0) scale(1)" },
+          "50%": { transform: "translate3d(0, -14px, 0) scale(1.04)" },
+        },
+        "pulse-soft": {
+          "0%, 100%": { opacity: "0.55" },
+          "50%": { opacity: "1" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-up": "fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "float-slow": "float-slow 9s ease-in-out infinite",
+        "pulse-soft": "pulse-soft 2.6s ease-in-out infinite",
       },
     },
   },
