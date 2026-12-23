@@ -26,7 +26,11 @@ function splitSentences(text: string): string[] {
     .replace(/\s+/g, " ")
     .split(/(?<=[.!?])\s+/)
     .map((sentence) => sentence.trim())
-    .filter((sentence) => sentence.length >= 25);
+    .filter((sentence) => sentence.length >= 18);
+}
+
+function websiteHasEvidence(website: FetchedWebsite | null, evidence: ResearchResult["evidence"]): boolean {
+  return Boolean(website && evidence.some((item) => Boolean(item.sourceUrl)));
 }
 
 function firstSentences(text: string | null, count: number, maxChars = 420): string[] {
@@ -79,6 +83,7 @@ export function buildMockResearch(input: MockResearchInput): ResearchResult {
       3,
     );
     for (const claim of sentences.slice(0, 2)) {
+      if (evidence.some((item) => item.claim === claim)) continue;
       evidence.push({
         claim,
         sourceUrl: input.website.finalUrl,
@@ -113,7 +118,7 @@ export function buildMockResearch(input: MockResearchInput): ResearchResult {
   if (!p.industry) missingInformation.push("Industry was not provided.");
   if (!evidence.length) missingInformation.push("No public evidence was collected to support personalisation.");
 
-  const hasVerifiedEvidence = Boolean(input.website && evidence.length > 0);
+  const hasVerifiedEvidence = websiteHasEvidence(input.website, evidence);
   const technologyOpportunities: ResearchResult["technologyOpportunities"] = opportunityAreas.map((area) => ({
     area,
     rationale: `Imported prospecting notes suggest exploring ${lowerFirst(area)}. This is a hypothesis to validate in conversation, not a confirmed gap.`,
@@ -132,8 +137,11 @@ export function buildMockResearch(input: MockResearchInput): ResearchResult {
         .slice(0, 1000)
     : `Imported prospect${p.industry ? ` in ${p.industry}` : ""}${p.country ? ` (${p.country})` : ""}. Limited independently verified public evidence is available.`;
 
-  const missingForReview = Boolean(!hasVerifiedEvidence) || Boolean(!opportunityAreas.length);
-  const confidence = hasVerifiedEvidence ? (opportunityAreas.length ? 64 : 56) : evidence.length ? 38 : 12;
+  // Verified website text is enough to complete research. Opportunity notes are
+  // optional hypotheses for outreach, not a prerequisite for verified evidence.
+  const missingForReview = !hasVerifiedEvidence;
+  const confidence = hasVerifiedEvidence ? (opportunityAreas.length ? 64 : 60) : evidence.length ? 38 : 12;
+  const notesLabel = p.businessEvidence || p.opportunity || p.researchSource ? " and imported prospecting notes" : "";
 
   return {
     companySummary,
@@ -154,7 +162,7 @@ export function buildMockResearch(input: MockResearchInput): ResearchResult {
     confidence,
     needsManualReview: missingForReview,
     reasoning: hasVerifiedEvidence
-      ? "Local mock provider (demo mode): extractive summary built from fetched website text and imported prospecting notes. No generative AI was used."
+      ? `Local mock provider (demo mode): extractive summary built from fetched website text${notesLabel}. No generative AI was used.`
       : "Local mock provider (demo mode): independent public evidence is insufficient, so this record is flagged for manual review rather than generating personalised outreach.",
   };
 }

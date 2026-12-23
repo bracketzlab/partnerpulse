@@ -266,7 +266,7 @@ export default async function ProspectDetailPage({ params }: RouteContext) {
                         <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 p-3 text-[13px] leading-relaxed text-amber-900">
                           <strong>Manual review needed.</strong>{" "}
                           {latestResearch.needsManualReview
-                            ? "This research lacks enough verifiable evidence for automatic email personalisation. Strengthen the website or notes and rerun research."
+                            ? "This research needs a human check before automatic email personalisation. Add a public website or verifiable research notes and rerun research."
                             : "The AI flagged this research for a human check before it is used in outreach."}
                         </div>
                       ) : null}

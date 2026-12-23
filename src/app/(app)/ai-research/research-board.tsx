@@ -395,7 +395,7 @@ export function ResearchBoard({
                         ) : null}
                         {research.status === "NEEDS_REVIEW" ? (
                           <p className="mt-1.5 text-[13px] leading-relaxed text-amber-800">
-                            Not enough verifiable evidence for automatic personalisation.
+                            Needs manual review before automatic personalisation.
                             {research.reasoning ? ` ${research.reasoning}` : ""}
                           </p>
                         ) : null}
