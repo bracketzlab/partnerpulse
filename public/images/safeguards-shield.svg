@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">PartnerPulse safeguards illustration</title>
+  <desc id="desc">A glowing teal shield protecting email envelopes and encrypted data, representing compliance-first sending.</desc>
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="720" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102b47"/>
+      <stop offset="0.55" stop-color="#0a1626"/>
+      <stop offset="1" stop-color="#07111f"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 300) rotate(90) scale(330 330)">
+      <stop stop-color="#34d3b5" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#11b89c" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#11b89c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSky" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(610 470) rotate(90) scale(230 230)">
+      <stop stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldBody" x1="280" y1="170" x2="520" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6ee7cf"/>
+      <stop offset="0.45" stop-color="#11b89c"/>
+      <stop offset="1" stop-color="#0b786b"/>
+    </linearGradient>
+    <linearGradient id="shieldShine" x1="300" y1="180" x2="400" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="envelopeBody" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="envelopeStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#a8f3e2" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="ringStroke" x1="140" y1="180" x2="660" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6ee7cf" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#6ee7cf" stop-opacity="0.45"/>
+    </linearGradient>
+    <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="nodeGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="shieldShadow" x="-40%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#031a17" flood-opacity="0.55"/>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#ffffff" stroke-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="640" rx="44" fill="url(#bg)"/>
+  <rect width="800" height="640" rx="44" fill="url(#grid)"/>
+  <rect width="800" height="640" rx="44" fill="url(#glowTeal)"/>
+  <rect width="800" height="640" rx="44" fill="url(#glowSky)"/>
+
+  <!-- Ambient blurred orbs -->
+  <circle cx="180" cy="150" r="86" fill="#11b89c" fill-opacity="0.2" filter="url(#softBlur)"/>
+  <circle cx="640" cy="500" r="96" fill="#38bdf8" fill-opacity="0.16" filter="url(#softBlur)"/>
+
+  <!-- Orbit rings -->
+  <ellipse cx="400" cy="330" rx="292" ry="164" stroke="url(#ringStroke)" stroke-width="1.5" stroke-dasharray="3 9" transform="rotate(-14 400 330)"/>
+  <ellipse cx="400" cy="330" rx="238" ry="238" stroke="#6ee7cf" stroke-opacity="0.14" stroke-width="1.2"/>
+  <circle cx="400" cy="330" r="176" stroke="#6ee7cf" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="2 10"/>
+
+  <!-- Connection lines -->
+  <g stroke="#6ee7cf" stroke-opacity="0.35" stroke-width="1.4">
+    <path d="M400 330 154 224"/>
+    <path d="M400 330 648 228"/>
+    <path d="M400 330 202 474"/>
+    <path d="M400 330 620 466"/>
+    <path d="M400 330 400 92"/>
+  </g>
+
+  <!-- Envelope: top-left -->
+  <g transform="translate(84 186) rotate(-14)">
+    <rect x="0" y="0" width="128" height="88" rx="16" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
+    <path d="M14 19 64 54l50-35" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="108" cy="20" r="5" fill="#34d3b5" filter="url(#nodeGlow)"/>
+  </g>
+
+  <!-- Envelope: top-right -->
+  <g transform="translate(586 190) rotate(13)">
+    <rect x="0" y="0" width="128" height="88" rx="16" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
+    <path d="M14 19 64 54l50-35" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="20" cy="20" r="5" fill="#38bdf8" filter="url(#nodeGlow)"/>
+  </g>
+
+  <!-- Envelope: bottom-left -->
+  <g transform="translate(112 430) rotate(11)">
+    <rect x="0" y="0" width="138" height="94" rx="17" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
+    <path d="M16 21 69 58l53-37" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="114" cy="22" r="5" fill="#34d3b5" filter="url(#nodeGlow)"/>
+  </g>
+
+  <!-- Envelope: bottom-right -->
+  <g transform="translate(548 426) rotate(-12)">
+    <rect x="0" y="0" width="138" height="94" rx="17" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
+    <path d="M16 21 69 58l53-37" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="22" r="5" fill="#38bdf8" filter="url(#nodeGlow)"/>
+  </g>
+
+  <!-- Orbiting nodes -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="154" cy="224" r="7" fill="#34d3b5"/>
+    <circle cx="648" cy="228" r="7" fill="#38bdf8"/>
+    <circle cx="202" cy="474" r="6" fill="#6ee7cf"/>
+    <circle cx="620" cy="466" r="6" fill="#34d3b5"/>
+    <circle cx="400" cy="92" r="6" fill="#a8f3e2"/>
+  </g>
+
+  <!-- Central shield -->
+  <g filter="url(#shieldShadow)">
+    <path d="M400 148c54 34 98 46 136 50v102c0 86-52 142-136 174-84-32-136-88-136-174V198c38-4 82-16 136-50Z" fill="url(#shieldBody)" stroke="#a8f3e2" stroke-opacity="0.75" stroke-width="2.5"/>
+    <path d="M400 172c42 26 78 37 110 41v89c0 71-41 119-110 148V172Z" fill="#062f2c" fill-opacity="0.18"/>
+    <path d="M300 220c38-10 68-23 96-42 2 64 1 130-4 190-33-25-60-57-78-96-9-17-14-35-14-52Z" fill="url(#shieldShine)"/>
+    <!-- Checkmark -->
+    <path d="m344 330 38 38 78-86" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m344 330 38 38 78-86" stroke="#d3faf0" stroke-opacity="0.5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Small sparkles -->
+  <g fill="#ffffff">
+    <circle cx="300" cy="112" r="3" fill-opacity="0.7"/>
+    <circle cx="520" cy="118" r="2.5" fill-opacity="0.55"/>
+    <circle cx="684" cy="338" r="3" fill-opacity="0.5"/>
+    <circle cx="112" cy="352" r="2.5" fill-opacity="0.5"/>
+    <circle cx="464" cy="560" r="2" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Glass reflection -->
+  <path d="M0 520C140 468 248 500 400 560c152-60 260-92 400-40v76c0 24-20 44-44 44H44C20 640 0 620 0 596v-76Z" fill="#ffffff" fill-opacity="0.025"/>
+</svg>

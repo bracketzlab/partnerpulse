@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Activity, BadgeCheck, Database, ShieldCheck, Sparkles } from "lucide-react";
+import { Activity, ArrowLeft, BadgeCheck, Database, ShieldCheck, Sparkles } from "lucide-react";
 import { getCurrentSession } from "@/lib/auth";
 import { LoginForm } from "./login-form";
 
@@ -123,9 +124,15 @@ export default async function LoginPage() {
             <LoginForm />
           </div>
 
-          <p className="mt-6 text-center text-[11px] text-slate-400">
-            BracketzLab · PartnerPulse · Research with care, send with consent.
-          </p>
+          <div className="mt-6 flex flex-col items-center gap-2.5 text-[11px] text-slate-400">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-500 transition-colors hover:text-teal-700"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to PartnerPulse overview
+            </Link>
+            <p>BracketzLab · PartnerPulse · Research with care, send with consent.</p>
+          </div>
         </div>
       </section>
       </div>
