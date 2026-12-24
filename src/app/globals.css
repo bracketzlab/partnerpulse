@@ -11,19 +11,19 @@
     --card-foreground: 213 41% 10%;
     --popover: 0 0% 100%;
     --popover-foreground: 213 41% 10%;
-    --primary: 174 83% 39%;
+    --primary: 142 71% 45%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 214 32% 94%;
+    --secondary: 142 32% 94%;
     --secondary-foreground: 213 41% 12%;
-    --muted: 214 32% 95%;
+    --muted: 142 32% 95%;
     --muted-foreground: 215 18% 46%;
-    --accent: 170 68% 95%;
+    --accent: 142 68% 95%;
     --accent-foreground: 213 41% 12%;
     --destructive: 350 74% 52%;
     --destructive-foreground: 0 0% 100%;
     --border: 214 28% 90%;
     --input: 214 28% 88%;
-    --ring: 174 83% 39%;
+    --ring: 142 71% 45%;
     --radius: 0.875rem;
   }
 
@@ -40,13 +40,13 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
     background-image:
-      radial-gradient(1100px 520px at 88% -12%, hsl(174 83% 39% / 0.07), transparent 62%),
-      radial-gradient(900px 480px at -8% 18%, hsl(212 60% 48% / 0.06), transparent 58%);
+      radial-gradient(1100px 520px at 88% -12%, hsl(142 35% 85% / 0.3), transparent 62%),
+      radial-gradient(900px 480px at -8% 18%, hsl(142 25% 88% / 0.25), transparent 58%);
     background-attachment: fixed;
   }
 
   ::selection {
-    @apply bg-teal-200/80 text-navy-950;
+    @apply bg-emerald-200/70 text-gray-900;
   }
 
   :focus-visible {
@@ -56,7 +56,7 @@
   /* Refined native controls where components are not used (inline selects). */
   input[type="checkbox"],
   input[type="radio"] {
-    accent-color: rgb(9 149 130);
+    accent-color: rgb(16 185 129);
   }
 }
 
@@ -75,7 +75,7 @@
   }
 
   .icon-tile {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-50 to-teal-100/60 text-teal-700 ring-1 ring-inset ring-teal-200/60;
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-emerald-700 ring-1 ring-inset ring-emerald-200/60;
   }
 
   .section-label {
@@ -87,7 +87,7 @@
   }
 
   .link-accent {
-    @apply font-medium text-teal-700 underline-offset-4 transition-colors hover:text-teal-900 hover:underline;
+    @apply font-medium text-emerald-700 underline-offset-4 transition-colors hover:text-emerald-900 hover:underline;
   }
 
   .alert-warning {
@@ -99,7 +99,7 @@
   }
 
   .alert-success {
-    @apply flex items-start gap-2.5 rounded-2xl border border-teal-200/80 bg-teal-50/80 px-4 py-3 text-[13px] leading-relaxed text-teal-900;
+    @apply flex items-start gap-2.5 rounded-2xl border border-emerald-200/80 bg-emerald-50/80 px-4 py-3 text-[13px] leading-relaxed text-emerald-900;
   }
 
   .alert-info {
@@ -158,7 +158,7 @@
     mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
   }
   .text-gradient-aurora {
-    @apply bg-gradient-to-r from-teal-300 via-teal-200 to-emerald-200 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-300 bg-clip-text text-transparent;
   }
   .shadow-ring {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 60px -30px rgb(0 0 0 / 0.7);

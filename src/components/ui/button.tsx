@@ -10,15 +10,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-teal-500 to-teal-600 text-white shadow-[0_1px_2px_rgba(6,47,44,0.25),0_10px_22px_-10px_rgba(17,184,156,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] hover:from-teal-400 hover:to-teal-600 hover:shadow-[0_2px_4px_rgba(6,47,44,0.2),0_14px_28px_-10px_rgba(17,184,156,0.7),inset_0_1px_0_rgba(255,255,255,0.26)]",
+          "bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_1px_2px_rgba(5,46,38,0.25),0_10px_22px_-10px_rgba(16,185,129,0.65),inset_0_1px_0_rgba(255,255,255,0.22)] hover:from-emerald-400 hover:to-emerald-600 hover:shadow-[0_2px_4px_rgba(5,46,38,0.2),0_14px_28px_-10px_rgba(16,185,129,0.7),inset_0_1px_0_rgba(255,255,255,0.26)]",
         destructive:
           "bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_1px_2px_rgba(80,10,25,0.2),0_10px_22px_-10px_rgba(225,29,72,0.55),inset_0_1px_0_rgba(255,255,255,0.18)] hover:from-rose-400 hover:to-rose-600",
         outline:
-          "border border-slate-200 bg-white text-navy-800 shadow-sm hover:border-teal-300 hover:bg-teal-50/60 hover:text-teal-900",
+          "border border-slate-200 bg-white text-navy-800 shadow-sm hover:border-emerald-300 hover:bg-emerald-50/60 hover:text-emerald-900",
         secondary: "bg-navy-50 text-navy-800 hover:bg-navy-100",
         ghost: "text-slate-600 hover:bg-slate-100/80 hover:text-navy-900",
         dark: "bg-navy-950 text-white shadow-sm hover:bg-navy-900",
-        link: "text-teal-700 underline-offset-4 hover:text-teal-900 hover:underline",
+        link: "text-emerald-700 underline-offset-4 hover:text-emerald-900 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

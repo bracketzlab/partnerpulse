@@ -42,10 +42,10 @@ function StatCard({
   href: string;
 }) {
   return (
-    <Card className="group relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-200/80 hover:shadow-elevated">
+    <Card className="group relative overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-200/80 hover:shadow-elevated">
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-teal-400/0 blur-2xl transition-colors duration-300 group-hover:bg-teal-400/10"
+        className="pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full bg-emerald-400/0 blur-2xl transition-colors duration-300 group-hover:bg-emerald-400/10"
       />
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500">
@@ -53,7 +53,7 @@ function StatCard({
         </CardTitle>
         <Link
           href={href}
-          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-teal-700 shadow-sm transition hover:border-teal-300 hover:bg-teal-50"
+          className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-emerald-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50"
         >
           {linkText}
           <ArrowUpRight className="h-3 w-3" />
@@ -62,8 +62,8 @@ function StatCard({
       <CardContent>
         <div className="text-[30px] font-semibold leading-none tracking-[-0.03em] text-navy-950">{value}</div>
         {change ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-teal-700">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
+          <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
             {change}
           </p>
         ) : null}
@@ -209,10 +209,10 @@ export default async function DashboardPage() {
 
           {/* Form Card */}
           <Card className="overflow-hidden">
-            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-teal-500 via-teal-300 to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 via-emerald-300 to-transparent" />
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <div>
-                <span className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                <span className="mb-2 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                   <Sparkles className="h-4 w-4" />
                 </span>
                 <CardTitle>Form</CardTitle>
@@ -235,10 +235,10 @@ export default async function DashboardPage() {
           </Card>
 
           {/* Create Content Card */}
-          <Card className="overflow-hidden border-0 bg-gradient-to-br from-teal-600 via-teal-500 to-teal-700 text-white shadow-[0_24px_50px_-24px_rgba(9,149,130,0.75)]">
+          <Card className="overflow-hidden border-0 bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-700 text-white shadow-[0_24px_50px_-24px_rgba(16,185,129,0.75)]">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <div className="absolute -right-12 -top-16 h-52 w-52 rounded-full bg-white/15 blur-2xl" />
-              <div className="absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-navy-950/20 blur-2xl" />
+              <div className="absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-gray-900/20 blur-2xl" />
               <div className="absolute inset-0 dot-pattern-dark opacity-40" />
             </div>
             <CardHeader className="relative">
@@ -246,13 +246,13 @@ export default async function DashboardPage() {
                 <FileText className="h-4 w-4" />
               </span>
               <CardTitle className="text-lg text-white">Create content</CardTitle>
-              <CardDescription className="text-teal-50/90">Let&apos;s create new content right now</CardDescription>
+              <CardDescription className="text-emerald-50/90">Let&apos;s create new content right now</CardDescription>
             </CardHeader>
             <CardContent className="relative">
               <Button
                 asChild
                 variant="outline"
-                className="border-0 bg-white text-teal-800 shadow-lg shadow-teal-950/20 hover:bg-teal-50 hover:text-teal-900"
+                className="border-0 bg-white text-emerald-800 shadow-lg shadow-emerald-950/20 hover:bg-emerald-50 hover:text-emerald-900"
               >
                 <Link href="/campaigns/new">
                   <Plus className="mr-1 h-4 w-4" />
@@ -286,11 +286,11 @@ export default async function DashboardPage() {
                   reviewQueue.slice(0, 8).map((draft) => (
                     <div
                       key={draft.id}
-                      className="-mx-2 flex items-center justify-between rounded-xl px-2.5 py-2.5 text-sm transition-colors hover:bg-teal-50/40"
+                      className="-mx-2 flex items-center justify-between rounded-xl px-2.5 py-2.5 text-sm transition-colors hover:bg-emerald-50/40"
                     >
                       <Link
                         href={`/prospects/${draft.prospect.id}`}
-                        className="flex-1 truncate font-medium text-navy-900 transition-colors hover:text-teal-700"
+                        className="flex-1 truncate font-medium text-navy-900 transition-colors hover:text-emerald-700"
                       >
                         {draft.prospect.companyName}
                       </Link>
@@ -298,7 +298,7 @@ export default async function DashboardPage() {
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             draft.prospect.status === "RESEARCHED"
-                              ? "bg-teal-50 text-teal-700 ring-1 ring-teal-200/70"
+                              ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70"
                               : "bg-slate-100 text-slate-600"
                           }`}
                         >
@@ -328,7 +328,7 @@ export default async function DashboardPage() {
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                     <CalendarDays className="h-3.5 w-3.5" />
                   </span>
                   Calendar
@@ -356,9 +356,9 @@ export default async function DashboardPage() {
                       key={i}
                       className={`flex aspect-square items-center justify-center rounded-xl text-[13px] transition-colors ${
                         isToday
-                          ? "bg-gradient-to-br from-teal-500 to-teal-600 font-semibold text-white shadow-[0_8px_18px_-8px_rgba(17,184,156,0.8)]"
+                          ? "bg-gradient-to-br from-emerald-500 to-emerald-600 font-semibold text-white shadow-[0_8px_18px_-8px_rgba(16,185,129,0.8)]"
                           : isCurrentMonth
-                            ? "cursor-pointer font-medium text-navy-900 hover:bg-teal-50"
+                            ? "cursor-pointer font-medium text-navy-900 hover:bg-emerald-50"
                             : "text-slate-300"
                       }`}
                     >
@@ -374,7 +374,7 @@ export default async function DashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-4">
               <CardTitle className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                   <ListChecks className="h-3.5 w-3.5" />
                 </span>
                 To do list
@@ -402,9 +402,9 @@ export default async function DashboardPage() {
                       {item.label}
                     </span>
                     {item.done ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-500" />
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
                     ) : (
-                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-200 transition-colors group-hover:text-teal-300" />
+                      <Circle className="mt-0.5 h-4 w-4 shrink-0 text-slate-200 transition-colors group-hover:text-emerald-300" />
                     )}
                   </label>
                 ))}

@@ -83,12 +83,12 @@ function TrendChart({ data }: { data: Array<{ date: string; sent: number; replie
           return (
             <g key={point.date}>
               {point.sent > 0 ? (
-                <rect x={center - barWidth - 1.5} y={yFor(point.sent)} width={barWidth} height={sentHeight} rx={2.5} fill="#11b89c">
+                <rect x={center - barWidth - 1.5} y={yFor(point.sent)} width={barWidth} height={sentHeight} rx={2.5} fill="#10b981">
                   <title>{`${shortDay(point.date)}: ${point.sent} sent`}</title>
                 </rect>
               ) : null}
               {point.replied > 0 ? (
-                <rect x={center + 1.5} y={yFor(point.replied)} width={barWidth} height={repliedHeight} rx={2.5} fill="#0ea5e9">
+                <rect x={center + 1.5} y={yFor(point.replied)} width={barWidth} height={repliedHeight} rx={2.5} fill="#f59e0b">
                   <title>{`${shortDay(point.date)}: ${point.replied} replied`}</title>
                 </rect>
               ) : null}
@@ -222,7 +222,7 @@ export default async function AnalyticsPage({
 
       {!hasData ? (
         <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-          <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+          <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/70 text-emerald-700 ring-1 ring-emerald-200/60">
             <BarChart3 className="h-6 w-6" />
           </span>
           <h2 className="text-[17px] font-semibold tracking-[-0.015em] text-navy-950">No analytics yet</h2>
@@ -247,22 +247,22 @@ export default async function AnalyticsPage({
               label="Sent"
               value={formatNumber(engagement.sent)}
               hint={`${formatNumber(engagement.queued)} queued · ${formatNumber(engagement.failed)} failed`}
-              icon={<Send className="h-3.5 w-3.5 text-teal-600" />}
-              tone="text-teal-700"
+              icon={<Send className="h-3.5 w-3.5 text-emerald-600" />}
+              tone="text-emerald-700"
             />
             <MetricCard
               label="Delivered"
               value={formatNumber(engagement.delivered)}
               hint={`${formatPercent(engagement.deliveryRate)} delivery rate of sent`}
-              icon={<MailCheck className="h-3.5 w-3.5 text-teal-600" />}
-              tone="text-teal-700"
+              icon={<MailCheck className="h-3.5 w-3.5 text-emerald-600" />}
+              tone="text-emerald-700"
             />
             <MetricCard
               label="Replied"
               value={formatNumber(engagement.replied)}
               hint={`${formatPercent(engagement.replyRate)} reply rate · ${formatNumber(engagement.positiveReplies)} positive`}
-              icon={<MessageSquareReply className="h-3.5 w-3.5 text-sky-600" />}
-              tone="text-sky-700"
+              icon={<MessageSquareReply className="h-3.5 w-3.5 text-amber-600" />}
+              tone="text-amber-700"
             />
             <MetricCard
               label="Bounced"
@@ -277,11 +277,11 @@ export default async function AnalyticsPage({
             <Card className="overflow-hidden">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-teal-400/[0.07] blur-2xl"
+                className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-emerald-400/[0.07] blur-2xl"
               />
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <TrendingUp className="h-4 w-4 text-teal-700" /> Pipeline funnel
+                  <TrendingUp className="h-4 w-4 text-emerald-700" /> Pipeline funnel
                 </CardTitle>
                 <CardDescription>
                   Distinct prospects at each stage for the selected range. Sent and later stages count individual campaign emails.
@@ -291,12 +291,12 @@ export default async function AnalyticsPage({
                 <ol className="space-y-2.5">
                   {[
                     { label: "Imported", value: funnel.imported, tone: "bg-slate-400" },
-                    { label: "Researched", value: funnel.researched, tone: "bg-teal-600" },
-                    { label: "Generated draft", value: funnel.generated, tone: "bg-teal-500" },
-                    { label: "Approved current email", value: funnel.approved, tone: "bg-teal-500" },
-                    { label: "Sent", value: funnel.sent, tone: "bg-sky-600" },
-                    { label: "Delivered", value: funnel.delivered, tone: "bg-sky-500" },
-                    { label: "Replied", value: funnel.replied, tone: "bg-indigo-500" },
+                    { label: "Researched", value: funnel.researched, tone: "bg-emerald-600" },
+                    { label: "Generated draft", value: funnel.generated, tone: "bg-emerald-500" },
+                    { label: "Approved current email", value: funnel.approved, tone: "bg-emerald-500" },
+                    { label: "Sent", value: funnel.sent, tone: "bg-emerald-600" },
+                    { label: "Delivered", value: funnel.delivered, tone: "bg-emerald-500" },
+                    { label: "Replied", value: funnel.replied, tone: "bg-amber-500" },
                   ].map((stage) => {
                     const max = Math.max(1, funnel.imported, funnel.researched, funnel.generated, funnel.approved, funnel.sent);
                     const width = stage.value > 0 ? Math.max(4, Math.round((stage.value / max) * 100)) : 0;
@@ -334,7 +334,7 @@ export default async function AnalyticsPage({
               <Card>
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <Sparkles className="h-4 w-4 text-teal-700" /> Research &amp; drafts
+                    <Sparkles className="h-4 w-4 text-emerald-700" /> Research &amp; drafts
                   </CardTitle>
                   <CardDescription>Evidence-backed research and review outcomes for the selected range.</CardDescription>
                 </CardHeader>
@@ -352,7 +352,7 @@ export default async function AnalyticsPage({
                     </div>
                     <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
                       <dt className="text-[11px] uppercase tracking-wide text-slate-500">Approved</dt>
-                      <dd className="mt-1 text-xl font-semibold tabular-nums text-teal-700">{formatNumber(drafts.approvedCurrent)}</dd>
+                      <dd className="mt-1 text-xl font-semibold tabular-nums text-emerald-700">{formatNumber(drafts.approvedCurrent)}</dd>
                       <dd className="text-[11px] text-slate-400">current, pending send</dd>
                     </div>
                     <div className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-3">
@@ -382,19 +382,19 @@ export default async function AnalyticsPage({
                 </CardHeader>
                 <CardContent className="space-y-2 text-[12.5px] leading-relaxed text-slate-600">
                   <p className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span><strong className="text-navy-900">Opens:</strong> {trackingNotes.opens}</span>
                   </p>
                   <p className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span><strong className="text-navy-900">Gmail:</strong> {trackingNotes.gmailDelivery}</span>
                   </p>
                   <p className="flex gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                     <span><strong className="text-navy-900">Resend:</strong> {trackingNotes.resendDelivery}</span>
                   </p>
                   <p className="flex gap-2">
-                    <MessageSquareReply className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+                    <MessageSquareReply className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <span>
                       <strong className="text-navy-900">Replies:</strong> detected from Gmail reply threads or Resend webhooks and can be
                       logged manually from a campaign recipient. Positive reply rate is shown beside total replies.
@@ -408,17 +408,17 @@ export default async function AnalyticsPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <TrendingUp className="h-4 w-4 text-teal-700" /> Outbound activity — last 14 days
+                <TrendingUp className="h-4 w-4 text-emerald-700" /> Outbound activity — last 14 days
               </CardTitle>
               <CardDescription>Emails sent and replies recorded per day. Opens are not tracked.</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="mb-2 flex items-center gap-4 text-[11px] text-slate-500">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-teal-500" /> Sent
+                  <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Sent
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 shadow-sm ring-1 ring-slate-200/70">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-sky-500" /> Replies
+                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" /> Replies
                 </span>
               </div>
               <TrendChart data={trend} />
@@ -428,7 +428,7 @@ export default async function AnalyticsPage({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <FileText className="h-4 w-4 text-teal-700" /> Campaign performance
+                <FileText className="h-4 w-4 text-emerald-700" /> Campaign performance
               </CardTitle>
               <CardDescription>
                 Per-campaign totals across all time, including bounce, delivery, reply and positive reply rates. Rows reflect the campaign
@@ -463,7 +463,7 @@ export default async function AnalyticsPage({
                       {campaigns.performance.map((row) => (
                         <tr key={row.id} className="hover:bg-slate-50/70">
                           <td className="px-3 py-2.5">
-                            <Link href={`/campaigns/${row.id}`} className="inline-flex items-center gap-1 font-medium text-navy-950 hover:text-teal-700 hover:underline">
+                            <Link href={`/campaigns/${row.id}`} className="inline-flex items-center gap-1 font-medium text-navy-950 hover:text-emerald-700 hover:underline">
                               {row.name} <ArrowUpRight className="h-3 w-3" />
                             </Link>
                             <p className="text-[10px] text-slate-400">Created {formatDateTime(row.createdAt)}{row.lastSentAt ? ` · last send ${formatDateTime(row.lastSentAt)}` : ""}</p>
@@ -479,11 +479,11 @@ export default async function AnalyticsPage({
                             )}
                           </td>
                           <td className="px-3 py-2.5 text-right tabular-nums">{formatNumber(row.total)}</td>
-                          <td className="px-3 py-2.5 text-right tabular-nums text-teal-700">{formatNumber(row.sent)}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-emerald-700">{formatNumber(row.sent)}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums">{formatNumber(row.delivered)}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums text-amber-700">{formatNumber(row.bounced)}</td>
-                          <td className="px-3 py-2.5 text-right tabular-nums text-sky-700">{formatNumber(row.replied)}</td>
-                          <td className="px-3 py-2.5 text-right tabular-nums text-teal-700">{formatNumber(row.positiveReplies)}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-amber-700">{formatNumber(row.replied)}</td>
+                          <td className="px-3 py-2.5 text-right tabular-nums text-emerald-700">{formatNumber(row.positiveReplies)}</td>
                           <td className={`px-3 py-2.5 text-right tabular-nums ${row.failed > 0 ? "font-medium text-rose-700" : ""}`}>{formatNumber(row.failed)}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums">{formatNumber(row.unsubscribed)}</td>
                           <td className="px-3 py-2.5 text-right tabular-nums">{formatPercent(row.replyRate)}</td>
