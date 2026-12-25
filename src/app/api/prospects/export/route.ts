@@ -89,7 +89,7 @@ export async function GET(req: NextRequest) {
     });
 
     const csv = toCsv(headers, rows);
-    const filename = `partnerpulse-prospects-${formatDate(new Date()).replace(/\s+/g, "-").toLowerCase()}.csv`;
+    const filename = `evidraft-prospects-${formatDate(new Date()).replace(/\s+/g, "-").toLowerCase()}.csv`;
     return new NextResponse(csv, {
       headers: {
         "Content-Type": "text/csv; charset=utf-8",

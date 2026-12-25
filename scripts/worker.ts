@@ -1,5 +1,5 @@
 /**
- * PartnerPulse background worker.
+ * Evidraft background worker.
  *
  * Run continuously:   npm run worker
  * Run a single tick:  npm run worker:once
@@ -15,7 +15,7 @@ const pollInterval = Math.max(1000, Number(process.env.WORKER_POLL_INTERVAL_MS |
 const verifyDb = new PrismaClient();
 
 function log(message: string, fields?: Record<string, unknown>) {
-  console.log(JSON.stringify({ ts: new Date().toISOString(), service: "partnerpulse-worker", message, ...(fields || {}) }));
+  console.log(JSON.stringify({ ts: new Date().toISOString(), service: "evidraft-worker", message, ...(fields || {}) }));
 }
 
 async function main() {
@@ -34,7 +34,7 @@ async function main() {
   process.on("SIGINT", () => stop("SIGINT"));
   process.on("SIGTERM", () => stop("SIGTERM"));
 
-  log("PartnerPulse worker started", { pollIntervalMs: pollInterval, workerId: process.env.WORKER_ID || `worker-${process.pid}` });
+  log("Evidraft worker started", { pollIntervalMs: pollInterval, workerId: process.env.WORKER_ID || `worker-${process.pid}` });
 
   while (!stopping) {
     const started = Date.now();
@@ -57,7 +57,7 @@ async function main() {
       await new Promise((resolve) => setTimeout(resolve, Math.min(500, sleepUntil - Date.now())));
     }
   }
-  log("PartnerPulse worker stopped");
+  log("Evidraft worker stopped");
 }
 
 main()

@@ -12,7 +12,7 @@ function write(level: LogLevel, message: string, fields?: LogFields) {
   const entry = {
     ts: new Date().toISOString(),
     level,
-    service: "partnerpulse",
+    service: "evidraft",
     message,
     ...(fields || {}),
   };

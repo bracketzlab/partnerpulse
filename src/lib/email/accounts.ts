@@ -99,7 +99,7 @@ export function validateAccountLimits(
   }
   if (dailyLimit > guardrail.maxDaily) {
     throw unprocessable(
-      `Daily limit for ${providerLabel(provider)} cannot exceed ${guardrail.maxDaily} emails — PartnerPulse keeps sending conservative to protect deliverability and stay within provider limits.`,
+      `Daily limit for ${providerLabel(provider)} cannot exceed ${guardrail.maxDaily} emails — Evidraft keeps sending conservative to protect deliverability and stay within provider limits.`,
     );
   }
   if (hourlyLimit > guardrail.maxHourly) {
@@ -134,7 +134,7 @@ export function validateCampaignLimits(
     );
   }
   if (limits.dailyLimit > guardrail.maxDaily || limits.hourlyLimit > guardrail.maxHourly) {
-    throw unprocessable("Campaign limits exceed PartnerPulse's provider-compliant ceilings.");
+    throw unprocessable("Campaign limits exceed Evidraft's provider-compliant ceilings.");
   }
   return limits;
 }

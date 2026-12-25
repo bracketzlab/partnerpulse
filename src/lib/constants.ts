@@ -1,6 +1,6 @@
 // Client-safe constants and labels. Do not import Prisma or server-only modules here.
 
-export const APP_NAME = "PartnerPulse";
+export const APP_NAME = "Evidraft";
 export const APP_TAGLINE = "Research-led B2B outreach";
 
 export type EmailStyleValue = "PROFESSIONAL_DIRECT" | "CONSULTATIVE" | "SHORT_CONVERSATIONAL";

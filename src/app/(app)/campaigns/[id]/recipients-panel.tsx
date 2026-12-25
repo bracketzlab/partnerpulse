@@ -311,7 +311,7 @@ export function RecipientsPanel({
           <DialogHeader>
             <DialogTitle>Retry this failed email?</DialogTitle>
             <DialogDescription>
-              PartnerPulse will re-check the source draft, sender account, suppression list and unsubscribe status, then queue the
+              Evidraft will re-check the source draft, sender account, suppression list and unsubscribe status, then queue the
               same email for another attempt. Provider limits still apply.
             </DialogDescription>
           </DialogHeader>

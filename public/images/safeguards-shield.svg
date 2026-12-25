@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="640" viewBox="0 0 800 640" fill="none" role="img" aria-labelledby="title desc">
-  <title id="title">PartnerPulse safeguards illustration</title>
+  <title id="title">Evidraft safeguards illustration</title>
   <desc id="desc">A glowing teal shield protecting email envelopes and encrypted data, representing compliance-first sending.</desc>
   <defs>
     <linearGradient id="bg" x1="80" y1="40" x2="720" y2="620" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#102b47"/>
-      <stop offset="0.55" stop-color="#0a1626"/>
-      <stop offset="1" stop-color="#07111f"/>
+      <stop stop-color="#0f3d31"/>
+      <stop offset="0.55" stop-color="#0a2b24"/>
+      <stop offset="1" stop-color="#06231e"/>
     </linearGradient>
     <radialGradient id="glowTeal" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 300) rotate(90) scale(330 330)">
       <stop stop-color="#34d3b5" stop-opacity="0.34"/>
@@ -13,8 +13,8 @@
       <stop offset="1" stop-color="#11b89c" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowSky" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(610 470) rotate(90) scale(230 230)">
-      <stop stop-color="#38bdf8" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop stop-color="#34d399" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="shieldBody" x1="280" y1="170" x2="520" y2="480" gradientUnits="userSpaceOnUse">
       <stop stop-color="#6ee7cf"/>
@@ -31,11 +31,11 @@
     </linearGradient>
     <linearGradient id="envelopeStroke" x1="0" y1="0" x2="1" y2="1">
       <stop stop-color="#a8f3e2" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0.45"/>
     </linearGradient>
     <linearGradient id="ringStroke" x1="140" y1="180" x2="660" y2="520" gradientUnits="userSpaceOnUse">
       <stop stop-color="#6ee7cf" stop-opacity="0.55"/>
-      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="0.5" stop-color="#34d399" stop-opacity="0.2"/>
       <stop offset="1" stop-color="#6ee7cf" stop-opacity="0.45"/>
     </linearGradient>
     <filter id="softBlur" x="-60%" y="-60%" width="220%" height="220%">
@@ -63,7 +63,7 @@
 
   <!-- Ambient blurred orbs -->
   <circle cx="180" cy="150" r="86" fill="#11b89c" fill-opacity="0.2" filter="url(#softBlur)"/>
-  <circle cx="640" cy="500" r="96" fill="#38bdf8" fill-opacity="0.16" filter="url(#softBlur)"/>
+  <circle cx="640" cy="500" r="96" fill="#34d399" fill-opacity="0.16" filter="url(#softBlur)"/>
 
   <!-- Orbit rings -->
   <ellipse cx="400" cy="330" rx="292" ry="164" stroke="url(#ringStroke)" stroke-width="1.5" stroke-dasharray="3 9" transform="rotate(-14 400 330)"/>
@@ -90,7 +90,7 @@
   <g transform="translate(586 190) rotate(13)">
     <rect x="0" y="0" width="128" height="88" rx="16" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
     <path d="M14 19 64 54l50-35" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="20" cy="20" r="5" fill="#38bdf8" filter="url(#nodeGlow)"/>
+    <circle cx="20" cy="20" r="5" fill="#34d399" filter="url(#nodeGlow)"/>
   </g>
 
   <!-- Envelope: bottom-left -->
@@ -104,13 +104,13 @@
   <g transform="translate(548 426) rotate(-12)">
     <rect x="0" y="0" width="138" height="94" rx="17" fill="url(#envelopeBody)" stroke="url(#envelopeStroke)" stroke-width="1.8"/>
     <path d="M16 21 69 58l53-37" stroke="#a8f3e2" stroke-opacity="0.9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="24" cy="22" r="5" fill="#38bdf8" filter="url(#nodeGlow)"/>
+    <circle cx="24" cy="22" r="5" fill="#34d399" filter="url(#nodeGlow)"/>
   </g>
 
   <!-- Orbiting nodes -->
   <g filter="url(#nodeGlow)">
     <circle cx="154" cy="224" r="7" fill="#34d3b5"/>
-    <circle cx="648" cy="228" r="7" fill="#38bdf8"/>
+    <circle cx="648" cy="228" r="7" fill="#34d399"/>
     <circle cx="202" cy="474" r="6" fill="#6ee7cf"/>
     <circle cx="620" cy="466" r="6" fill="#34d3b5"/>
     <circle cx="400" cy="92" r="6" fill="#a8f3e2"/>

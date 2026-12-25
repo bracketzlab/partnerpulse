@@ -687,7 +687,7 @@ export function EmailGeneratorWorkspace({
                         />
                       </div>
                       <p className="rounded-xl border border-sage-200/60 bg-gradient-to-r from-sage-50/90 via-white to-sage-50/60 px-3.5 py-2.5 text-[11px] leading-relaxed text-sage-500">
-                        Do not add unsubscribe text or an address here — PartnerPulse appends the compliance footer (sender
+                        Do not add unsubscribe text or an address here — Evidraft appends the compliance footer (sender
                         company, registered postal address, support email and one-click unsubscribe link) automatically when the
                         email is sent.
                       </p>

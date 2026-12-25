@@ -11,7 +11,7 @@ export default function ImportPage() {
       <PageHeader
         eyebrow="Bring your list"
         title="Import Data"
-        description="Upload an Excel or CSV file. PartnerPulse auto-maps your columns, flags duplicates and missing details, and keeps custom columns intact. Rows with missing fields can still be imported and enriched later."
+        description="Upload an Excel or CSV file. Evidraft auto-maps your columns, flags duplicates and missing details, and keeps custom columns intact. Rows with missing fields can still be imported and enriched later."
       />
       <ImportWizard />
     </div>

@@ -8,7 +8,7 @@ export class ConfigurationError extends Error {
   }
 }
 
-const DEV_AUTH_FALLBACK = "partnerpulse-development-auth-secret-change-me-000000";
+const DEV_AUTH_FALLBACK = "evidraft-development-auth-secret-change-me-000000";
 
 export function isProduction() {
   return process.env.NODE_ENV === "production";

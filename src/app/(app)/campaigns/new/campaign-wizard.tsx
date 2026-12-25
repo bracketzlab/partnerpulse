@@ -395,7 +395,7 @@ export function CampaignWizard({
                 </div>
               </div>
               <p className="rounded-xl border border-sage-200/60 bg-gradient-to-b from-sage-50/90 to-white px-3.5 py-2.5 text-[12px] leading-relaxed text-sage-500">
-                Limits are rolling: PartnerPulse counts sends in the last hour and last 24 hours before every send, and spaces
+                Limits are rolling: Evidraft counts sends in the last hour and last 24 hours before every send, and spaces
                 individual emails by at least the interval you set. Sending pauses automatically if the provider reports repeated
                 authentication or temporary failures.
               </p>

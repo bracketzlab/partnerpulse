@@ -27,7 +27,7 @@ export function LoginForm() {
     setSubmitting(true);
     try {
       await postJson("/api/auth/login", { email: email.trim(), password });
-      toast.success("Welcome back to PartnerPulse");
+      toast.success("Welcome back to Evidraft");
       router.replace("/dashboard");
       router.refresh();
     } catch (err) {

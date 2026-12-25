@@ -76,7 +76,7 @@ function pageTitle(pathname: string): string {
   const match = Object.entries(PAGE_TITLES)
     .filter(([href]) => pathname.startsWith(`${href}/`))
     .sort((a, b) => b[0].length - a[0].length)[0];
-  return match?.[1] ?? "PartnerPulse";
+  return match?.[1] ?? "Evidraft";
 }
 
 export interface ShellUser {
@@ -144,7 +144,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
               <Activity className="relative h-5 w-5 text-white" strokeWidth={2.6} />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-[-0.015em] text-navy-950">PartnerPulse</span>
+              <span className="block text-[15px] font-semibold tracking-[-0.015em] text-navy-950">Evidraft</span>
               <span className="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-sage-600">
                 by BracketzLab
               </span>

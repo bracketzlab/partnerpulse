@@ -546,7 +546,7 @@ export function EmailAccountsView({
               })}
             </div>
             <p className="mt-3 text-[11px] leading-relaxed text-sage-500">
-              Limits are rolling: PartnerPulse checks sends in the last hour and 24 hours before every email. Every message includes a
+              Limits are rolling: Evidraft checks sends in the last hour and 24 hours before every email. Every message includes a
               one-click unsubscribe link and your registered postal address from{" "}
               <Link href="/settings" className="font-medium text-emerald-700 hover:underline">
                 Settings

@@ -220,7 +220,7 @@ export async function fetchWebsite(website: string): Promise<FetchedWebsite> {
         redirect: "manual",
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         headers: {
-          "User-Agent": "PartnerPulseResearchBot/1.0 (+https://bracketzlab.com; research)",
+          "User-Agent": "EvidraftResearchBot/1.0 (+https://bracketzlab.com; research)",
           Accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5",
           "Accept-Language": "en",
         },

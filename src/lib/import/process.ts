@@ -110,7 +110,7 @@ export function createEmptyMapping(): ColumnMapping {
 }
 
 /**
- * Suggests a mapping from spreadsheet headers to PartnerPulse fields.
+ * Suggests a mapping from spreadsheet headers to Evidraft fields.
  * Exact alias matches win; remaining columns are matched by containment.
  */
 export function suggestMapping(headers: string[]): ColumnMapping {

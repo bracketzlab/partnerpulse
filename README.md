@@ -1,8 +1,8 @@
-# PartnerPulse
+# Evidraft
 
 **Research-led B2B outreach platform for BracketzLab.**
 
-PartnerPulse turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns. Every email is based on stored research with cited sources, reviewed and approved by a person, and sent from a connected Gmail or Resend account under conservative rate limits, suppression enforcement and compliance footers.
+Evidraft turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns. Every email is based on stored research with cited sources, reviewed and approved by a person, and sent from a connected Gmail or Resend account under conservative rate limits, suppression enforcement and compliance footers.
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS**, **PostgreSQL**, **Prisma**, and optional **OpenAI** structured outputs. No opens are tracked or claimed.
 
@@ -484,9 +484,9 @@ Services:
 ### Manual Docker run
 
 ```bash
-docker build -t partnerpulse .
-docker run --env-file .env -p 3000:3000 partnerpulse                    # web, migrations run on start
-docker run --env-file .env -e RUN_MIGRATIONS=false partnerpulse npm run worker
+docker build -t evidraft .
+docker run --env-file .env -p 3000:3000 evidraft                    # web, migrations run on start
+docker run --env-file .env -e RUN_MIGRATIONS=false evidraft npm run worker
 ```
 
 The image healthcheck hits `GET /api/auth/logout` (unauthenticated health probe returning `{ authenticated: false }`).
@@ -521,7 +521,7 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 | Variable | Required | Description |
 | --- | --- | --- |
 | `NODE_ENV` | prod | `development` / `production`. Production requires real secrets and sets Secure cookies. |
-| `APP_URL` | prod | Base URL, e.g. `https://partnerpulse.example.com`. Used in OAuth redirect defaults and same-origin checks. |
+| `APP_URL` | prod | Base URL, e.g. `https://evidraft.example.com`. Used in OAuth redirect defaults and same-origin checks. |
 | `EMAIL_PUBLIC_APP_URL` | for outbound email | Public HTTPS base URL used in unsubscribe links / headers in sent email. Falls back to `APP_URL`. Set this before sending real campaigns when `APP_URL` is localhost. |
 | `DATABASE_URL` | yes | Runtime PostgreSQL connection string. On Supabase use the session pooler (port 5432) with `connection_limit=3&pool_timeout=30&connect_timeout=30` for a local/long-running server; on serverless platforms (Vercel/Lambda) use the transaction pooler (port 6543) with `pgbouncer=true&connection_limit=1&pool_timeout=30&connect_timeout=30`. |
 | `DIRECT_URL` | migrations | Direct/session-mode PostgreSQL connection string (port 5432) used by Prisma Migrate/Studio (`directUrl` in `prisma/schema.prisma`). On Supabase use the direct or session pooler string. |
@@ -558,7 +558,7 @@ Works with Supabase and any PostgreSQL provider (Neon, Railway, RDS, etc.). Set 
 
 ## Troubleshooting
 
-- **`prepared statement "s0" already exists` or `Can't reach database server` on `prisma dev`** — append `&pgbouncer=true&connection_limit=2` to `DATABASE_URL`, then restart `prisma dev` (`npx prisma dev stop partnerpulse && npx prisma dev start partnerpulse --detach`) if it already stopped responding. Data persists across restarts.
+- **`prepared statement "s0" already exists` or `Can't reach database server` on `prisma dev`** — append `&pgbouncer=true&connection_limit=2` to `DATABASE_URL`, then restart `prisma dev` (`npx prisma dev stop evidraft && npx prisma dev start evidraft --detach`) if it already stopped responding. Data persists across restarts.
 - **`AUTH_SECRET must be set…` in production** — provide a 32+ char `AUTH_SECRET`.
 - **`CREDENTIALS_ENCRYPTION_KEY must decode to exactly 32 bytes`** — generate with `openssl rand -base64 32` (or 64 hex chars).
 - **“Gmail OAuth is not configured”** — set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_OAUTH_REDIRECT_URI`; restart the server. The redirect URI must exactly match the one in Google Cloud.

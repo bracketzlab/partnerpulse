@@ -194,7 +194,7 @@ function classifyGmailError(status: number, bodyText: string, retryAfterHeader: 
   logger.warn("Gmail API send failed", { status, reason, message: message.slice(0, 300) });
 
   if (status === 429 || (status === 403 && /(rate|quota|limit|daily)/.test(haystack))) {
-    return new EmailProviderError("RATE_LIMIT", "Gmail sending limit reached. PartnerPulse will retry later.", {
+    return new EmailProviderError("RATE_LIMIT", "Gmail sending limit reached. Evidraft will retry later.", {
       retryable: true,
       retryAfterSeconds: parseRetryAfter(retryAfterHeader) ?? 300,
       status,

@@ -223,7 +223,7 @@ export function ResearchBoard({
             <div>
               <p className="text-sm font-semibold text-navy-950">How research stays grounded</p>
               <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-sage-600">
-                PartnerPulse fetches the prospect’s website (and, when enabled, OpenAI web search with citations). Every claim is tied
+                Evidraft fetches the prospect’s website (and, when enabled, OpenAI web search with citations). Every claim is tied
                 to a verifiable source URL. If there is not enough evidence, the record is marked <strong>Needs review</strong> and
                 email generation is blocked — nothing is invented to fill the gap.
               </p>

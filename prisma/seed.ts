@@ -1,5 +1,5 @@
 /**
- * PartnerPulse clean database seed.
+ * Evidraft clean database seed.
  *
  * Run with: npm run db:seed
  *

@@ -27,13 +27,19 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  AnimatedAnalyticsMockup,
+  AnimatedReviewMockup,
+  HeroProductShowcase,
+  WorkflowFlowStrip,
+} from "@/components/marketing/product-visuals";
 import { getCurrentSession } from "@/lib/auth";
 import { LandingMotion } from "./landing-motion";
 
 export const metadata: Metadata = {
-  title: { absolute: "PartnerPulse — Research-led B2B outreach" },
+  title: { absolute: "Evidraft — Research-led B2B outreach" },
   description:
-    "PartnerPulse by BracketzLab turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns — with compliance built into every send.",
+    "Evidraft by BracketzLab turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns — with compliance built into every send.",
 };
 
 export const dynamic = "force-dynamic";
@@ -61,7 +67,7 @@ const WORKFLOW_STEPS: WorkflowStep[] = [
     step: "02",
     title: "Research with evidence",
     description:
-      "PartnerPulse fetches the prospect's website and records claims with source URLs and confidence. Thin evidence is sent to manual review.",
+      "Evidraft fetches the prospect's website and records claims with source URLs and confidence. Thin evidence is sent to manual review.",
     icon: Sparkles,
   },
   {
@@ -166,7 +172,7 @@ const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     title: "Evidence-based AI research",
-    tagline: "Facts first. If the evidence isn't there, PartnerPulse asks for a human.",
+    tagline: "Facts first. If the evidence isn't there, Evidraft asks for a human.",
     icon: Sparkles,
     items: [
       "Fetches the prospect's public website and extracts grounded facts",
@@ -352,7 +358,7 @@ const INTEGRATIONS = [
 
 function BrandMark({ compact = false, variant = "light" }: { compact?: boolean; variant?: "light" | "dark" }) {
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label="PartnerPulse home">
+    <Link href="/" className="group flex items-center gap-3" aria-label="Evidraft home">
       <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-600 shadow-[0_10px_28px_-10px_rgba(16,185,129,0.75)] ring-1 ring-emerald-300/40 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-3deg]">
         <span className="absolute inset-[1px] rounded-[14px] bg-gradient-to-b from-white/30 to-transparent" />
         <Activity className="relative h-5 w-5 text-white drop-shadow-[0_1px_2px_rgba(6,78,59,0.35)]" strokeWidth={2.6} />
@@ -365,7 +371,7 @@ function BrandMark({ compact = false, variant = "light" }: { compact?: boolean; 
               : "block text-[17px] font-semibold tracking-[-0.01em] text-white"
           }
         >
-          PartnerPulse
+          Evidraft
         </span>
         {!compact ? (
           <span
@@ -426,121 +432,6 @@ function HeroNetwork() {
         <circle cx="1010" cy="530" r="3" />
       </g>
     </svg>
-  );
-}
-
-function HeroProductPreview() {
-  return (
-    <div className="relative mx-auto w-full max-w-[520px] animate-fade-up" style={{ animationDelay: "220ms" }}>
-      <div className="pointer-events-none absolute -inset-8 rounded-[40px] bg-emerald-400/10 blur-3xl" />
-
-      <div className="animate-float-slow">
-        <div
-          data-tilt
-          className="tilt-card relative rounded-3xl border border-sage-200/80 bg-white/85 p-2.5 shadow-elevated backdrop-blur-xl"
-        >
-          <div className="overflow-hidden rounded-2xl border border-sage-200/70 bg-white">
-            {/* Window chrome */}
-            <div className="flex items-center justify-between border-b border-sage-100 bg-sage-50/70 px-4 py-3">
-              <div className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-              </div>
-              <p className="text-[11px] font-medium text-sage-500">Email Generator · Draft v2</p>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-700">
-                <span className="animate-pulse-soft h-1.5 w-1.5 rounded-full bg-amber-500" /> Needs review
-              </span>
-            </div>
-
-            <div className="space-y-4 p-5">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[13px] font-semibold text-navy-950">Atlas Logistics</p>
-                  <p className="text-[11px] text-sage-500">Logistics · Prospect · Priority high</p>
-                </div>
-                <span className="rounded-full border border-emerald-200/80 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
-                  Consultative
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-sage-200/80 bg-sage-50/70 p-4">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sage-400">Subject</p>
-                <p className="mt-1 text-[13px] font-medium text-navy-950">A question about your three distribution hubs</p>
-                <div className="my-3 h-px bg-sage-200/70" />
-                <p className="text-[12px] leading-relaxed text-sage-600">Hello Atlas Logistics Team,</p>
-                <p className="mt-1.5 text-[12px] leading-relaxed text-sage-600">
-                  While reviewing your website, we noticed you operate three distribution hubs across Victoria. We
-                  partner with logistics teams to streamline warehouse coordination — would a short conversation be
-                  useful?
-                </p>
-              </div>
-
-              <div className="space-y-2.5">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sage-400">Evidence used</p>
-                <div className="flex items-center gap-2 rounded-lg border border-sage-200/80 bg-white px-3 py-2 shadow-[0_1px_2px_rgba(10,22,38,0.03)]">
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                  <span className="truncate text-[11px] text-sage-600">atlaslogistics.example/about</span>
-                  <span className="ml-auto shrink-0 text-[10px] font-semibold text-emerald-700">92%</span>
-                </div>
-                <div className="flex items-center gap-2 rounded-lg border border-sage-200/80 bg-white px-3 py-2 shadow-[0_1px_2px_rgba(10,22,38,0.03)]">
-                  <Globe className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                  <span className="truncate text-[11px] text-sage-600">atlaslogistics.example/locations</span>
-                  <span className="ml-auto shrink-0 text-[10px] font-semibold text-emerald-700">84%</span>
-                </div>
-              </div>
-
-              <div>
-                <div className="mb-1.5 flex items-center justify-between text-[11px]">
-                  <span className="text-sage-500">Overall confidence</span>
-                  <span className="font-semibold text-emerald-700">86%</span>
-                </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-sage-100">
-                  <div className="animate-bar-grow relative h-full w-[86%] overflow-hidden rounded-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400">
-                    <span className="animate-shine absolute inset-y-0 left-0 w-1/3 bg-white/50 blur-[2px]" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-2 rounded-lg border border-amber-200/80 bg-amber-50/80 px-3 py-2 text-[11px] leading-relaxed text-amber-800">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
-                Missing verified contact name — the greeting uses the company team instead.
-              </div>
-
-              <div className="flex items-center gap-2 pt-1">
-                <span className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-emerald-600 px-3 text-[12px] font-semibold text-white shadow-[0_1px_2px_rgba(5,46,38,0.25),0_10px_22px_-10px_rgba(16,185,129,0.6),inset_0_1px_0_rgba(255,255,255,0.22)]">
-                  <Check className="h-3.5 w-3.5" /> Approve draft
-                </span>
-                <span className="inline-flex h-9 items-center justify-center rounded-xl border border-sage-200 bg-white px-3 text-[12px] font-medium text-sage-700 shadow-sm">
-                  Regenerate
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Floating snapshot cards */}
-      <div className="animate-float-card absolute -bottom-10 -left-3 hidden items-center gap-2.5 rounded-2xl border border-sage-200/80 bg-white/95 px-3.5 py-2.5 shadow-elevated backdrop-blur sm:flex lg:-left-6">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/70">
-          <Sparkles className="h-4 w-4" />
-        </span>
-        <div className="leading-tight">
-          <p className="text-[11px] font-semibold text-navy-950">Research complete</p>
-          <p className="text-[10px] text-sage-500">4 cited claims · 86% confidence</p>
-        </div>
-      </div>
-
-      <div className="animate-float-card-delayed absolute -right-3 -top-12 hidden items-center gap-2.5 rounded-2xl border border-sage-200/80 bg-white/95 px-3.5 py-2.5 shadow-elevated backdrop-blur sm:flex lg:-right-6">
-        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-200/70">
-          <ShieldCheck className="h-4 w-4" />
-        </span>
-        <div className="leading-tight">
-          <p className="text-[11px] font-semibold text-navy-950">Campaign pacing</p>
-          <p className="text-[10px] text-sage-500">40/day · 10/hour · 45s interval</p>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -619,8 +510,8 @@ export default async function HomePage() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8 sm:pt-20 lg:pb-24 lg:pt-24">
-            <div className="grid items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-              <div>
+            <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+              <div className="min-w-0">
                 <p
                   className="animate-fade-up inline-flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-emerald-800 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
                   style={{ animationDelay: "40ms" }}
@@ -640,7 +531,7 @@ export default async function HomePage() {
                   className="animate-fade-up mt-6 max-w-xl text-[15.5px] leading-relaxed text-sage-600 sm:text-base"
                   style={{ animationDelay: "180ms" }}
                 >
-                  PartnerPulse turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns.
+                  Evidraft turns a spreadsheet of prospects into evidence-backed, human-reviewed email campaigns.
                   Every email is grounded in cited research, approved by a person, and sent from your connected Gmail,
                   Resend or SMTP account under conservative, compliance-first safeguards.
                 </p>
@@ -682,7 +573,7 @@ export default async function HomePage() {
                 </ul>
               </div>
 
-              <HeroProductPreview />
+              <HeroProductShowcase />
             </div>
 
             {/* Trust stats */}
@@ -726,7 +617,9 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <WorkflowFlowStrip />
+
+            <ol className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {WORKFLOW_STEPS.map((item, index) => {
                 const Icon = item.icon;
                 return (
@@ -759,44 +652,7 @@ export default async function HomePage() {
             {/* Human-in-the-loop showcase */}
             <div className="mt-16 grid items-center gap-12 lg:mt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
               <div data-reveal className="relative mx-auto w-full max-w-xl lg:mx-0">
-                <div className="group relative overflow-hidden rounded-[28px] border border-sage-200/80 bg-sage-100 shadow-elevated">
-                  <img
-                    src="/images/review-workspace.jpg"
-                    alt="A professional reviewing and typing a grounded email draft on a laptop"
-                    width={1400}
-                    height={932}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f3d31]/70 via-emerald-950/5 to-transparent"
-                  />
-                  <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0f3d31]/70 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
-                    <span className="animate-dot-ping h-1.5 w-1.5 rounded-full bg-emerald-400" /> Human-reviewed
-                  </div>
-                  <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-                    <div className="rounded-2xl border border-white/15 bg-[#0f3d31]/75 px-4 py-3 backdrop-blur-md">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-200">
-                        Approval gate
-                      </p>
-                      <p className="mt-1 text-[14px] font-semibold text-white">0 emails auto-sent</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="animate-float-card absolute -bottom-8 -right-4 hidden w-44 overflow-hidden rounded-2xl border-4 border-white shadow-elevated sm:block lg:-right-10 lg:w-52">
-                  <img
-                    src="/images/team-collaboration.jpg"
-                    alt="Two colleagues collaborating on a campaign at a shared desk"
-                    width={1400}
-                    height={933}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 ease-out hover:scale-110"
-                  />
-                </div>
+                <AnimatedReviewMockup />
               </div>
 
               <div data-reveal style={revealDelay(120)}>
@@ -807,7 +663,7 @@ export default async function HomePage() {
                   You see exactly what the AI saw — and what it couldn&apos;t verify.
                 </h3>
                 <p className="mt-4 text-[14.5px] leading-relaxed text-sage-600">
-                  PartnerPulse never hides the reasoning behind a draft. Each review card shows the sourced evidence,
+                  Evidraft never hides the reasoning behind a draft. Each review card shows the sourced evidence,
                   confidence score and missing-information warnings, so your team approves with context instead of
                   blind trust.
                 </p>
@@ -843,7 +699,7 @@ export default async function HomePage() {
                 Everything you need to run evidence-led outreach.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-sage-600">
-                PartnerPulse covers the entire journey — prospect data, grounded AI research, human review, paced
+                Evidraft covers the entire journey — prospect data, grounded AI research, human review, paced
                 sending, compliance, analytics, security and background automation.
               </p>
             </div>
@@ -969,43 +825,7 @@ export default async function HomePage() {
               </div>
 
               <div data-reveal style={revealDelay(140)} className="relative mx-auto w-full max-w-2xl lg:max-w-none">
-                <div className="animate-float-slow">
-                  <div className="group relative overflow-hidden rounded-[28px] border border-sage-200/80 bg-sage-100 shadow-elevated">
-                    <img
-                      src="/images/analytics-dashboard.jpg"
-                      alt="A laptop displaying outreach analytics charts and campaign performance data"
-                      width={1400}
-                      height={997}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[4/3] h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0f3d31]/45 via-transparent to-emerald-400/10"
-                    />
-                    <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0f3d31]/70 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
-                      <BarChart3 className="h-3.5 w-3.5 text-emerald-200" /> Stored records only
-                    </div>
-                  </div>
-                </div>
-
-                <div className="animate-float-card absolute -right-3 top-10 hidden rounded-2xl border border-sage-200/80 bg-white/95 px-4 py-3 shadow-elevated backdrop-blur sm:block lg:-right-6">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sage-400">Opens tracked</p>
-                  <p className="mt-1 inline-flex items-center gap-2 text-[20px] font-semibold leading-none tracking-[-0.02em] text-navy-950">
-                    0 <EyeOff className="h-4 w-4 text-emerald-600" />
-                  </p>
-                </div>
-
-                <div className="animate-float-card-delayed absolute -bottom-6 -left-3 hidden items-center gap-3 rounded-2xl border border-sage-200/80 bg-white/95 px-4 py-3 shadow-elevated backdrop-blur sm:flex lg:-left-6">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200/70">
-                    <BadgeCheck className="h-4 w-4" />
-                  </span>
-                  <div className="leading-tight">
-                    <p className="text-[11px] font-semibold text-navy-950">Reply rate per campaign</p>
-                    <p className="text-[10px] text-sage-500">Positive replies tracked separately</p>
-                  </div>
-                </div>
+                <AnimatedAnalyticsMockup />
               </div>
             </div>
           </div>
@@ -1032,7 +852,7 @@ export default async function HomePage() {
                   Safe by design, not by afterthought.
                 </h2>
                 <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-emerald-50/75">
-                  PartnerPulse is built around a simple invariant: nothing is auto-sent, and no email is generated
+                  Evidraft is built around a simple invariant: nothing is auto-sent, and no email is generated
                   without verifiable research evidence. Limits, suppression and compliance run before every send.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-2.5">
@@ -1047,7 +867,7 @@ export default async function HomePage() {
                 </div>
               </div>
 
-              <div data-reveal style={revealDelay(140)} className="relative mx-auto w-full max-w-[450px]">
+              <div data-reveal style={revealDelay(140)} className="animate-float-slow relative mx-auto w-full max-w-[450px]">
                 <div className="pointer-events-none absolute -inset-6 rounded-[40px] bg-emerald-400/10 blur-3xl" />
                 <div className="group relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.04] p-2 shadow-ring backdrop-blur-xl">
                   <img
@@ -1196,7 +1016,7 @@ export default async function HomePage() {
             </nav>
           </div>
           <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-6 text-[11px] text-emerald-100/50 sm:flex-row sm:items-center sm:justify-between">
-            <span>© {year} BracketzLab · PartnerPulse</span>
+            <span>© {year} BracketzLab · Evidraft</span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" aria-hidden /> Compliance-first · No opens tracked
             </span>

@@ -31,7 +31,7 @@ export default async function UnsubscribePage({
             <Activity className="h-5 w-5 text-navy-950" strokeWidth={2.6} />
           </span>
           <div className="leading-tight">
-            <p className="text-[15px] font-semibold tracking-[-0.01em]">PartnerPulse</p>
+            <p className="text-[15px] font-semibold tracking-[-0.01em]">Evidraft</p>
             <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-emerald-300/80">by BracketzLab</p>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default async function UnsubscribePage({
         </main>
 
         <p className="text-center text-[11px] text-navy-300/60">
-          BracketzLab · PartnerPulse · Research with care, send with consent.
+          BracketzLab · Evidraft · Research with care, send with consent.
         </p>
       </div>
     </div>

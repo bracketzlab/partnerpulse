@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
         // old credentials unreadable; use the fresh ones
       }
     } else if (!credentials.refreshToken) {
-      return redirectWith(request, "/email-accounts?error=Google%20did%20not%20return%20an%20offline%20refresh%20token.%20Remove%20PartnerPulse%20from%20your%20Google%20account%20permissions%20and%20try%20again.");
+      return redirectWith(request, "/email-accounts?error=Google%20did%20not%20return%20an%20offline%20refresh%20token.%20Remove%20Evidraft%20from%20your%20Google%20account%20permissions%20and%20try%20again.");
     }
 
     const account = await prisma.$transaction(async (tx) => {

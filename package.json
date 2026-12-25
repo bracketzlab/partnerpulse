@@ -1,8 +1,8 @@
 {
-  "name": "partnerpulse",
+  "name": "evidraft",
   "version": "1.0.0",
   "private": true,
-  "description": "PartnerPulse — AI-powered, research-based B2B outreach platform by BracketzLab.",
+  "description": "Evidraft — AI-powered, research-based B2B outreach platform by BracketzLab.",
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",

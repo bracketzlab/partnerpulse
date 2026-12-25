@@ -54,7 +54,7 @@ export default async function LoginPage() {
             <Activity className="relative h-5 w-5 text-white drop-shadow-[0_1px_2px_rgba(6,78,59,0.4)]" strokeWidth={2.6} />
           </span>
           <div className="leading-tight">
-            <p className="text-[17px] font-semibold tracking-[-0.01em]">PartnerPulse</p>
+            <p className="text-[17px] font-semibold tracking-[-0.01em]">Evidraft</p>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-200/75">by BracketzLab</p>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default async function LoginPage() {
               <Activity className="relative h-5 w-5 text-white" strokeWidth={2.5} />
             </span>
             <div className="leading-tight">
-              <p className="text-lg font-semibold tracking-[-0.01em] text-navy-950">PartnerPulse</p>
+              <p className="text-lg font-semibold tracking-[-0.01em] text-navy-950">Evidraft</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-emerald-700">by BracketzLab</p>
             </div>
           </div>
@@ -135,9 +135,9 @@ export default async function LoginPage() {
               href="/"
               className="inline-flex items-center gap-1.5 font-medium text-sage-500 transition-colors hover:text-emerald-700"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to PartnerPulse overview
+              <ArrowLeft className="h-3.5 w-3.5" /> Back to Evidraft overview
             </Link>
-            <p>BracketzLab · PartnerPulse · Research with care, send with consent.</p>
+            <p>BracketzLab · Evidraft · Research with care, send with consent.</p>
           </div>
         </div>
       </section>

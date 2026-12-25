@@ -1,7 +1,7 @@
-# PartnerPulse Application Redesign - Final Version
+# Evidraft Application Redesign - Final Version
 
 ## Overview
-Complete redesign of the PartnerPulse application to match the reference design images. The redesign maintains the original sidebar navigation while updating the entire application with a cleaner, more modern aesthetic focused on teal accents and improved user experience.
+Complete redesign of the Evidraft application to match the reference design images. The redesign maintains the original sidebar navigation while updating the entire application with a cleaner, more modern aesthetic focused on teal accents and improved user experience.
 
 ## Changes Made
 

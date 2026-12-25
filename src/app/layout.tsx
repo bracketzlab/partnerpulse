@@ -4,12 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "PartnerPulse — Research-led B2B outreach",
-    template: "%s · PartnerPulse",
+    default: "Evidraft — Research-led B2B outreach",
+    template: "%s · Evidraft",
   },
   description:
-    "PartnerPulse by BracketzLab turns researched prospects into compliant, human-reviewed B2B outreach — with evidence behind every email.",
-  applicationName: "PartnerPulse",
+    "Evidraft by BracketzLab turns researched prospects into compliant, human-reviewed B2B outreach — with evidence behind every email.",
+  applicationName: "Evidraft",
   robots: { index: false, follow: false },
 };
 

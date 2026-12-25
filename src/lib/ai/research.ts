@@ -149,7 +149,7 @@ export function sanitizeResearchResult(result: ResearchResult, ctx: SanitizeCont
   };
 }
 
-const RESEARCH_SYSTEM_PROMPT = `You are the research analyst inside PartnerPulse, an internal B2B outreach platform used by BracketzLab. BracketzLab is an external technology partner that designs and builds custom software, operational dashboards, workflow automation and practical AI systems for growing businesses.
+const RESEARCH_SYSTEM_PROMPT = `You are the research analyst inside Evidraft, an internal B2B outreach platform used by BracketzLab. BracketzLab is an external technology partner that designs and builds custom software, operational dashboards, workflow automation and practical AI systems for growing businesses.
 
 Your job is to produce an evidence-based research brief about ONE prospect company so a colleague can decide whether personalised outreach is justified.
 

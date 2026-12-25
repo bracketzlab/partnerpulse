@@ -1,4 +1,4 @@
-// PartnerPulse — PostgreSQL schema
+// Evidraft — PostgreSQL schema
 // Run `npx prisma migrate dev` after changing this file.
 
 generator client {

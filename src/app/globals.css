@@ -386,6 +386,154 @@ html.landing-reveal-ready [data-reveal].is-visible {
   animation: pp-dash 10s linear infinite;
 }
 
+/* ── Animated product mockups on the landing page ────────────────────── */
+
+@keyframes pp-scan {
+  0% {
+    transform: translateY(-140%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(760%);
+    opacity: 0;
+  }
+}
+
+.animate-scan {
+  animation: pp-scan 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pp-caret {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: pp-caret 1.05s steps(1) infinite;
+}
+
+@keyframes pp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: pp-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pp-bar-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-bar-y {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: pp-bar-y 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pp-draw-chart {
+  from {
+    stroke-dashoffset: 700;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-chart {
+  stroke-dasharray: 700;
+  animation: pp-draw-chart 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@keyframes pp-fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-fill-x {
+  transform-origin: left;
+  animation: pp-fill-x 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+@keyframes pp-flow-dot {
+  0% {
+    left: 8%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 92%;
+    opacity: 0;
+  }
+}
+
+.animate-flow-dot {
+  animation: pp-flow-dot 4.2s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
+@keyframes pp-node-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-node-ring {
+  animation: pp-node-ring 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pp-scene-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-scene-progress {
+  transform-origin: left;
+  animation: pp-scene-progress 4.8s linear both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

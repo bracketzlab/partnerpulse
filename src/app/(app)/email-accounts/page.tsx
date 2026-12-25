@@ -16,7 +16,7 @@ export default async function EmailAccountsPage() {
       <PageHeader
         eyebrow="Sending identities"
         title="Email Accounts"
-        description="Connect the mailboxes and senders PartnerPulse is allowed to send from. Credentials are encrypted at rest and never returned to the browser. Only connected accounts can send campaigns."
+        description="Connect the mailboxes and senders Evidraft is allowed to send from. Credentials are encrypted at rest and never returned to the browser. Only connected accounts can send campaigns."
       />
       <EmailAccountsView
         role={session.user.role}

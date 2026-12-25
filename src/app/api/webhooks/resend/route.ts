@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
   const eventType = typeof event.type === "string" ? event.type : "";
   const mappedType = EVENT_TYPES[eventType];
   if (!mappedType) {
-    // Open/click tracking is deliberately not used or advertised by PartnerPulse.
+    // Open/click tracking is deliberately not used or advertised by Evidraft.
     return ok({ ignored: true, reason: "unhandled_event", type: eventType || "unknown" });
   }
 
