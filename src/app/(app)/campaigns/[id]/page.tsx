@@ -85,8 +85,8 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
 
   const statCards = [
     { label: "Recipients", value: stats.total, hint: `${stats.cancelled + stats.skipped} cancelled or skipped`, icon: <AtSign className="h-4 w-4" />, tone: "text-navy-950" },
-    { label: "Sent", value: stats.sent, hint: "Accepted by provider", icon: <Send className="h-4 w-4" />, tone: "text-teal-700" },
-    { label: "Delivered", value: stats.delivered, hint: "Confirmed delivery", icon: <MailCheck className="h-4 w-4" />, tone: "text-teal-700" },
+    { label: "Sent", value: stats.sent, hint: "Accepted by provider", icon: <Send className="h-4 w-4" />, tone: "text-emerald-700" },
+    { label: "Delivered", value: stats.delivered, hint: "Confirmed delivery", icon: <MailCheck className="h-4 w-4" />, tone: "text-emerald-700" },
     { label: "Replied", value: stats.replied, hint: `${stats.positiveReplies} positive`, icon: <MessageSquareReply className="h-4 w-4" />, tone: "text-sky-700" },
     { label: "Bounced", value: stats.bounced, hint: "Hard bounces suppressed", icon: <XCircle className="h-4 w-4" />, tone: "text-amber-700" },
     { label: "Failed", value: stats.failed, hint: "Needs attention", icon: <AlertTriangle className="h-4 w-4" />, tone: stats.failed ? "text-rose-700" : "text-navy-950" },
@@ -99,7 +99,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
   return (
     <div className="animate-fade-up">
       <div className="mb-4">
-        <Link href="/campaigns" className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 hover:text-teal-700">
+        <Link href="/campaigns" className="inline-flex items-center gap-1.5 text-xs font-medium text-sage-500 hover:text-emerald-700">
           <ArrowLeft className="h-3.5 w-3.5" /> All campaigns
         </Link>
       </div>
@@ -156,32 +156,32 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         {statCards.map((item) => (
-          <div key={item.label} className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/50 p-4 shadow-card">
-            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-700 ring-1 ring-teal-100">
+          <div key={item.label} className="rounded-2xl border border-sage-200/80 bg-gradient-to-b from-white to-sage-50/50 p-4 shadow-card">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-sage-500">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
                 {item.icon}
               </span>
               {item.label}
             </p>
             <p className={`mt-2.5 text-[26px] font-semibold leading-none tabular-nums tracking-[-0.03em] ${item.tone}`}>{formatNumber(item.value)}</p>
-            <p className="mt-2 truncate text-[11px] text-slate-400">{item.hint}</p>
+            <p className="mt-2 truncate text-[11px] text-sage-400">{item.hint}</p>
           </div>
         ))}
       </div>
 
-      <div className="mt-5 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+      <div className="mt-5 rounded-2xl border border-sage-200/80 bg-white p-4 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-sage-600">
           <span>
             <strong className="text-navy-900">{formatNumber(stats.sent)}</strong> of {formatNumber(stats.total)} recipients sent ·{" "}
-            <strong className="text-teal-700">{stats.delivered}</strong> delivered · <strong className="text-sky-700">{stats.replied}</strong> replied
+            <strong className="text-emerald-700">{stats.delivered}</strong> delivered · <strong className="text-sky-700">{stats.replied}</strong> replied
           </span>
           <span>{sentPct}% sent</span>
         </div>
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-          <div className="h-full rounded-full bg-gradient-to-r from-teal-600 via-teal-500 to-teal-400 transition-all duration-500" style={{ width: `${Math.min(100, sentPct)}%` }} />
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-sage-100">
+          <div className="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-400 transition-all duration-500" style={{ width: `${Math.min(100, sentPct)}%` }} />
         </div>
         {stats.total > 0 ? (
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-sage-500">
             <span>Sending: {stats.sending}</span>
             <span>Queued: {stats.pending}</span>
             <span>Skipped: {stats.skipped}</span>
@@ -201,30 +201,30 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
 
         <div className="space-y-6">
           <Card className="overflow-hidden">
-            <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent" />
+            <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-500 via-emerald-400 to-transparent" />
             <CardHeader>
               <CardTitle>Campaign setup</CardTitle>
               <CardDescription>Snapshot of the sender, schedule and limits.</CardDescription>
             </CardHeader>
             <CardContent>
-              <dl className="divide-y divide-slate-100/80 text-sm">
+              <dl className="divide-y divide-sage-100/80 text-sm">
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Sender</dt>
+                  <dt className="text-sage-500">Sender</dt>
                   <dd className="min-w-0">
                     <span className="font-medium text-navy-900">{campaign.emailAccount.displayName}</span>
-                    <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
+                    <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-sage-500">
                       {campaign.emailAccount.email} <ProviderBadge provider={campaign.emailAccount.provider} />
                     </span>
                   </dd>
                 </div>
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Limits</dt>
+                  <dt className="text-sage-500">Limits</dt>
                   <dd className="text-navy-900">
                     {campaign.dailyLimit}/day · {campaign.hourlyLimit}/hour · {campaign.minIntervalSeconds}s min interval
                   </dd>
                 </div>
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Start</dt>
+                  <dt className="text-sage-500">Start</dt>
                   <dd className="text-navy-900">
                     {campaign.status === "DRAFT"
                       ? "Not started — starts only when you click Start"
@@ -234,7 +234,7 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
                   </dd>
                 </div>
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Next send</dt>
+                  <dt className="text-sage-500">Next send</dt>
                   <dd className="text-navy-900">
                     {["ACTIVE", "SCHEDULED", "PAUSED"].includes(campaign.status) && campaign.nextSendAt
                       ? formatDateTime(campaign.nextSendAt)
@@ -242,14 +242,14 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
                   </dd>
                 </div>
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Last send</dt>
+                  <dt className="text-sage-500">Last send</dt>
                   <dd className="text-navy-900">{campaign.lastSentAt ? formatDateTime(campaign.lastSentAt) : "—"}</dd>
                 </div>
                 <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                  <dt className="text-slate-500">Compliance</dt>
-                  <dd className="break-words text-[13px] leading-relaxed text-slate-700">
+                  <dt className="text-sage-500">Compliance</dt>
+                  <dd className="break-words text-[13px] leading-relaxed text-sage-700">
                     {campaign.organization.senderCompanyName} · {campaign.organization.complianceAddress}
-                    <span className="mt-1 block text-xs text-slate-500">
+                    <span className="mt-1 block text-xs text-sage-500">
                       Every send is checked against the suppression list, includes a one-click unsubscribe link and your registered
                       postal address. Opens are never tracked.
                     </span>
@@ -257,25 +257,25 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
                 </div>
                 {campaign.description ? (
                   <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                    <dt className="text-slate-500">Description</dt>
-                    <dd className="whitespace-pre-wrap text-[13px] leading-relaxed text-slate-700">{campaign.description}</dd>
+                    <dt className="text-sage-500">Description</dt>
+                    <dd className="whitespace-pre-wrap text-[13px] leading-relaxed text-sage-700">{campaign.description}</dd>
                   </div>
                 ) : null}
                 {campaign.pausedAt ? (
                   <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                    <dt className="text-slate-500">Paused</dt>
+                    <dt className="text-sage-500">Paused</dt>
                     <dd className="text-navy-900">{formatDateTime(campaign.pausedAt)}</dd>
                   </div>
                 ) : null}
                 {campaign.stoppedAt ? (
                   <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                    <dt className="text-slate-500">Stopped</dt>
+                    <dt className="text-sage-500">Stopped</dt>
                     <dd className="text-navy-900">{formatDateTime(campaign.stoppedAt)}</dd>
                   </div>
                 ) : null}
                 {campaign.completedAt ? (
                   <div className="grid grid-cols-[130px_1fr] gap-2 py-2">
-                    <dt className="text-slate-500">Completed</dt>
+                    <dt className="text-sage-500">Completed</dt>
                     <dd className="text-navy-900">{formatDateTime(campaign.completedAt)}</dd>
                   </div>
                 ) : null}
@@ -290,14 +290,14 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
             </CardHeader>
             <CardContent>
               {activity.length === 0 ? (
-                <p className="text-sm text-slate-500">No activity yet.</p>
+                <p className="text-sm text-sage-500">No activity yet.</p>
               ) : (
-                <ol className="relative space-y-4 border-l border-slate-200 pl-4">
+                <ol className="relative space-y-4 border-l border-sage-200 pl-4">
                   {activity.map((item) => (
                     <li key={item.id} className="relative">
-                      <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full border-2 border-white bg-teal-500 shadow-[0_0_0_3px_rgba(17,184,156,0.15)]" />
+                      <span className="absolute -left-[21px] top-1.5 h-2 w-2 rounded-full border-2 border-white bg-emerald-500 shadow-[0_0_0_3px_rgba(17,184,156,0.15)]" />
                       <p className="text-[13px] leading-snug text-navy-900">{item.description}</p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
+                      <p className="mt-0.5 text-[11px] text-sage-400">
                         {item.user?.name ? `${item.user.name} · ` : ""}
                         {formatRelative(item.createdAt)}
                       </p>
@@ -308,8 +308,8 @@ export default async function CampaignDetailPage({ params }: RouteContext) {
             </CardContent>
           </Card>
 
-          <div className="flex items-start gap-2 rounded-2xl border border-slate-300/80 bg-white/70 px-4 py-3 text-[12px] leading-relaxed text-slate-500">
-            <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-400" />
+          <div className="flex items-start gap-2 rounded-2xl border border-sage-300/80 bg-white/70 px-4 py-3 text-[12px] leading-relaxed text-sage-500">
+            <Mail className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage-400" />
             Recipient subjects and bodies are snapshotted when the campaign is created. If you edit or regenerate the source email
             later, queued recipients are cancelled and stay cancelled here for your records.
           </div>

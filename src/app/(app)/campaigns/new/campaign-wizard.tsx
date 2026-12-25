@@ -280,9 +280,9 @@ export function CampaignWizard({
             </CardHeader>
             <CardContent className="space-y-4">
               {accounts.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-4 text-sm text-slate-500">
+                <p className="rounded-xl border border-dashed border-sage-300/80 bg-sage-50/40 p-4 text-sm text-sage-500">
                   No sender accounts yet.{" "}
-                  <Link href="/email-accounts" className="font-medium text-teal-700 hover:underline">
+                  <Link href="/email-accounts" className="font-medium text-emerald-700 hover:underline">
                     Add one in Email Accounts
                   </Link>
                   .
@@ -297,14 +297,14 @@ export function CampaignWizard({
                         key={account.id}
                         className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3.5 transition ${
                           active
-                            ? "border-teal-400 bg-teal-50/60 shadow-sm ring-2 ring-teal-500/15"
-                            : "border-slate-200/80 bg-white hover:border-teal-300 hover:bg-teal-50/30"
+                            ? "border-emerald-400 bg-emerald-50/60 shadow-sm ring-2 ring-emerald-500/15"
+                            : "border-sage-200/80 bg-white hover:border-emerald-300 hover:bg-emerald-50/30"
                         } ${disabled ? "cursor-not-allowed opacity-65" : ""}`}
                       >
                         <input
                           type="radio"
                           name="emailAccountId"
-                          className="mt-1 h-4 w-4 accent-teal-600"
+                          className="mt-1 h-4 w-4 accent-emerald-600"
                           checked={active}
                           disabled={disabled}
                           onChange={() => {
@@ -319,10 +319,10 @@ export function CampaignWizard({
                             <span className="text-sm font-medium text-navy-950">{account.displayName}</span>
                             <ProviderBadge provider={account.provider} />
                             <AccountStatusBadge status={account.status} />
-                            {account.isDefault ? <span className="text-[10px] font-semibold uppercase tracking-wide text-teal-700">Default</span> : null}
+                            {account.isDefault ? <span className="text-[10px] font-semibold uppercase tracking-wide text-emerald-700">Default</span> : null}
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-slate-500">{account.email}</span>
-                          <span className="mt-0.5 block text-[11px] text-slate-400">
+                          <span className="mt-0.5 block truncate text-xs text-sage-500">{account.email}</span>
+                          <span className="mt-0.5 block text-[11px] text-sage-400">
                             Account limits: {account.dailyLimit}/day · {account.hourlyLimit}/hour · {account.minIntervalSeconds}s min interval
                             {disabled ? " · reconnect required before use" : ""}
                           </span>
@@ -365,7 +365,7 @@ export function CampaignWizard({
                     onChange={(event) => setDailyLimit(event.target.value)}
                     required
                   />
-                  {limitsHelp ? <p className="text-[11px] text-slate-400">Max {limitsHelp.maxDaily}/day</p> : null}
+                  {limitsHelp ? <p className="text-[11px] text-sage-400">Max {limitsHelp.maxDaily}/day</p> : null}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="hourly-limit">Hourly limit</Label>
@@ -378,7 +378,7 @@ export function CampaignWizard({
                     onChange={(event) => setHourlyLimit(event.target.value)}
                     required
                   />
-                  {limitsHelp ? <p className="text-[11px] text-slate-400">Max {limitsHelp.maxHourly}/hour</p> : null}
+                  {limitsHelp ? <p className="text-[11px] text-sage-400">Max {limitsHelp.maxHourly}/hour</p> : null}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="min-interval">Min interval (seconds)</Label>
@@ -391,10 +391,10 @@ export function CampaignWizard({
                     onChange={(event) => setMinIntervalSeconds(event.target.value)}
                     required
                   />
-                  {limitsHelp ? <p className="text-[11px] text-slate-400">At least {limitsHelp.minInterval}s</p> : null}
+                  {limitsHelp ? <p className="text-[11px] text-sage-400">At least {limitsHelp.minInterval}s</p> : null}
                 </div>
               </div>
-              <p className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white px-3.5 py-2.5 text-[12px] leading-relaxed text-slate-500">
+              <p className="rounded-xl border border-sage-200/60 bg-gradient-to-b from-sage-50/90 to-white px-3.5 py-2.5 text-[12px] leading-relaxed text-sage-500">
                 Limits are rolling: PartnerPulse counts sends in the last hour and last 24 hours before every send, and spaces
                 individual emails by at least the interval you set. Sending pauses automatically if the provider reports repeated
                 authentication or temporary failures.
@@ -406,7 +406,7 @@ export function CampaignWizard({
         <Card className="flex flex-col">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-teal-700" /> Select approved prospects
+              <Users className="h-4 w-4 text-emerald-700" /> Select approved prospects
             </CardTitle>
             <CardDescription>
               Only prospects with a valid email, a current approved draft, and no suppression, unsubscribe or active queue in another
@@ -416,7 +416,7 @@ export function CampaignWizard({
           <CardContent className="flex flex-1 flex-col">
             <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sage-400" />
                 <Input
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
@@ -425,7 +425,7 @@ export function CampaignWizard({
                   aria-label="Search eligible prospects"
                 />
               </div>
-              <label className="flex shrink-0 items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-sm">
+              <label className="flex shrink-0 items-center gap-2 rounded-xl border border-sage-200/80 bg-white px-3 py-2 text-xs font-medium text-sage-600 shadow-sm">
                 <Checkbox
                   checked={allVisibleSelected}
                   onChange={toggleAll}
@@ -437,7 +437,7 @@ export function CampaignWizard({
             </div>
 
             {selected.size > 0 ? (
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-3.5 py-2.5 text-xs text-teal-900 shadow-sm">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 via-emerald-50/50 to-white px-3.5 py-2.5 text-xs text-emerald-900 shadow-sm">
                 <span>
                   <strong>{selected.size}</strong> prospect{selected.size === 1 ? "" : "s"} selected for this campaign
                 </span>
@@ -450,16 +450,16 @@ export function CampaignWizard({
             {prospectError ? (
               <div className="rounded-xl border border-rose-200/80 bg-rose-50/80 p-4 text-sm text-rose-800">{prospectError}</div>
             ) : loadingProspects ? (
-              <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-slate-50/40 p-10 text-sm text-slate-500">
+              <div className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-sage-300/80 bg-sage-50/40 p-10 text-sm text-sage-500">
                 Loading eligible prospects…
               </div>
             ) : prospects.length === 0 ? (
-              <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-slate-50/40 p-10 text-center">
-                <CheckCircle2 className="mb-2 h-5 w-5 text-slate-400" />
+              <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-sage-300/80 bg-sage-50/40 p-10 text-center">
+                <CheckCircle2 className="mb-2 h-5 w-5 text-sage-400" />
                 <p className="text-sm font-semibold text-navy-950">
                   {search.trim() ? "No eligible prospects match your search" : "No eligible prospects yet"}
                 </p>
-                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-slate-500">
+                <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-sage-500">
                   A prospect becomes eligible after research completes with evidence and you approve a current email draft. Prospects
                   already queued in another campaign are excluded.
                 </p>
@@ -481,8 +481,8 @@ export function CampaignWizard({
                       key={prospect.id}
                       className={`rounded-xl border p-3.5 transition ${
                         checked
-                          ? "border-teal-300 bg-teal-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]"
-                          : "border-slate-200/80 bg-white hover:border-teal-200 hover:bg-slate-50/50"
+                          ? "border-emerald-300 bg-emerald-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]"
+                          : "border-sage-200/80 bg-white hover:border-emerald-200 hover:bg-sage-50/50"
                       }`}
                     >
                       <label className="flex cursor-pointer items-start gap-3">
@@ -497,18 +497,18 @@ export function CampaignWizard({
                             <span className="truncate text-sm font-semibold text-navy-950">{prospect.companyName}</span>
                             <PriorityBadge priority={prospect.priority} />
                             <ProspectStatusBadge status={prospect.status} />
-                            <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700 ring-1 ring-teal-200">
+                            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                               Draft {prospect.confidenceScore}%
                             </span>
                           </span>
-                          <span className="mt-0.5 block truncate text-xs text-slate-500">
+                          <span className="mt-0.5 block truncate text-xs text-sage-500">
                             {prospect.contactName || "No verified contact name"} · {prospect.email}
                             {prospect.industry || prospect.country ? ` · ${[prospect.industry, prospect.country].filter(Boolean).join(", ")}` : ""}
                           </span>
-                          <span className="mt-1 block truncate text-[12px] text-slate-600">
-                            <span className="font-medium text-slate-500">Subject:</span> {prospect.subject}
+                          <span className="mt-1 block truncate text-[12px] text-sage-600">
+                            <span className="font-medium text-sage-500">Subject:</span> {prospect.subject}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-slate-400">
+                          <span className="mt-0.5 block text-[11px] text-sage-400">
                             Approved v{prospect.draftVersion} · {emailStyleLabel(prospect.draftStyle)}
                           </span>
                         </span>
@@ -522,8 +522,8 @@ export function CampaignWizard({
         </Card>
       </div>
 
-      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/90 px-4 py-3.5 shadow-elevated backdrop-blur-xl">
-        <div className="text-xs text-slate-500">
+      <div className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-sage-200/80 bg-white/90 px-4 py-3.5 shadow-elevated backdrop-blur-xl">
+        <div className="text-xs text-sage-500">
           {selectedAccount ? (
             <>
               Sending from <strong className="text-navy-900">{selectedAccount.displayName}</strong> ({selectedAccount.email}) to{" "}

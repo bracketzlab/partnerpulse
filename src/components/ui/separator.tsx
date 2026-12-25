@@ -10,8 +10,8 @@ function Separator({
     <div
       role="separator"
       className={cn(
-        "shrink-0 bg-gradient-to-r from-transparent via-slate-200 to-transparent",
-        orientation === "vertical" ? "h-full w-px bg-slate-200 bg-none" : "h-px w-full",
+        "shrink-0 bg-gradient-to-r from-transparent via-sage-200 to-transparent",
+        orientation === "vertical" ? "h-full w-px bg-sage-200 bg-none" : "h-px w-full",
         className,
       )}
       {...props}
@@ -30,10 +30,10 @@ function Progress({
 }) {
   const clamped = Math.max(0, Math.min(100, Number.isFinite(value) ? value : 0));
   return (
-    <div className={cn("relative h-2 w-full overflow-hidden rounded-full bg-slate-100", className)}>
+    <div className={cn("relative h-2 w-full overflow-hidden rounded-full bg-sage-100", className)}>
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-teal-500 to-teal-400 transition-all duration-500",
+          "h-full rounded-full bg-gradient-to-r from-emerald-600 to-emerald-400 transition-all duration-500",
           indicatorClassName,
         )}
         style={{ width: `${clamped}%` }}

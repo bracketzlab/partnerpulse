@@ -21,18 +21,18 @@ export default async function UnsubscribePage({
     <div className="relative flex min-h-screen flex-col overflow-hidden bg-navy-950 px-4 py-10 sm:px-6">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute inset-0 grid-pattern-dark opacity-70" />
-        <div className="animate-aurora absolute -right-24 -top-24 h-96 w-96 rounded-full bg-teal-500/20 blur-[110px]" />
+        <div className="animate-aurora absolute -right-24 -top-24 h-96 w-96 rounded-full bg-emerald-500/20 blur-[110px]" />
         <div className="absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-sky-500/12 blur-[100px]" />
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-lg flex-1 flex-col">
         <div className="mb-8 flex items-center justify-center gap-3 text-white">
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-300 via-teal-400 to-teal-600 shadow-[0_10px_28px_-8px_rgba(17,184,156,0.7)] ring-1 ring-white/25">
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-300 via-emerald-400 to-emerald-600 shadow-[0_10px_28px_-8px_rgba(17,184,156,0.7)] ring-1 ring-white/25">
             <Activity className="h-5 w-5 text-navy-950" strokeWidth={2.6} />
           </span>
           <div className="leading-tight">
             <p className="text-[15px] font-semibold tracking-[-0.01em]">PartnerPulse</p>
-            <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-teal-300/80">by BracketzLab</p>
+            <p className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-emerald-300/80">by BracketzLab</p>
           </div>
         </div>
 

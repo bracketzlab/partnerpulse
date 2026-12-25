@@ -121,8 +121,8 @@ export function ProspectsTable({
   return (
     <div>
       {selectedEligible.length > 0 ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 shadow-sm">
-          <p className="text-sm text-teal-900">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 via-emerald-50/50 to-white px-4 py-2.5 shadow-sm">
+          <p className="text-sm text-emerald-900">
             <span className="font-semibold">{selectedEligible.length}</span> selected for research
             {overLimit ? ` (limit ${MAX_BULK_RESEARCH} per batch)` : ""}
           </p>
@@ -137,7 +137,7 @@ export function ProspectsTable({
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+      <div className="overflow-hidden rounded-2xl border border-sage-200/80 bg-white shadow-card">
         <Table>
           <TableHeader>
             <TableRow className="hover:bg-transparent">
@@ -165,7 +165,7 @@ export function ProspectsTable({
               const isSelected = selected.has(row.id);
               const canEdit = row.createdByUserId === currentUserId;
               return (
-                <TableRow key={row.id} className={isSelected ? "bg-teal-50/40" : undefined}>
+                <TableRow key={row.id} className={isSelected ? "bg-emerald-50/40" : undefined}>
                   <TableCell className="pr-0">
                     <Checkbox
                       checked={isSelected}
@@ -177,17 +177,17 @@ export function ProspectsTable({
                   </TableCell>
                   <TableCell>
                     <Link href={`/prospects/${row.id}`} className="group block min-w-0">
-                      <p className="truncate font-medium text-navy-950 group-hover:text-teal-700 group-hover:underline">
+                      <p className="truncate font-medium text-navy-950 group-hover:text-emerald-700 group-hover:underline">
                         {row.companyName}
                       </p>
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="truncate text-xs text-sage-500">
                         {[row.industry, row.country].filter(Boolean).join(" · ") || "No industry or country yet"}
                       </p>
                     </Link>
                   </TableCell>
                   <TableCell>
                     <p className="truncate text-sm text-navy-900">{row.contactName || "—"}</p>
-                    <p className="truncate text-xs text-slate-500">{row.email || "No email"}</p>
+                    <p className="truncate text-xs text-sage-500">{row.email || "No email"}</p>
                   </TableCell>
                   <TableCell>
                     <ProspectStatusBadge status={row.status} />
@@ -198,13 +198,13 @@ export function ProspectsTable({
                         <>
                           <ResearchStatusBadge status={row.research.status} />
                           {row.research.status === "COMPLETED" ? (
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[11px] text-sage-500">
                               {row.research.confidence}% confidence · {formatRelative(row.lastResearchedAt)}
                             </span>
                           ) : null}
                         </>
                       ) : (
-                        <span className="text-xs text-slate-400">Not researched</span>
+                        <span className="text-xs text-sage-400">Not researched</span>
                       )}
                     </div>
                   </TableCell>
@@ -212,18 +212,18 @@ export function ProspectsTable({
                     {row.draft ? (
                       <div className="flex flex-col items-start gap-1">
                         <DraftStatusBadge status={row.draft.status} />
-                        <span className="max-w-[180px] truncate text-[11px] text-slate-500" title={row.draft.subject}>
+                        <span className="max-w-[180px] truncate text-[11px] text-sage-500" title={row.draft.subject}>
                           {row.draft.subject}
                         </span>
                       </div>
                     ) : (
-                      <span className="text-xs text-slate-400">No draft</span>
+                      <span className="text-xs text-sage-400">No draft</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <PriorityBadge priority={row.priority} />
                   </TableCell>
-                  <TableCell className="text-right text-xs text-slate-500">{formatDate(row.createdAt)}</TableCell>
+                  <TableCell className="text-right text-xs text-sage-500">{formatDate(row.createdAt)}</TableCell>
                   <TableCell className="text-right">
                     {canEdit ? (
                       <ProspectFormDialog
@@ -257,7 +257,7 @@ export function ProspectsTable({
             })}
           </TableBody>
         </Table>
-        <div className="flex items-center justify-between border-t border-slate-100 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 px-3.5 py-2.5 text-[11px] text-slate-500">
+        <div className="flex items-center justify-between border-t border-sage-100 bg-gradient-to-r from-sage-50/80 via-white to-sage-50/60 px-3.5 py-2.5 text-[11px] text-sage-500">
           <span>Showing {rows.length} of {total} prospects</span>
           <span>Select up to {MAX_BULK_RESEARCH} for a research batch</span>
         </div>

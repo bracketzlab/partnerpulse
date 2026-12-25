@@ -115,14 +115,20 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
   }
 
   const sidebar = (
-    <div className="relative flex h-full flex-col overflow-hidden bg-[#c7dfd3] text-gray-800">
+    <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#dcece3] via-[#cfe3d8] to-[#bed8ca] text-sage-800">
       {/* Layered subtle ambience */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 opacity-30" style={{
-          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px)',
-          backgroundSize: '34px 34px'
-        }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/5" />
+        <div
+          className="absolute inset-0 opacity-40"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
+          }}
+        />
+        <div className="absolute -left-16 -top-20 h-56 w-56 rounded-full bg-emerald-300/25 blur-3xl" />
+        <div className="absolute -right-20 top-1/2 h-56 w-56 rounded-full bg-white/25 blur-3xl" />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-sage-900/[0.07]" />
       </div>
 
       <div className="relative flex min-h-0 flex-1 flex-col">
@@ -133,20 +139,20 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
             className="group flex items-center gap-3"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-600 shadow-[0_10px_28px_-8px_rgba(16,185,129,0.5)] ring-1 ring-white/40 transition-transform duration-300 group-hover:scale-105">
+            <span className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 via-emerald-500 to-teal-600 shadow-[0_10px_28px_-8px_rgba(16,185,129,0.55)] ring-1 ring-white/50 transition-transform duration-300 group-hover:scale-105">
               <span className="absolute inset-[1px] rounded-[14px] bg-gradient-to-b from-white/30 to-transparent" />
               <Activity className="relative h-5 w-5 text-white" strokeWidth={2.6} />
             </span>
             <span className="leading-tight">
-              <span className="block text-[15px] font-semibold tracking-[-0.01em] text-gray-800">PartnerPulse</span>
-              <span className="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-gray-600">
+              <span className="block text-[15px] font-semibold tracking-[-0.015em] text-navy-950">PartnerPulse</span>
+              <span className="block text-[9.5px] font-semibold uppercase tracking-[0.22em] text-sage-600">
                 by BracketzLab
               </span>
             </span>
           </Link>
           <button
             type="button"
-            className="rounded-xl border border-gray-300 bg-white/60 p-1.5 text-gray-600 transition hover:bg-white hover:text-gray-800 lg:hidden"
+            className="rounded-xl border border-white/70 bg-white/50 p-1.5 text-sage-700 transition hover:bg-white hover:text-navy-900 lg:hidden"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
           >
@@ -155,13 +161,13 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
         </div>
 
         {/* Workspace switcher card */}
-        <div className="mx-4 mb-5 flex items-center gap-3 rounded-2xl border border-gray-300/50 bg-white/60 px-3 py-2.5 shadow-sm backdrop-blur">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-teal-50 text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/50">
+        <div className="mx-4 mb-5 flex items-center gap-3 rounded-2xl border border-white/70 bg-white/55 px-3 py-2.5 shadow-[0_1px_2px_rgba(20,33,28,0.04),inset_0_1px_0_rgba(255,255,255,0.7)] backdrop-blur">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-100 to-white text-[11px] font-bold text-emerald-700 ring-1 ring-emerald-200/70">
             {initials(user.organizationName) || <Building2 className="h-4 w-4" />}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[12.5px] font-semibold text-gray-800">{user.organizationName}</p>
-            <p className="truncate text-[9.5px] font-medium uppercase tracking-[0.16em] text-gray-600">
+            <p className="truncate text-[12.5px] font-semibold text-navy-950">{user.organizationName}</p>
+            <p className="truncate text-[9.5px] font-semibold uppercase tracking-[0.16em] text-sage-600">
               {user.role === "SUPER_ADMIN"
                 ? "Super admin workspace"
                 : user.role === "ADMIN"
@@ -169,7 +175,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
                   : "Member workspace"}
             </p>
           </div>
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
+          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.22)]" />
         </div>
 
         {/* Grouped navigation */}
@@ -177,7 +183,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
           <div className="space-y-5">
             {NAV_SECTIONS.map((section) => (
               <div key={section.label}>
-                <p className="mb-2 px-3 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-gray-600/70">
+                <p className="mb-2 px-3 text-[9.5px] font-semibold uppercase tracking-[0.2em] text-sage-600/80">
                   {section.label}
                 </p>
                 <div className="space-y-1">
@@ -192,29 +198,27 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
                         className={cn(
                           "group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium transition-all duration-200",
                           active
-                            ? "bg-white/90 text-gray-800 shadow-sm ring-1 ring-gray-200/60"
-                            : "text-gray-700 hover:bg-white/50 hover:text-gray-900",
+                            ? "bg-white/95 text-navy-950 shadow-[0_1px_2px_rgba(20,33,28,0.06),0_8px_18px_-12px_rgba(20,33,28,0.35)] ring-1 ring-emerald-200/70"
+                            : "text-sage-700 hover:bg-white/50 hover:text-navy-950",
                         )}
                       >
                         {active ? (
-                          <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.6)]" />
+                          <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.55)]" />
                         ) : null}
                         <Icon
                           className={cn(
                             "h-[17px] w-[17px] shrink-0 transition-colors duration-200",
-                            active
-                              ? "text-emerald-600"
-                              : "text-gray-600 group-hover:text-emerald-600",
+                            active ? "text-emerald-600" : "text-sage-600 group-hover:text-emerald-600",
                           )}
                           strokeWidth={1.9}
                         />
                         <span className="truncate">{item.label}</span>
                         {active ? (
                           <span className="ml-auto flex items-center gap-1.5">
-                            <span className="h-1 w-1 rounded-full bg-emerald-500" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                           </span>
                         ) : (
-                          <ChevronRight className="ml-auto h-3.5 w-3.5 -translate-x-1 text-gray-400/0 transition-all duration-200 group-hover:translate-x-0 group-hover:text-gray-400" />
+                          <ChevronRight className="ml-auto h-3.5 w-3.5 -translate-x-1 text-sage-500/0 transition-all duration-200 group-hover:translate-x-0 group-hover:text-sage-500" />
                         )}
                       </Link>
                     );
@@ -226,15 +230,15 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
         </nav>
 
         {/* User footer */}
-        <div className="relative border-t border-gray-300/40 bg-white/40 px-4 py-4 backdrop-blur">
+        <div className="relative border-t border-white/50 bg-white/35 px-4 py-4 backdrop-blur">
           <div className="flex items-center gap-3">
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-200 to-teal-200 text-[11px] font-bold text-emerald-800 ring-1 ring-emerald-300/50">
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-[11px] font-semibold text-white ring-2 ring-white/80">
               {initials(user.name)}
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#c7dfd3] bg-emerald-500" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#cfe3d8] bg-emerald-400" />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[12.5px] font-medium text-gray-800">{user.name}</p>
-              <p className="truncate text-[10.5px] text-gray-600">
+              <p className="truncate text-[12.5px] font-semibold text-navy-950">{user.name}</p>
+              <p className="truncate text-[10.5px] text-sage-600">
                 {user.title || roleLabel(user.role)}
               </p>
             </div>
@@ -244,7 +248,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
               disabled={loggingOut}
               title="Sign out"
               aria-label="Sign out"
-              className="rounded-xl border border-gray-300 bg-white/60 p-2 text-gray-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
+              className="rounded-xl border border-white/70 bg-white/55 p-2 text-sage-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
@@ -256,13 +260,13 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[268px] shadow-sidebar lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[268px] border-r border-white/50 shadow-sidebar lg:block">{sidebar}</aside>
 
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button
             type="button"
-            className="absolute inset-0 bg-navy-950/60 backdrop-blur-sm animate-in fade-in-0"
+            className="absolute inset-0 bg-navy-950/50 backdrop-blur-sm animate-in fade-in-0"
             aria-label="Close navigation"
             onClick={() => setMobileOpen(false)}
           />
@@ -273,27 +277,27 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col lg:pl-[268px]">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200/70 bg-white/80 px-5 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-sage-200/70 bg-white/75 px-5 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65 lg:px-8">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
-              className="rounded-xl border border-slate-200 bg-white p-2 text-slate-600 shadow-sm transition hover:bg-slate-50 hover:text-navy-900 lg:hidden"
+              className="rounded-xl border border-sage-200 bg-white p-2 text-sage-600 shadow-sm transition hover:bg-sage-50 hover:text-navy-900 lg:hidden"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
             >
               <Menu className="h-4 w-4" />
             </button>
             <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-2 text-[13px]">
-              <span className="hidden items-center gap-1.5 text-slate-400 sm:inline-flex">
+              <span className="hidden items-center gap-1.5 text-sage-500 sm:inline-flex">
                 <Activity className="h-3.5 w-3.5 text-emerald-500" /> Workspace
               </span>
-              <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-300 sm:block" />
-              <span className="truncate font-medium text-navy-900">{pageTitle(pathname)}</span>
+              <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-sage-300 sm:block" />
+              <span className="truncate font-semibold tracking-[-0.01em] text-navy-900">{pageTitle(pathname)}</span>
             </nav>
           </div>
           <div className="flex shrink-0 items-center gap-2.5">
-            <span className="hidden items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1.5 text-[11px] font-medium text-slate-600 shadow-sm md:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.12)]" />
+            <span className="hidden items-center gap-1.5 rounded-full border border-sage-200/80 bg-white/80 px-3 py-1.5 text-[11px] font-medium text-sage-700 shadow-sm md:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.14)]" />
               {user.organizationName}
             </span>
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-[11px] font-semibold text-white shadow-sm ring-2 ring-white">

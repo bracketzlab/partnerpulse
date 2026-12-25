@@ -4,26 +4,26 @@
 
 @layer base {
   :root {
-    /* Ink & Aurora palette — HSL tokens so bg-background / ring / border all stay in sync */
-    --background: 216 33% 97%;
-    --foreground: 213 41% 10%;
+    /* Sage & Emerald theme — HSL tokens keep every surface in sync */
+    --background: 150 18% 97%;
+    --foreground: 155 28% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 213 41% 10%;
+    --card-foreground: 155 28% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 213 41% 10%;
-    --primary: 142 71% 45%;
+    --popover-foreground: 155 28% 12%;
+    --primary: 142 71% 40%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 142 32% 94%;
-    --secondary-foreground: 213 41% 12%;
-    --muted: 142 32% 95%;
-    --muted-foreground: 215 18% 46%;
-    --accent: 142 68% 95%;
-    --accent-foreground: 213 41% 12%;
+    --secondary: 148 24% 93%;
+    --secondary-foreground: 155 28% 14%;
+    --muted: 150 18% 94%;
+    --muted-foreground: 155 10% 44%;
+    --accent: 148 32% 93%;
+    --accent-foreground: 155 28% 14%;
     --destructive: 350 74% 52%;
     --destructive-foreground: 0 0% 100%;
-    --border: 214 28% 90%;
-    --input: 214 28% 88%;
-    --ring: 142 71% 45%;
+    --border: 150 16% 88%;
+    --input: 150 16% 86%;
+    --ring: 142 71% 40%;
     --radius: 0.875rem;
   }
 
@@ -40,13 +40,13 @@
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
     background-image:
-      radial-gradient(1100px 520px at 88% -12%, hsl(142 35% 85% / 0.3), transparent 62%),
-      radial-gradient(900px 480px at -8% 18%, hsl(142 25% 88% / 0.25), transparent 58%);
+      radial-gradient(1100px 520px at 88% -12%, hsl(148 38% 82% / 0.34), transparent 62%),
+      radial-gradient(900px 480px at -8% 18%, hsl(155 26% 86% / 0.28), transparent 58%);
     background-attachment: fixed;
   }
 
   ::selection {
-    @apply bg-emerald-200/70 text-gray-900;
+    @apply bg-emerald-200/70 text-emerald-950;
   }
 
   :focus-visible {
@@ -63,27 +63,31 @@
 @layer components {
   /* Layered content card used by bespoke tiles and panels. */
   .surface-panel {
-    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+    @apply rounded-2xl border border-sage-200/80 bg-white shadow-card;
   }
 
   .surface-quiet {
-    @apply rounded-xl border border-slate-200/70 bg-slate-50/70;
+    @apply rounded-xl border border-sage-200/70 bg-sage-50/70;
   }
 
   .surface-glass {
     @apply rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl;
   }
 
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300/70 hover:shadow-elevated;
+  }
+
   .icon-tile {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-emerald-100/60 text-emerald-700 ring-1 ring-inset ring-emerald-200/60;
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-50 to-sage-100/80 text-emerald-700 ring-1 ring-inset ring-emerald-200/60;
   }
 
   .section-label {
-    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400;
+    @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-sage-500;
   }
 
   .stat-value {
-    @apply text-2xl font-semibold tabular-nums tracking-[-0.02em] text-navy-950;
+    @apply text-[30px] font-semibold leading-none tabular-nums tracking-[-0.035em] text-navy-950;
   }
 
   .link-accent {
@@ -105,19 +109,24 @@
   .alert-info {
     @apply flex items-start gap-2.5 rounded-2xl border border-sky-200/80 bg-sky-50/70 px-4 py-3 text-[13px] leading-relaxed text-sky-900;
   }
+
+  .chart-grid-line {
+    stroke: rgb(210 227 218 / 0.75);
+    stroke-dasharray: 3 5;
+  }
 }
 
 @layer utilities {
   .scrollbar-thin {
     scrollbar-width: thin;
-    scrollbar-color: rgb(203 213 225) transparent;
+    scrollbar-color: rgb(174 203 187) transparent;
   }
   .scrollbar-thin::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgb(203 213 225);
+    background-color: rgb(174 203 187);
     border-radius: 999px;
   }
   .scrollbar-thin::-webkit-scrollbar-track {
@@ -158,10 +167,13 @@
     mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
   }
   .text-gradient-aurora {
-    @apply bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-300 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-500 bg-clip-text text-transparent;
   }
   .shadow-ring {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 24px 60px -30px rgb(0 0 0 / 0.7);
+  }
+  .bg-radial-fade {
+    background: radial-gradient(120% 120% at 100% 0%, rgba(16, 185, 129, 0.12), transparent 55%);
   }
 }
 

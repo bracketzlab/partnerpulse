@@ -59,7 +59,7 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
     return (
       <Card className="w-full rounded-[22px] border-0 shadow-none">
         <CardHeader className="items-center px-7 pb-2 pt-8 text-center">
-          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200/70">
+          <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
             <CheckCircle2 className="h-6 w-6" />
           </span>
           <CardTitle className="text-[22px] tracking-[-0.02em]">
@@ -73,12 +73,12 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
         </CardHeader>
         <CardContent className="space-y-3 px-7 pb-8 text-center">
           {result.organizationName ? (
-            <p className="rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-xs leading-relaxed text-slate-500">
+            <p className="rounded-xl border border-sage-100 bg-sage-50 px-4 py-3 text-xs leading-relaxed text-sage-500">
               This request was recorded for {result.organizationName}. You may still receive transactional or directly requested
               correspondence, but no further marketing or outreach emails.
             </p>
           ) : null}
-          <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400">
+          <p className="flex items-center justify-center gap-1.5 text-[11px] text-sage-400">
             <ShieldCheck className="h-3.5 w-3.5" /> You can close this tab now.
           </p>
         </CardContent>
@@ -89,7 +89,7 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
   return (
     <Card className="w-full rounded-[22px] border-0 shadow-none">
       <CardHeader className="items-center px-7 pb-2 pt-8 text-center">
-        <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 ring-1 ring-teal-200/70">
+        <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/70">
           <MailX className="h-6 w-6" />
         </span>
         <CardTitle className="text-[22px] tracking-[-0.02em]">Unsubscribe from outreach emails</CardTitle>
@@ -106,7 +106,7 @@ export function UnsubscribeConfirm({ token }: { token: string }) {
         <Button className="w-full" size="lg" onClick={confirm} loading={state === "working"} disabled={state === "working"}>
           Confirm unsubscribe
         </Button>
-        <p className="text-center text-[11px] leading-relaxed text-slate-400">
+        <p className="text-center text-[11px] leading-relaxed text-sage-400">
           We only unsubscribe on your explicit confirmation, so email security scanners cannot trigger it accidentally. This action is
           permanent.
         </p>

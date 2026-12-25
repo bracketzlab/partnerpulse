@@ -101,7 +101,7 @@ const FILTERS: Array<{ key: StatusFilter; label: string }> = [
 ];
 
 function confidenceTone(score: number) {
-  if (score >= 75) return "text-teal-700 bg-teal-50 ring-teal-200";
+  if (score >= 75) return "text-emerald-700 bg-emerald-50 ring-emerald-200";
   if (score >= 55) return "text-amber-800 bg-amber-50 ring-amber-200";
   return "text-rose-700 bg-rose-50 ring-rose-200";
 }
@@ -415,12 +415,12 @@ export function EmailGeneratorWorkspace({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-2xl border border-slate-200/80 bg-white/90 p-1 shadow-card backdrop-blur">
+        <div className="inline-flex rounded-2xl border border-sage-200/80 bg-white/90 p-1 shadow-card backdrop-blur">
           <button
             type="button"
             onClick={() => setTab("review")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
-              tab === "review" ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-slate-600 hover:bg-slate-50"
+              tab === "review" ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-sage-600 hover:bg-sage-50"
             }`}
           >
             <FileText className="h-4 w-4" /> Review & approve
@@ -434,14 +434,14 @@ export function EmailGeneratorWorkspace({
             type="button"
             onClick={() => setTab("generate")}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
-              tab === "generate" ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-slate-600 hover:bg-slate-50"
+              tab === "generate" ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]" : "text-sage-600 hover:bg-sage-50"
             }`}
           >
             <Wand2 className="h-4 w-4" /> Generate new emails
           </button>
         </div>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <ShieldCheck className="h-4 w-4 text-teal-600" />
+        <div className="flex items-center gap-2 text-xs text-sage-500">
+          <ShieldCheck className="h-4 w-4 text-emerald-600" />
           Every email needs your approval before it can enter a campaign.
           <Button variant="ghost" size="sm" className="h-8" onClick={() => router.refresh()}>
             <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Refresh
@@ -450,7 +450,7 @@ export function EmailGeneratorWorkspace({
       </div>
 
       {pollUntil ? (
-        <div className="flex items-center gap-2 rounded-xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 text-xs text-teal-900 shadow-sm">
+        <div className="flex items-center gap-2 rounded-xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 via-emerald-50/50 to-white px-4 py-2.5 text-xs text-emerald-900 shadow-sm">
           <Clock className="h-3.5 w-3.5" /> Background generation is running — this page refreshes automatically as drafts arrive.
         </div>
       ) : null}
@@ -466,12 +466,12 @@ export function EmailGeneratorWorkspace({
                   onClick={() => applyStatusFilter(item.key)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     statusFilter === item.key
-                      ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
-                      : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                      ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
+                      : "bg-white text-sage-600 ring-1 ring-sage-200 hover:bg-sage-50"
                   }`}
                 >
                   {item.label}
-                  <span className={`rounded-full px-1.5 text-[10px] ${statusFilter === item.key ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500"}`}>
+                  <span className={`rounded-full px-1.5 text-[10px] ${statusFilter === item.key ? "bg-white/15 text-white" : "bg-sage-100 text-sage-500"}`}>
                     {counts[item.key]}
                   </span>
                 </button>
@@ -479,8 +479,8 @@ export function EmailGeneratorWorkspace({
             </div>
 
             {selectedIds.size > 0 ? (
-              <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-50/90 via-teal-50/50 to-white p-3.5 shadow-sm">
-                <p className="text-xs font-semibold text-teal-900">{selectedIds.size} selected</p>
+              <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 via-emerald-50/50 to-white p-3.5 shadow-sm">
+                <p className="text-xs font-semibold text-emerald-900">{selectedIds.size} selected</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <Button size="sm" className="h-8" onClick={approveBulk} loading={working === "bulk"} disabled={busy}>
                     <ThumbsUp className="mr-1.5 h-3.5 w-3.5" /> Approve selected
@@ -501,22 +501,22 @@ export function EmailGeneratorWorkspace({
                     Clear
                   </Button>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-snug text-teal-800">
+                <p className="mt-1.5 text-[11px] leading-snug text-emerald-800">
                   Bulk approve uses each draft’s saved content. Save edits on a draft before selecting it for bulk approval.
                 </p>
               </div>
             ) : null}
 
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-sage-200/80 bg-white shadow-card">
               {filteredDrafts.length === 0 ? (
                 <div className="px-5 py-10 text-center">
-                  <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+                  <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/70 text-emerald-700 ring-1 ring-emerald-200/60">
                     <Sparkles className="h-4 w-4" />
                   </span>
                   <p className="text-sm font-semibold text-navy-950">
                     {drafts.length === 0 ? "No email drafts yet" : "Nothing in this status"}
                   </p>
-                  <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-slate-500">
+                  <p className="mx-auto mt-1 max-w-[240px] text-xs leading-relaxed text-sage-500">
                     {drafts.length === 0
                       ? "Research prospects first, then generate emails in the tone you want."
                       : "Try another filter to see other drafts."}
@@ -528,12 +528,12 @@ export function EmailGeneratorWorkspace({
                   ) : null}
                 </div>
               ) : (
-                <ul className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto scrollbar-thin">
+                <ul className="max-h-[70vh] divide-y divide-sage-100 overflow-y-auto scrollbar-thin">
                   {filteredDrafts.map((draft) => {
                     const active = draft.id === selectedId;
                     const checked = selectedIds.has(draft.id);
                     return (
-                      <li key={draft.id} className={`flex items-start gap-2.5 px-3 py-3 transition ${active ? "bg-gradient-to-r from-teal-50/80 via-teal-50/40 to-white shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
+                      <li key={draft.id} className={`flex items-start gap-2.5 px-3 py-3 transition ${active ? "bg-gradient-to-r from-emerald-50/80 via-emerald-50/40 to-white shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-sage-50/60"}`}>
                         <Checkbox
                           checked={checked}
                           onChange={() => toggleBulk(draft.id)}
@@ -542,14 +542,14 @@ export function EmailGeneratorWorkspace({
                         />
                         <button type="button" onClick={() => setSelectedId(draft.id)} className="min-w-0 flex-1 text-left">
                           <div className="flex items-start justify-between gap-2">
-                            <p className={`truncate text-sm font-semibold ${active ? "text-teal-900" : "text-navy-950"}`}>
+                            <p className={`truncate text-sm font-semibold ${active ? "text-emerald-900" : "text-navy-950"}`}>
                               {draft.companyName}
                             </p>
                             <DraftStatusBadge status={draft.status} />
                           </div>
-                          <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-slate-600">{draft.subject}</p>
-                          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400">
-                            <span className="font-medium text-slate-500">v{draft.version}</span>
+                          <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-sage-600">{draft.subject}</p>
+                          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-sage-400">
+                            <span className="font-medium text-sage-500">v{draft.version}</span>
                             <span>{emailStyleLabel(draft.style)}</span>
                             <span className={`rounded px-1.5 py-0.5 font-medium ${confidenceTone(draft.confidenceScore)}`}>
                               {draft.confidenceScore}%
@@ -563,7 +563,7 @@ export function EmailGeneratorWorkspace({
                 </ul>
               )}
             </div>
-            <p className="flex items-start gap-1.5 px-1 text-[11px] leading-relaxed text-slate-400">
+            <p className="flex items-start gap-1.5 px-1 text-[11px] leading-relaxed text-sage-400">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               Old draft versions stay in the prospect’s history. Only the current version is shown here.
             </p>
@@ -571,32 +571,32 @@ export function EmailGeneratorWorkspace({
 
           <div className="min-w-0">
             {!selected ? (
-              <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-50 text-slate-400 ring-1 ring-slate-200/70"><FileText className="h-5 w-5" /></span>
+              <div className="flex flex-col items-center rounded-2xl border border-dashed border-sage-300/80 bg-white/70 px-6 py-16 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-sage-50 text-sage-400 ring-1 ring-sage-200/70"><FileText className="h-5 w-5" /></span>
                 <p className="text-sm font-semibold text-navy-950">
                   {selectedId && drafts.some((draft) => draft.id === selectedId) === false ? "Loading the new draft…" : "Select a draft to review"}
                 </p>
-                <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-500">
+                <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-sage-500">
                   The review pane shows the email, evidence, reasoning, confidence and warnings side by side.
                 </p>
               </div>
             ) : (
               <div className="space-y-4">
-                <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-teal-50/35 p-5 shadow-card">
-                  <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent" />
+                <div className="relative overflow-hidden rounded-2xl border border-sage-200/80 bg-gradient-to-br from-white via-white to-emerald-50/35 p-5 shadow-card">
+                  <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-500 via-emerald-400 to-transparent" />
                   <div className="relative flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/prospects/${selected.prospectId}`}
-                          className="text-lg font-semibold tracking-tight text-navy-950 hover:text-teal-700 hover:underline"
+                          className="text-lg font-semibold tracking-tight text-navy-950 hover:text-emerald-700 hover:underline"
                         >
                           {selected.companyName}
                         </Link>
                         <ProspectStatusBadge status={selected.prospectStatus} />
                         <PriorityBadge priority={selected.priority} />
                       </div>
-                      <p className="mt-1 text-sm text-slate-600">
+                      <p className="mt-1 text-sm text-sage-600">
                         <span className="font-medium text-navy-900">Recipient:</span>{" "}
                         {selected.contactName ? `${selected.contactName} · ` : "No verified contact name (greets team) · "}
                         {selected.email ? (
@@ -605,7 +605,7 @@ export function EmailGeneratorWorkspace({
                           <span className="font-semibold text-rose-700">No recipient email on file</span>
                         )}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-slate-400">
+                      <p className="mt-0.5 text-[11px] text-sage-400">
                         Draft v{selected.version} · {emailStyleLabel(selected.style)} · Generated {formatDateTime(selected.createdAt)}
                         {selected.model ? ` · ${selected.provider === "mock" ? "mock demo" : selected.provider || "AI"} / ${selected.model}` : ""}
                       </p>
@@ -619,8 +619,8 @@ export function EmailGeneratorWorkspace({
                   </div>
 
                   {selected.status === "APPROVED" ? (
-                    <div className="relative mt-4 flex items-start gap-2 rounded-xl border border-teal-200/80 bg-teal-50/70 px-3.5 py-2.5 text-[13px] text-teal-900">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-teal-700" />
+                    <div className="relative mt-4 flex items-start gap-2 rounded-xl border border-emerald-200/80 bg-emerald-50/70 px-3.5 py-2.5 text-[13px] text-emerald-900">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                       <span>
                         Approved{selected.approvedAt ? ` ${formatDateTime(selected.approvedAt)}` : ""} and available for campaigns.
                         Editing the subject or body reopens it for review and cancels any queued campaign emails using this draft.
@@ -648,22 +648,22 @@ export function EmailGeneratorWorkspace({
                 </div>
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)]">
-                  <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card">
+                  <div className="overflow-hidden rounded-2xl border border-sage-200/80 bg-white p-5 shadow-card">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                       <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
-                        <PenLine className="h-4 w-4 text-teal-700" /> Email content
+                        <PenLine className="h-4 w-4 text-emerald-700" /> Email content
                       </h3>
                       {dirty ? (
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-800">Unsaved changes</span>
                       ) : (
-                        <span className="text-[11px] text-slate-400">Plain text · saved edits stay pending review</span>
+                        <span className="text-[11px] text-sage-400">Plain text · saved edits stay pending review</span>
                       )}
                     </div>
                     <div className="space-y-3">
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
                           <Label htmlFor="draft-subject">Subject</Label>
-                          <span className="text-[11px] text-slate-400">{subject.length}/200</span>
+                          <span className="text-[11px] text-sage-400">{subject.length}/200</span>
                         </div>
                         <Input
                           id="draft-subject"
@@ -676,7 +676,7 @@ export function EmailGeneratorWorkspace({
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
                           <Label htmlFor="draft-body">Body</Label>
-                          <span className="text-[11px] text-slate-400">{body.length.toLocaleString()} characters</span>
+                          <span className="text-[11px] text-sage-400">{body.length.toLocaleString()} characters</span>
                         </div>
                         <Textarea
                           id="draft-body"
@@ -686,14 +686,14 @@ export function EmailGeneratorWorkspace({
                           className="min-h-[360px] font-sans text-[13.5px] leading-relaxed"
                         />
                       </div>
-                      <p className="rounded-xl border border-slate-200/60 bg-gradient-to-r from-slate-50/90 via-white to-slate-50/60 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-500">
+                      <p className="rounded-xl border border-sage-200/60 bg-gradient-to-r from-sage-50/90 via-white to-sage-50/60 px-3.5 py-2.5 text-[11px] leading-relaxed text-sage-500">
                         Do not add unsubscribe text or an address here — PartnerPulse appends the compliance footer (sender
                         company, registered postal address, support email and one-click unsubscribe link) automatically when the
                         email is sent.
                       </p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-sage-100 pt-4">
                       <Button
                         variant="outline"
                         size="sm"
@@ -745,35 +745,35 @@ export function EmailGeneratorWorkspace({
                   </div>
 
                   <div className="space-y-4">
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                    <div className="rounded-2xl border border-sage-200/80 bg-white p-4 shadow-card">
                       <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
-                        <Sparkles className="h-4 w-4 text-teal-700" /> Why this draft
+                        <Sparkles className="h-4 w-4 text-emerald-700" /> Why this draft
                       </h3>
-                      <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-slate-600">
+                      <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-sage-600">
                         {selected.reasoning || "No reasoning was recorded for this draft."}
                       </p>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                    <div className="rounded-2xl border border-sage-200/80 bg-white p-4 shadow-card">
                       <div className="flex items-center justify-between">
                         <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
-                          <ShieldCheck className="h-4 w-4 text-teal-700" /> Evidence used
+                          <ShieldCheck className="h-4 w-4 text-emerald-700" /> Evidence used
                         </h3>
-                        <span className="text-[11px] text-slate-400">{selected.evidenceUsed.length} item{selected.evidenceUsed.length === 1 ? "" : "s"}</span>
+                        <span className="text-[11px] text-sage-400">{selected.evidenceUsed.length} item{selected.evidenceUsed.length === 1 ? "" : "s"}</span>
                       </div>
                       {selected.evidenceUsed.length === 0 ? (
-                        <p className="mt-2 text-[13px] text-slate-500">No evidence references were recorded. Review carefully before approving.</p>
+                        <p className="mt-2 text-[13px] text-sage-500">No evidence references were recorded. Review carefully before approving.</p>
                       ) : (
                         <ul className="mt-2 space-y-2">
                           {selected.evidenceUsed.map((item, index) => (
-                            <li key={index} className="rounded-xl border border-slate-200/60 bg-gradient-to-b from-slate-50/90 to-white p-2.5 text-[12.5px] leading-relaxed text-navy-900">
+                            <li key={index} className="rounded-xl border border-sage-200/60 bg-gradient-to-b from-sage-50/90 to-white p-2.5 text-[12.5px] leading-relaxed text-navy-900">
                               {item.claim}
                               {item.sourceUrl ? (
                                 <a
                                   href={item.sourceUrl}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="mt-1 flex items-center gap-1 break-all text-[11px] text-teal-700 hover:underline"
+                                  className="mt-1 flex items-center gap-1 break-all text-[11px] text-emerald-700 hover:underline"
                                 >
                                   <ExternalLink className="h-3 w-3 shrink-0" /> {item.sourceUrl}
                                 </a>
@@ -783,7 +783,7 @@ export function EmailGeneratorWorkspace({
                         </ul>
                       )}
                       {selected.research ? (
-                        <p className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] leading-relaxed text-slate-500">
+                        <p className="mt-2.5 border-t border-sage-100 pt-2 text-[11px] leading-relaxed text-sage-500">
                           Source research: {selected.research.confidence}% confidence, {selected.research.evidenceCount} evidence item
                           {selected.research.evidenceCount === 1 ? "" : "s"}, {formatDateTime(selected.research.createdAt)}.
                         </p>
@@ -814,8 +814,8 @@ export function EmailGeneratorWorkspace({
                         ) : null}
                       </div>
                     ) : (
-                      <div className="rounded-xl border border-teal-200/60 bg-gradient-to-br from-teal-50/80 to-white p-4 text-[12.5px] leading-relaxed text-teal-900">
-                        <CheckCircle2 className="mb-1 h-4 w-4 text-teal-700" />
+                      <div className="rounded-xl border border-emerald-200/60 bg-gradient-to-br from-emerald-50/80 to-white p-4 text-[12.5px] leading-relaxed text-emerald-900">
+                        <CheckCircle2 className="mb-1 h-4 w-4 text-emerald-700" />
                         No missing-information warnings were raised for this draft. Still confirm the tone and facts read correctly.
                       </div>
                     )}
@@ -830,9 +830,9 @@ export function EmailGeneratorWorkspace({
       {tab === "generate" ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
           <div className="space-y-4">
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+            <div className="rounded-2xl border border-sage-200/80 bg-white p-4 shadow-card">
               <h3 className="flex items-center gap-2 text-sm font-semibold text-navy-950">
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><PenLine className="h-3.5 w-3.5" /></span> 1. Choose a tone
+                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"><PenLine className="h-3.5 w-3.5" /></span> 1. Choose a tone
               </h3>
               <div className="mt-3 space-y-2">
                 {EMAIL_STYLES.map((style) => {
@@ -844,21 +844,21 @@ export function EmailGeneratorWorkspace({
                       onClick={() => setGenStyle(style.value)}
                       className={`w-full rounded-xl border p-3.5 text-left transition ${
                         active
-                          ? "border-teal-400 bg-gradient-to-br from-teal-50/90 to-white shadow-sm ring-2 ring-teal-500/15"
-                          : "border-slate-200/80 bg-white hover:border-teal-200 hover:bg-slate-50/60"
+                          ? "border-emerald-400 bg-gradient-to-br from-emerald-50/90 to-white shadow-sm ring-2 ring-emerald-500/15"
+                          : "border-sage-200/80 bg-white hover:border-emerald-200 hover:bg-sage-50/60"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-semibold text-navy-950">{style.label}</span>
-                        {active ? <Check className="h-4 w-4 shrink-0 text-teal-700" /> : null}
+                        {active ? <Check className="h-4 w-4 shrink-0 text-emerald-700" /> : null}
                       </div>
-                      <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{style.description}</p>
-                      <p className="mt-1.5 text-[11px] text-slate-400">Best for: {style.bestFor}</p>
+                      <p className="mt-1 text-[12px] leading-relaxed text-sage-600">{style.description}</p>
+                      <p className="mt-1.5 text-[11px] text-sage-400">Best for: {style.bestFor}</p>
                     </button>
                   );
                 })}
               </div>
-              <p className="mt-3 rounded-xl border border-slate-200/60 bg-slate-50/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-slate-500">
+              <p className="mt-3 rounded-xl border border-sage-200/60 bg-sage-50/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-sage-500">
                 AI provider: <strong>{aiProvider === "mock" ? "Mock demo extractor (AI_PROVIDER=mock)" : "OpenAI"}</strong>. Drafts are
                 built only from completed research with evidence; if research needs review, generation is blocked.
               </p>
@@ -872,23 +872,23 @@ export function EmailGeneratorWorkspace({
               <Sparkles className="mr-1.5 h-4 w-4" />
               Generate {genSelected.size > 0 ? `${genSelected.size} draft${genSelected.size === 1 ? "" : "s"}` : "drafts"}
             </Button>
-            <p className="px-1 text-[11px] leading-relaxed text-slate-500">
+            <p className="px-1 text-[11px] leading-relaxed text-sage-500">
               A single prospect generates immediately. Multiple prospects are queued for the background worker
               {` (up to ${MAX_BULK_DRAFT_GENERATION} at a time)`}. Generating a new draft supersedes older versions and cancels any
               queued campaign emails waiting on a previously approved version.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white shadow-card">
-            <div className="flex flex-col gap-3 border-b border-slate-100 bg-gradient-to-r from-white via-white to-teal-50/25 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="rounded-2xl border border-sage-200/80 bg-white shadow-card">
+            <div className="flex flex-col gap-3 border-b border-sage-100 bg-gradient-to-r from-white via-white to-emerald-50/25 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-sm font-semibold text-navy-950">2. Select researched prospects</h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-sage-500">
                   {eligibleProspects.length} prospect{eligibleProspects.length === 1 ? "" : "s"} have completed research and are ready for drafting.
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <label className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white px-2.5 py-1.5 text-xs text-slate-600 shadow-sm">
+                <label className="flex items-center gap-2 rounded-xl border border-sage-200/80 bg-white px-2.5 py-1.5 text-xs text-sage-600 shadow-sm">
                   <Checkbox
                     checked={genAllSelected}
                     onChange={toggleGenAll}
@@ -902,9 +902,9 @@ export function EmailGeneratorWorkspace({
 
             {eligibleProspects.length === 0 ? (
               <div className="px-6 py-14 text-center">
-                <Sparkles className="mx-auto mb-3 h-6 w-6 text-slate-400" />
+                <Sparkles className="mx-auto mb-3 h-6 w-6 text-sage-400" />
                 <p className="text-sm font-semibold text-navy-950">No researched prospects ready for drafting</p>
-                <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-500">
+                <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-sage-500">
                   Run AI research until a prospect has a completed, evidence-backed research brief. Records that need manual review
                   cannot be turned into emails.
                 </p>
@@ -916,9 +916,9 @@ export function EmailGeneratorWorkspace({
               </div>
             ) : (
               <>
-                <div className="border-b border-slate-100 p-3">
+                <div className="border-b border-sage-100 p-3">
                   <div className="relative">
-                    <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <Filter className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sage-400" />
                     <Input
                       value={genSearch}
                       onChange={(event) => setGenSearch(event.target.value)}
@@ -929,14 +929,14 @@ export function EmailGeneratorWorkspace({
                   </div>
                 </div>
                 {genEligibleVisible.length === 0 ? (
-                  <p className="px-4 py-10 text-center text-sm text-slate-500">No prospects match “{genSearch}”.</p>
+                  <p className="px-4 py-10 text-center text-sm text-sage-500">No prospects match “{genSearch}”.</p>
                 ) : (
-                  <ul className="max-h-[62vh] divide-y divide-slate-100 overflow-y-auto scrollbar-thin">
+                  <ul className="max-h-[62vh] divide-y divide-sage-100 overflow-y-auto scrollbar-thin">
                     {genEligibleVisible.map((prospect) => {
                       const checked = genSelected.has(prospect.id);
                       const hasApproved = prospect.latestDraft?.status === "APPROVED" && prospect.latestDraft.isCurrent;
                       return (
-                        <li key={prospect.id} className={`flex items-start gap-3 px-4 py-3 transition ${checked ? "bg-teal-50/60 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
+                        <li key={prospect.id} className={`flex items-start gap-3 px-4 py-3 transition ${checked ? "bg-emerald-50/60 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-sage-50/60"}`}>
                           <Checkbox
                             checked={checked}
                             onChange={() => toggleGenSelected(prospect.id)}
@@ -945,29 +945,29 @@ export function EmailGeneratorWorkspace({
                           />
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <Link href={`/prospects/${prospect.id}`} className="truncate text-sm font-semibold text-navy-950 hover:text-teal-700 hover:underline">
+                              <Link href={`/prospects/${prospect.id}`} className="truncate text-sm font-semibold text-navy-950 hover:text-emerald-700 hover:underline">
                                 {prospect.companyName}
                               </Link>
                               <ProspectStatusBadge status={prospect.status} />
                               <PriorityBadge priority={prospect.priority} />
-                              <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-teal-700 ring-1 ring-teal-200">
+                              <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
                                 Research {prospect.researchConfidence}%
                               </span>
                             </div>
-                            <p className="mt-0.5 truncate text-xs text-slate-500">
+                            <p className="mt-0.5 truncate text-xs text-sage-500">
                               {prospect.contactName || "No verified contact name"} · {prospect.email || <span className="font-medium text-amber-700">No email — approval will be blocked</span>}
                               {prospect.industry || prospect.country ? ` · ${[prospect.industry, prospect.country].filter(Boolean).join(", ")}` : ""}
                             </p>
                             <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
                               {prospect.latestDraft ? (
-                                <span className="inline-flex items-center gap-1 text-slate-500">
+                                <span className="inline-flex items-center gap-1 text-sage-500">
                                   <DraftStatusBadge status={prospect.latestDraft.status} />
                                   <span>
                                     v{prospect.latestDraft.version} · {emailStyleLabel(prospect.latestDraft.style)}
                                   </span>
                                 </span>
                               ) : (
-                                <span className="text-slate-400">No drafts yet</span>
+                                <span className="text-sage-400">No drafts yet</span>
                               )}
                               {hasApproved ? (
                                 <span className="text-amber-700">
@@ -987,7 +987,7 @@ export function EmailGeneratorWorkspace({
                   </ul>
                 )}
                 {genEligibleVisible.length > MAX_BULK_DRAFT_GENERATION ? (
-                  <p className="border-t border-slate-100 px-4 py-2.5 text-[11px] text-slate-500">
+                  <p className="border-t border-sage-100 px-4 py-2.5 text-[11px] text-sage-500">
                     “Select shown” selects the first {MAX_BULK_DRAFT_GENERATION} matching prospects so you stay within the batch limit.
                   </p>
                 ) : null}
@@ -1060,7 +1060,7 @@ export function EmailGeneratorWorkspace({
               id="regen-style"
               value={regenerateStyle}
               onChange={(event) => setRegenerateStyle(event.target.value)}
-              className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
+              className="h-9 w-full rounded-xl border border-sage-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-sage-300 focus-visible:border-emerald-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/10"
             >
               {EMAIL_STYLES.map((style) => (
                 <option key={style.value} value={style.value}>

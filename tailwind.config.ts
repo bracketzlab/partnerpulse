@@ -63,8 +63,24 @@ const config: Config = {
           950: "#0a1626",
         },
         /**
-         * "Aurora" — the signature brand accent. Fresh, luminous teal used for
-         * primary actions, active nav glows and positive states.
+         * "Sage" — the new signature neutral. Soft, organic greens that carry
+         * the light sidebar, canvas and restrained borders of the dashboard.
+         */
+        sage: {
+          50: "#f4f8f6",
+          100: "#e8f1ec",
+          200: "#d2e3da",
+          300: "#aecbbb",
+          400: "#83ab97",
+          500: "#5f8d78",
+          600: "#48725f",
+          700: "#3a5b4d",
+          800: "#304a3f",
+          900: "#293d35",
+          950: "#14211c",
+        },
+        /**
+         * "Aurora" — secondary brand accent kept for charts and deep gradients.
          */
         teal: {
           50: "#eefdf8",
@@ -87,12 +103,12 @@ const config: Config = {
         "4xl": "2rem",
       },
       boxShadow: {
-        card: "0 1px 2px rgb(10 22 38 / 0.04), 0 10px 28px -20px rgb(10 22 38 / 0.28)",
+        card: "0 1px 2px rgb(10 22 38 / 0.035), 0 12px 32px -24px rgb(10 22 38 / 0.28)",
         elevated:
-          "0 26px 64px -28px rgb(10 22 38 / 0.32), 0 10px 24px -16px rgb(10 22 38 / 0.16)",
+          "0 26px 64px -28px rgb(10 22 38 / 0.28), 0 10px 24px -16px rgb(10 22 38 / 0.14)",
         soft: "0 1px 0 0 rgb(10 22 38 / 0.03)",
-        glow: "0 0 0 1px rgb(17 184 156 / 0.16), 0 14px 34px -14px rgb(17 184 156 / 0.4)",
-        sidebar: "0 28px 70px -30px rgb(10 22 38 / 0.55)",
+        glow: "0 0 0 1px rgb(16 185 129 / 0.16), 0 14px 34px -14px rgb(16 185 129 / 0.4)",
+        sidebar: "0 28px 70px -34px rgb(20 33 28 / 0.4)",
         inset: "inset 0 1px 0 rgb(255 255 255 / 0.7)",
       },
       fontFamily: {
@@ -140,6 +156,14 @@ const config: Config = {
           "0%, 100%": { opacity: "0.55" },
           "50%": { opacity: "1" },
         },
+        "bar-grow": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
+        "draw-line": {
+          from: { strokeDashoffset: "1" },
+          to: { strokeDashoffset: "0" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -147,6 +171,8 @@ const config: Config = {
         "fade-up": "fade-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both",
         "float-slow": "float-slow 9s ease-in-out infinite",
         "pulse-soft": "pulse-soft 2.6s ease-in-out infinite",
+        "bar-grow": "bar-grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "draw-line": "draw-line 1.6s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
     },
   },

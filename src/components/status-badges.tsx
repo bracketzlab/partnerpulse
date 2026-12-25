@@ -82,11 +82,11 @@ function dotTone(variant: Variant): string {
     case "info":
       return "bg-sky-500";
     case "neutral":
-      return "bg-slate-400";
+      return "bg-sage-400";
     case "default":
-      return "bg-teal-500";
+      return "bg-emerald-500";
     default:
-      return "bg-slate-400";
+      return "bg-sage-400";
   }
 }
 
@@ -137,7 +137,7 @@ export function AccountStatusBadge({ status }: { status: AccountStatusValue | st
 
 const PROVIDER_DOT: Record<string, string> = {
   GMAIL: "bg-rose-400",
-  RESEND: "bg-teal-500",
+  RESEND: "bg-emerald-500",
   SMTP: "bg-sky-500",
 };
 
@@ -145,7 +145,7 @@ export function ProviderBadge({ provider }: { provider: ProviderValue | string }
   return (
     <Badge variant="outline">
       <span
-        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", PROVIDER_DOT[provider] ?? "bg-slate-400")}
+        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", PROVIDER_DOT[provider] ?? "bg-sage-400")}
         aria-hidden
       />
       {PROVIDER_LABELS[provider as ProviderValue] ?? provider}

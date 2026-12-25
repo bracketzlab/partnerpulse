@@ -200,7 +200,7 @@ export function ProspectFormDialog({
                 id="pf-priority"
                 value={values.priority}
                 onChange={(event) => set("priority", event.target.value)}
-                className="flex h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
+                className="flex h-9 w-full rounded-xl border border-sage-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-sage-300 focus-visible:border-emerald-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/10"
               >
                 <option value="HIGH">High</option>
                 <option value="MEDIUM">Medium</option>

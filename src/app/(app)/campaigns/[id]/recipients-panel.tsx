@@ -182,11 +182,11 @@ export function RecipientsPanel({
     !UNCERTAIN_FAILURE.test(row.failureReason || "");
 
   return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white shadow-card">
-      <div className="flex flex-col gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-2xl border border-sage-200/80 bg-white shadow-card">
+      <div className="flex flex-col gap-3 border-b border-sage-100 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="text-sm font-semibold text-navy-950">Recipients</h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-sage-500">
             Snapshot of each queued email and its delivery state. Click a row to see the exact content that was queued.
           </p>
         </div>
@@ -195,7 +195,7 @@ export function RecipientsPanel({
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 border-b border-slate-100 bg-slate-50/40 px-4 py-3">
+      <div className="flex flex-wrap gap-1.5 border-b border-sage-100 bg-sage-50/40 px-4 py-3">
         {FILTERS.map((item) => (
           <button
             key={item.key}
@@ -203,12 +203,12 @@ export function RecipientsPanel({
             onClick={() => setFilter(item.key)}
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
               filter === item.key
-                ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
-                : "bg-slate-50 text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100"
+                ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
+                : "bg-sage-50 text-sage-600 ring-1 ring-sage-200 hover:bg-sage-100"
             }`}
           >
             {item.label}
-            <span className={`rounded-full px-1.5 text-[10px] ${filter === item.key ? "bg-white/15 text-white" : "bg-white text-slate-500"}`}>
+            <span className={`rounded-full px-1.5 text-[10px] ${filter === item.key ? "bg-white/15 text-white" : "bg-white text-sage-500"}`}>
               {counts[item.key]}
             </span>
           </button>
@@ -216,7 +216,7 @@ export function RecipientsPanel({
       </div>
 
       {visible.length === 0 ? (
-        <p className="px-4 py-10 text-center text-sm text-slate-500">
+        <p className="px-4 py-10 text-center text-sm text-sage-500">
           {recipients.length === 0 ? "This campaign has no recipients." : "No recipients in this view."}
         </p>
       ) : (
@@ -274,7 +274,7 @@ export function RecipientsPanel({
                 id="reply-sentiment"
                 value={sentiment}
                 onChange={(event) => setSentiment(event.target.value)}
-                className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
+                className="h-9 w-full rounded-xl border border-sage-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-sage-300 focus-visible:border-emerald-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/10"
               >
                 {(["POSITIVE", "NEUTRAL", "NEGATIVE", "UNKNOWN"] as const).map((value) => (
                   <option key={value} value={value}>
@@ -316,7 +316,7 @@ export function RecipientsPanel({
             </DialogDescription>
           </DialogHeader>
           {retryTarget ? (
-            <div className="rounded-xl border border-slate-200/70 bg-gradient-to-b from-slate-50/90 to-white p-3.5 text-xs leading-relaxed text-slate-600">
+            <div className="rounded-xl border border-sage-200/70 bg-gradient-to-b from-sage-50/90 to-white p-3.5 text-xs leading-relaxed text-sage-600">
               <p className="font-semibold text-navy-900">{retryTarget.prospect.companyName}</p>
               <p className="mt-0.5">
                 {retryTarget.email} · {retryTarget.subject}
@@ -361,23 +361,23 @@ function RecipientRows({
 }) {
   return (
     <>
-      <TableRow className={isOpen ? "bg-teal-50/30" : undefined}>
+      <TableRow className={isOpen ? "bg-emerald-50/30" : undefined}>
         <TableCell className="align-top">
           <button
             type="button"
             onClick={onToggle}
             aria-label={isOpen ? `Collapse ${row.prospect.companyName}` : `Expand ${row.prospect.companyName}`}
             aria-expanded={isOpen}
-            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="rounded p-1 text-sage-400 hover:bg-sage-100 hover:text-sage-700"
           >
             {isOpen ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </button>
         </TableCell>
         <TableCell className="align-top">
-          <Link href={`/prospects/${row.prospect.id}`} className="text-sm font-semibold text-navy-950 hover:text-teal-700 hover:underline">
+          <Link href={`/prospects/${row.prospect.id}`} className="text-sm font-semibold text-navy-950 hover:text-emerald-700 hover:underline">
             {row.prospect.companyName}
           </Link>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-sage-500">
             {row.prospect.contactName ? `${row.prospect.contactName} · ` : ""}
             {row.email}
           </p>
@@ -400,18 +400,18 @@ function RecipientRows({
             </p>
           ) : null}
           {row.retryCount > 0 ? (
-            <p className="mt-1 text-[11px] text-slate-400">
+            <p className="mt-1 text-[11px] text-sage-400">
               Retry {row.retryCount}/{row.maxRetries}
             </p>
           ) : null}
         </TableCell>
         <TableCell className="align-top">
-          <div className="space-y-0.5 text-[11px] text-slate-500">
+          <div className="space-y-0.5 text-[11px] text-sage-500">
             {row.sentAt ? <p>Sent {formatDateTime(row.sentAt)}</p> : null}
             {row.deliveredAt ? <p>Delivered {formatDateTime(row.deliveredAt)}</p> : null}
             {row.bouncedAt ? <p className="text-rose-700">Bounced {formatDateTime(row.bouncedAt)}</p> : null}
             {row.repliedAt ? (
-              <p className="flex flex-wrap items-center gap-1 text-teal-700">
+              <p className="flex flex-wrap items-center gap-1 text-emerald-700">
                 Replied {formatDateTime(row.repliedAt)}
                 {row.replySentiment ? <ReplySentimentBadge sentiment={row.replySentiment} /> : null}
               </p>
@@ -420,7 +420,7 @@ function RecipientRows({
             {row.lastAttemptAt && !row.sentAt ? <p>Last attempt {formatRelative(row.lastAttemptAt)}</p> : null}
           </div>
           {row.replyExcerpt ? (
-            <p className="mt-1 max-w-[220px] text-[11px] italic leading-snug text-slate-600">“{row.replyExcerpt}”</p>
+            <p className="mt-1 max-w-[220px] text-[11px] italic leading-snug text-sage-600">“{row.replyExcerpt}”</p>
           ) : null}
         </TableCell>
         <TableCell className="align-top text-right">
@@ -436,7 +436,7 @@ function RecipientRows({
                   <RotateCcw className="mr-1 h-3 w-3" /> Retry
                 </Button>
               ) : (
-                <span className="max-w-[160px] text-[10px] leading-snug text-slate-400">
+                <span className="max-w-[160px] text-[10px] leading-snug text-sage-400">
                   {uncertain
                     ? "Verify in the sender mailbox before sending again"
                     : ["DRAFT", "STOPPED"].includes(campaignStatus)
@@ -445,24 +445,24 @@ function RecipientRows({
                 </span>
               )
             ) : null}
-            {!canReply && row.status !== "FAILED" ? <span className="text-[11px] text-slate-300">—</span> : null}
+            {!canReply && row.status !== "FAILED" ? <span className="text-[11px] text-sage-300">—</span> : null}
           </div>
         </TableCell>
       </TableRow>
       {isOpen ? (
-        <TableRow className="bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 hover:bg-slate-50/60">
+        <TableRow className="bg-gradient-to-r from-sage-50/80 via-white to-sage-50/60 hover:bg-sage-50/60">
           <TableCell colSpan={5} className="p-0">
-            <div className="space-y-3 border-t border-slate-100 px-5 py-4">
+            <div className="space-y-3 border-t border-sage-100 px-5 py-4">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Subject</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-sage-500">Subject</p>
                 <p className="mt-1 text-sm font-medium text-navy-950">{row.subject}</p>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Body snapshot</p>
-                <pre className="mt-1 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-xl border border-slate-200/80 bg-white p-3 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-sage-500">Body snapshot</p>
+                <pre className="mt-1 max-h-80 overflow-y-auto whitespace-pre-wrap rounded-xl border border-sage-200/80 bg-white p-3 font-sans text-[13px] leading-relaxed text-navy-900 scrollbar-thin">
                   {row.body}
                 </pre>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-slate-500">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-sage-500">
                   The compliance footer (sender company, registered postal address, support email and one-click unsubscribe link) is
                   added automatically at send time and is not shown in this snapshot.
                 </p>

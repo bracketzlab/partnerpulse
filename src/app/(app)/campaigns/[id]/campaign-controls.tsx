@@ -154,34 +154,34 @@ export function CampaignControls({ campaign }: { campaign: CampaignControlProps 
             </p>
           ) : null}
           <div className="space-y-3">
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/80 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-sage-200/80 p-3 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50/60">
               <input
                 type="radio"
                 name="campaign-start-mode"
-                className="mt-1 h-4 w-4 accent-teal-600"
+                className="mt-1 h-4 w-4 accent-emerald-600"
                 checked={mode === "now"}
                 onChange={() => setMode("now")}
               />
               <span>
                 <span className="block text-sm font-medium text-navy-950">Start immediately</span>
-                <span className="mt-0.5 block text-xs text-slate-500">
+                <span className="mt-0.5 block text-xs text-sage-500">
                   The worker sends the first email as soon as limits allow.
                 </span>
               </span>
             </label>
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200/80 p-3 has-[:checked]:border-teal-500 has-[:checked]:bg-teal-50/60">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-sage-200/80 p-3 has-[:checked]:border-emerald-500 has-[:checked]:bg-emerald-50/60">
               <input
                 type="radio"
                 name="campaign-start-mode"
-                className="mt-1 h-4 w-4 accent-teal-600"
+                className="mt-1 h-4 w-4 accent-emerald-600"
                 checked={mode === "schedule"}
                 onChange={() => setMode("schedule")}
               />
               <span className="flex-1">
                 <span className="flex items-center gap-1.5 text-sm font-medium text-navy-950">
-                  <CalendarClock className="h-4 w-4 text-teal-700" /> Schedule for later
+                  <CalendarClock className="h-4 w-4 text-emerald-700" /> Schedule for later
                 </span>
-                <span className="mt-0.5 block text-xs text-slate-500">Keep the campaign scheduled until the selected time.</span>
+                <span className="mt-0.5 block text-xs text-sage-500">Keep the campaign scheduled until the selected time.</span>
                 {mode === "schedule" ? (
                   <span className="mt-2 block space-y-1.5">
                     <Label htmlFor="schedule-start">Start date &amp; time</Label>

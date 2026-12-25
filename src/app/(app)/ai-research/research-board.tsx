@@ -213,16 +213,16 @@ export function ResearchBoard({
 
   return (
     <div className="space-y-5">
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-teal-50/40 p-4 shadow-card">
-        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-teal-400/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl border border-sage-200/80 bg-gradient-to-br from-white via-white to-emerald-50/40 p-4 shadow-card">
+        <div aria-hidden className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="relative flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-600 text-white shadow-[0_8px_18px_-8px_rgba(17,184,156,0.9)] ring-1 ring-inset ring-white/20">
+            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-[0_8px_18px_-8px_rgba(17,184,156,0.9)] ring-1 ring-inset ring-white/20">
               <Sparkles className="h-4 w-4" />
             </span>
             <div>
               <p className="text-sm font-semibold text-navy-950">How research stays grounded</p>
-              <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-slate-600">
+              <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-sage-600">
                 PartnerPulse fetches the prospect’s website (and, when enabled, OpenAI web search with citations). Every claim is tied
                 to a verifiable source URL. If there is not enough evidence, the record is marked <strong>Needs review</strong> and
                 email generation is blocked — nothing is invented to fill the gap.
@@ -256,19 +256,19 @@ export function ResearchBoard({
               onClick={() => setFilter(item.key)}
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
                 filter === item.key
-                  ? "bg-gradient-to-r from-teal-600 to-teal-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
-                  : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                  ? "bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-[0_6px_16px_-8px_rgba(17,184,156,0.85)]"
+                  : "bg-white text-sage-600 ring-1 ring-sage-200 hover:bg-sage-50"
               }`}
             >
               {item.label}
-              <span className={`rounded-full px-1.5 text-[10px] ${filter === item.key ? "bg-white/15 text-white" : "bg-slate-100 text-slate-500"}`}>
+              <span className={`rounded-full px-1.5 text-[10px] ${filter === item.key ? "bg-white/15 text-white" : "bg-sage-100 text-sage-500"}`}>
                 {counts[item.key]}
               </span>
             </button>
           ))}
         </div>
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sage-400" />
           <Input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
@@ -280,11 +280,11 @@ export function ResearchBoard({
       </div>
 
       {selectedEligible.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200/80 bg-gradient-to-r from-teal-50/90 via-teal-50/50 to-white px-4 py-2.5 shadow-sm">
-          <p className="text-sm text-teal-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/90 via-emerald-50/50 to-white px-4 py-2.5 shadow-sm">
+          <p className="text-sm text-emerald-900">
             <span className="font-semibold">{selectedEligible.length}</span> selected
             {overLimit ? ` — limit is ${MAX_BULK_RESEARCH} per batch` : ""}
-            <span className="ml-2 text-xs text-teal-700">Queued research runs in the background worker.</span>
+            <span className="ml-2 text-xs text-emerald-700">Queued research runs in the background worker.</span>
           </p>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => setSelected(new Set())} disabled={batchWorking}>
@@ -298,12 +298,12 @@ export function ResearchBoard({
       ) : null}
 
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center rounded-2xl border border-dashed border-slate-300/80 bg-white/70 px-6 py-14 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100/70 text-teal-700 ring-1 ring-teal-200/60">
+        <div className="flex flex-col items-center rounded-2xl border border-dashed border-sage-300/80 bg-white/70 px-6 py-14 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100/70 text-emerald-700 ring-1 ring-emerald-200/60">
             <Sparkles className="h-5 w-5" />
           </span>
           <p className="text-[15px] font-semibold tracking-[-0.015em] text-navy-950">No prospects in this view</p>
-          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-slate-500">
+          <p className="mx-auto mt-1 max-w-md text-sm leading-relaxed text-sage-500">
             {prospects.length === 0
               ? "Import prospects or add them manually first, then run research here."
               : "Try another filter or clear your search."}
@@ -315,9 +315,9 @@ export function ResearchBoard({
           ) : null}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card">
-          <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-slate-50/80 via-white to-slate-50/60 px-4 py-2.5">
-            <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
+        <div className="overflow-hidden rounded-2xl border border-sage-200/80 bg-white shadow-card">
+          <div className="flex items-center justify-between border-b border-sage-100 bg-gradient-to-r from-sage-50/80 via-white to-sage-50/60 px-4 py-2.5">
+            <label className="flex items-center gap-2 text-xs font-medium text-sage-600">
               <Checkbox
                 checked={allSelected}
                 onChange={toggleAll}
@@ -326,15 +326,15 @@ export function ResearchBoard({
               />
               Select all shown ({eligibleVisible.length} eligible)
             </label>
-            <span className="hidden text-[11px] text-slate-400 sm:block">Unsubscribed, bounced and archived prospects are excluded from research</span>
+            <span className="hidden text-[11px] text-sage-400 sm:block">Unsubscribed, bounced and archived prospects are excluded from research</span>
           </div>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-sage-100">
             {visible.map((row) => {
               const research = row.latestResearch;
               const blocked = BLOCKED.has(row.status);
               const isSelected = selected.has(row.id);
               return (
-                <li key={row.id} className={`flex flex-col gap-3 px-4 py-3.5 transition sm:flex-row sm:items-start ${isSelected ? "bg-teal-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-slate-50/60"}`}>
+                <li key={row.id} className={`flex flex-col gap-3 px-4 py-3.5 transition sm:flex-row sm:items-start ${isSelected ? "bg-emerald-50/50 shadow-[inset_2px_0_0_rgb(20,184,166)]" : "hover:bg-sage-50/60"}`}>
                   <div className="flex items-start gap-3 sm:w-64 sm:shrink-0">
                     <Checkbox
                       checked={isSelected}
@@ -345,11 +345,11 @@ export function ResearchBoard({
                     />
                     <div className="min-w-0">
                       <Link href={`/prospects/${row.id}`} className="group block">
-                        <p className="truncate text-sm font-semibold text-navy-950 group-hover:text-teal-700 group-hover:underline">
+                        <p className="truncate text-sm font-semibold text-navy-950 group-hover:text-emerald-700 group-hover:underline">
                           {row.companyName}
                         </p>
                       </Link>
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
+                      <p className="mt-0.5 truncate text-xs text-sage-500">
                         {[row.industry, row.country].filter(Boolean).join(" · ") || "No industry or country"}
                       </p>
                       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -359,13 +359,13 @@ export function ResearchBoard({
                     </div>
                   </div>
 
-                  <div className="min-w-0 flex-1 sm:border-l sm:border-slate-100 sm:pl-4">
+                  <div className="min-w-0 flex-1 sm:border-l sm:border-sage-100 sm:pl-4">
                     {!research ? (
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-sage-500">
+                        <Clock className="h-3.5 w-3.5 text-sage-400" />
                         Not researched yet.
                         {row.website ? (
-                          <span className="inline-flex items-center gap-1 text-slate-500">
+                          <span className="inline-flex items-center gap-1 text-sage-500">
                             <Globe className="h-3 w-3" /> {hostOf(row.website)}
                           </span>
                         ) : (
@@ -379,17 +379,17 @@ export function ResearchBoard({
                         <div className="flex flex-wrap items-center gap-2">
                           <ResearchStatusBadge status={research.status} />
                           {research.status === "COMPLETED" || research.status === "NEEDS_REVIEW" ? (
-                            <span className="text-xs text-slate-500">{research.confidence}% confidence</span>
+                            <span className="text-xs text-sage-500">{research.confidence}% confidence</span>
                           ) : null}
-                          <span className="text-[11px] text-slate-400">
+                          <span className="text-[11px] text-sage-400">
                             {research.status === "IN_PROGRESS" ? "Started" : "Updated"} {formatRelative(research.completedAt || research.createdAt)}
                           </span>
                           {research.provider ? (
-                            <span className="text-[11px] text-slate-400">· {research.provider === "mock" ? "Mock demo" : research.provider}</span>
+                            <span className="text-[11px] text-sage-400">· {research.provider === "mock" ? "Mock demo" : research.provider}</span>
                           ) : null}
                         </div>
                         {research.status === "COMPLETED" ? (
-                          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-slate-600">
+                          <p className="mt-1.5 line-clamp-2 text-[13px] leading-relaxed text-sage-600">
                             {research.reasoning || "Research completed with verifiable evidence."}
                           </p>
                         ) : null}
@@ -435,7 +435,7 @@ export function ResearchBoard({
             })}
           </ul>
           {pollUntil ? (
-            <div className="flex items-center gap-2 border-t border-teal-100 bg-teal-50/60 px-4 py-2 text-[11px] text-teal-800">
+            <div className="flex items-center gap-2 border-t border-emerald-100 bg-emerald-50/60 px-4 py-2 text-[11px] text-emerald-800">
               <CheckCircle2 className="h-3.5 w-3.5" /> Auto-refreshing while queued research finishes…
             </div>
           ) : null}

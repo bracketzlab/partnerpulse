@@ -118,11 +118,11 @@ export function SuppressionsPanel({
 
   return (
     <Card className="overflow-hidden">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-teal-500 via-teal-400 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-emerald-500 via-emerald-400 to-transparent" />
       <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <CardTitle className="flex items-center gap-2 text-base">
-            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-teal-100"><Ban className="h-3.5 w-3.5" /></span> Suppression list &amp; unsubscribes
+            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100"><Ban className="h-3.5 w-3.5" /></span> Suppression list &amp; unsubscribes
           </CardTitle>
           <CardDescription>
             Suppressed and unsubscribed addresses are never emailed, even if they are imported again or added to a campaign. Unsubscribe
@@ -130,18 +130,18 @@ export function SuppressionsPanel({
           </CardDescription>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2 text-[11px]">
-          <span className="rounded-full border border-slate-200/80 bg-slate-50 px-2.5 py-1 font-medium text-slate-600">
+          <span className="rounded-full border border-sage-200/80 bg-sage-50 px-2.5 py-1 font-medium text-sage-600">
             {counts.suppressionCount} suppressed
           </span>
-          <span className="rounded-full bg-teal-50 px-2.5 py-1 font-medium text-teal-700 ring-1 ring-teal-200/80">
+          <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-700 ring-1 ring-emerald-200/80">
             {counts.unsubscribeCount} unsubscribed
           </span>
         </div>
       </CardHeader>
       <CardContent className="space-y-5">
-        <form onSubmit={addSuppression} className="space-y-3 rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/80 to-white p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+        <form onSubmit={addSuppression} className="space-y-3 rounded-2xl border border-sage-200/80 bg-gradient-to-b from-sage-50/80 to-white p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-navy-950">
-            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-teal-100/70 text-teal-700 ring-1 ring-teal-200/60"><ShieldAlert className="h-3.5 w-3.5" /></span> Add an address to the suppression list
+            <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-700 ring-1 ring-emerald-200/60"><ShieldAlert className="h-3.5 w-3.5" /></span> Add an address to the suppression list
           </p>
           <div className="grid gap-3 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.8fr)_minmax(0,1.4fr)_auto] md:items-end">
             <div className="space-y-1.5">
@@ -162,7 +162,7 @@ export function SuppressionsPanel({
                 id="suppression-reason"
                 value={reason}
                 onChange={(event) => setReason(event.target.value as SuppressionReasonValue)}
-                className="h-9 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-slate-300 focus-visible:border-teal-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-500/10"
+                className="h-9 w-full rounded-xl border border-sage-200 bg-white px-3.5 text-sm text-navy-950 shadow-[inset_0_1px_2px_rgba(10,22,38,0.03)] transition hover:border-sage-300 focus-visible:border-emerald-400 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/10"
               >
                 {REASON_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -192,7 +192,7 @@ export function SuppressionsPanel({
               {formError}
             </p>
           ) : null}
-          <p className="text-[11px] leading-relaxed text-slate-500">
+          <p className="text-[11px] leading-relaxed text-sage-500">
             Adding an address here immediately skips any queued campaign emails to it. If the address has already unsubscribed itself, it
             is already permanently suppressed and cannot be re-enabled.
           </p>
@@ -200,7 +200,7 @@ export function SuppressionsPanel({
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sage-400" />
             <Input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
@@ -221,17 +221,17 @@ export function SuppressionsPanel({
         ) : null}
 
         <div>
-          <h4 className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+          <h4 className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-sage-400">
             Suppression entries ({suppressions.length}{search.trim() ? " shown" : ""})
           </h4>
           {loading ? (
-            <div className="h-28 animate-pulse rounded-2xl border border-slate-200/80 bg-slate-50/70" />
+            <div className="h-28 animate-pulse rounded-2xl border border-sage-200/80 bg-sage-50/70" />
           ) : suppressions.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-5 text-center text-sm text-slate-500">
+            <p className="rounded-xl border border-dashed border-sage-300/80 bg-sage-50/40 p-5 text-center text-sm text-sage-500">
               {search.trim() ? `No suppression entries match “${search.trim()}”.` : "No addresses are suppressed yet."}
             </p>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-slate-200/80 shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-sage-200/80 shadow-card">
               <Table>
                 <TableHeader>
                   <TableRow className="hover:bg-transparent">
@@ -249,10 +249,10 @@ export function SuppressionsPanel({
                       <TableCell>
                         <SuppressionReasonBadge reason={row.reason} />
                       </TableCell>
-                      <TableCell className="max-w-[260px] text-xs text-slate-600">{row.notes || <span className="text-slate-300">—</span>}</TableCell>
-                      <TableCell className="whitespace-nowrap text-xs text-slate-500">
+                      <TableCell className="max-w-[260px] text-xs text-sage-600">{row.notes || <span className="text-sage-300">—</span>}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs text-sage-500">
                         {formatDateTime(row.createdAt)}
-                        {row.createdBy?.name ? <span className="block text-[11px] text-slate-400">by {row.createdBy.name}</span> : null}
+                        {row.createdBy?.name ? <span className="block text-[11px] text-sage-400">by {row.createdBy.name}</span> : null}
                       </TableCell>
                       <TableCell className="text-right">
                         <Button
@@ -275,23 +275,23 @@ export function SuppressionsPanel({
         </div>
 
         <div>
-          <h4 className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-            <UserMinus className="h-3.5 w-3.5 text-teal-700" /> Permanent unsubscribe requests ({unsubscribes.length}
+          <h4 className="mb-2.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-sage-400">
+            <UserMinus className="h-3.5 w-3.5 text-emerald-700" /> Permanent unsubscribe requests ({unsubscribes.length}
             {search.trim() ? " shown" : ""})
           </h4>
           {loading ? (
-            <div className="h-20 animate-pulse rounded-2xl border border-slate-200/80 bg-slate-50/70" />
+            <div className="h-20 animate-pulse rounded-2xl border border-sage-200/80 bg-sage-50/70" />
           ) : unsubscribes.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-300/80 bg-slate-50/40 p-5 text-center text-sm text-slate-500">
+            <p className="rounded-xl border border-dashed border-sage-300/80 bg-sage-50/40 p-5 text-center text-sm text-sage-500">
               {search.trim() ? `No unsubscribe requests match “${search.trim()}”.` : "No one has unsubscribed yet. Requests arrive via the unsubscribe link in each email."}
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 rounded-2xl border border-slate-200/80 bg-white shadow-card">
+            <ul className="divide-y divide-sage-100 rounded-2xl border border-sage-200/80 bg-white shadow-card">
               {unsubscribes.map((row) => (
-                <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 transition hover:bg-slate-50/50">
+                <li key={row.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 transition hover:bg-sage-50/50">
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-navy-950">{row.email}</p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-sage-500">
                       {row.prospect?.companyName ? `${row.prospect.companyName} · ` : ""}
                       {row.source === "ONE_CLICK" ? "One-click unsubscribe" : row.source === "LINK" ? "Unsubscribe page" : row.source}
                       {" · "}
@@ -303,7 +303,7 @@ export function SuppressionsPanel({
               ))}
             </ul>
           )}
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+          <p className="mt-2 text-[11px] leading-relaxed text-sage-500">
             Unsubscribe records are kept permanently so a person who opted out can never be contacted again by this workspace, even if
             their address is re-imported or re-added manually.
           </p>
@@ -315,7 +315,7 @@ export function SuppressionsPanel({
 
 function BadgePermanent() {
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-teal-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-teal-700 ring-1 ring-teal-200">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-700 ring-1 ring-emerald-200">
       <ShieldAlert className="h-3 w-3" /> Permanent
     </span>
   );
